@@ -27,43 +27,25 @@ async function processFile(srcPath, relPath) {
   const srcFull = path.join(sourceRoot, relPath);
   const destWebp = path.join(destDir, path.basename(relPath).replace(/\.[^.]+$/, '.webp'));
 
-  try {
-    await sharp(srcFull)
-      .resize({ width: 1600, withoutEnlargement: true })
-      .webp({ quality: 80, effort: 6 })
-      .toFile(destWebp);
-    console.log(`Optimized: ${relPath} -> ${path.relative(ROOT, destWebp)}`);
-  } catch (err) {
-    console.error('Failed to process', relPath, err.message || err);
-  }
+  await sharp(srcFull)
+    .resize({ width: 1600, withoutEnlargement: true })
+    .webp({ quality: 80, effort: 6 })
+    .toFile(destWebp);
+  console.log(`Optimized: ${relPath} -> ${path.relative(ROOT, destWebp)}`);
 }
 
-async function optimizePublicSource(file) {
-  const sourcePath = path.join(ROOT, 'public', file);
-  const tempPath = `${sourcePath}.tmp`;
-  const extension = path.extname(file).toLowerCase();
-  const pipeline = sharp(sourcePath).resize({ width: 1600, withoutEnlargement: true });
-
-  if (extension === '.jpg' || extension === '.jpeg') {
-    await pipeline.jpeg({ quality: 82, mozjpeg: true }).toFile(tempPath);
-  } else {
-    await pipeline.webp({ quality: 80, effort: 6 }).toFile(tempPath);
-  }
-
-  fs.renameSync(tempPath, sourcePath);
-  console.log(`Optimized source: public/${file}`);
-}
-
-function walk(dir, base = '') {
+async function walk(dir, base = '') {
+  const jobs = [];
   for (const name of fs.readdirSync(dir)) {
     const p = path.join(dir, name);
     const stat = fs.statSync(p);
     if (stat.isDirectory()) {
-      walk(p, path.join(base, name));
+      jobs.push(walk(p, path.join(base, name)));
     } else if (stat.isFile() && isImage(name)) {
-      processFile(p, path.join(base, name));
+      jobs.push(processFile(p, path.join(base, name)));
     }
   }
+  await Promise.all(jobs);
 }
 
 ensureDir(outDir);
@@ -74,11 +56,10 @@ if (!fs.existsSync(assetsDir)) {
 }
 
 console.log('Starting image optimization (outputs to public/optimized_images/)');
-walk(assetsDir);
+await walk(assetsDir);
 for (const file of publicImageFiles) {
   const sourcePath = path.join(ROOT, 'public', file);
   if (fs.existsSync(sourcePath)) {
-    await optimizePublicSource(file);
     await processFile(sourcePath, file);
   }
 }
