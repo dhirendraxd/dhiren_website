@@ -4,7 +4,6 @@ import { ArrowRight, ArrowUpRight, Megaphone, Code2, Users } from "lucide-react"
 import { Link } from "react-router-dom";
 import { getRelevantExperiences } from "@/data/affiliations";
 import { issueHiveThumbnail } from "@/data/projectDetails";
-import { assetPath } from '@/lib/assetPath';
 
 const AboutSection = () => {
   const [showAllExperiences, setShowAllExperiences] = useState(false);
@@ -36,9 +35,8 @@ const AboutSection = () => {
     {
       id: 2,
       type: "Community",
-      title: "Community fellowship initiatives for collaborative social impact.",
-      image: assetPath('civic-tech.webp'),
-      href: "/projects/fellowship-community-labs",
+      title: "Climate Literacy & Environmental Awareness Project — All In Solution Fellowship",
+      href: "/projects/climate-literacy-all-in-fellowship",
     },
     {
       id: 3,

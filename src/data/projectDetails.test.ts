@@ -29,5 +29,14 @@ describe("technology project details", () => {
     expect(getProjectBySlug("university-fit-engine")?.slug).toBe("edu-connect-global");
     expect(getProjectBySlug("ai-hiring-assessment-flow")?.slug).toBe("devbus");
     expect(getProjectBySlug("ngo-volunteer-management")?.slug).toBe("volunteer-recruitment-platform");
+    expect(getProjectBySlug("fellowship-community-labs")?.slug).toBe("climate-literacy-all-in-fellowship");
+  });
+
+  it("uses the supplied All In climate-literacy project details", () => {
+    expect(getProjectBySlug("climate-literacy-all-in-fellowship")).toMatchObject({
+      title: "Climate Literacy & Environmental Awareness Project",
+      event: "All In Solution Fellowship 2026",
+      category: "Climate Education",
+    });
   });
 });

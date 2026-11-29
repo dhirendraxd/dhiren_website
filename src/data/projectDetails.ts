@@ -17,71 +17,6 @@ export type ProjectDetail = {
   sourceHref?: string;
 };
 
-const createAbstractIllustration = (
-  title: string,
-  subtitle: string,
-  palette: { bgStart: string; bgEnd: string; accentA: string; accentB: string; text: string },
-) => {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${title}">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${palette.bgStart}" />
-      <stop offset="100%" stop-color="${palette.bgEnd}" />
-    </linearGradient>
-    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${palette.accentA}" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="${palette.accentB}" stop-opacity="0.85" />
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)" />
-  <circle cx="150" cy="110" r="120" fill="${palette.accentA}" fill-opacity="0.25" />
-  <circle cx="1060" cy="520" r="170" fill="${palette.accentB}" fill-opacity="0.2" />
-  <path d="M0,440 C220,360 420,510 650,440 C860,375 980,310 1200,355 L1200,630 L0,630 Z" fill="url(#wave)" />
-  <path d="M0,305 C210,235 400,350 620,290 C830,235 980,160 1200,205" stroke="${palette.accentA}" stroke-opacity="0.45" stroke-width="8" fill="none" />
-  <path d="M0,360 C180,300 370,390 590,345 C830,295 1000,235 1200,275" stroke="${palette.accentB}" stroke-opacity="0.5" stroke-width="6" fill="none" />
-  <text x="74" y="510" font-family="Rajdhani, Arial, sans-serif" font-size="56" font-weight="700" fill="${palette.text}">${title}</text>
-  <text x="74" y="558" font-family="Rajdhani, Arial, sans-serif" font-size="26" font-weight="600" fill="${palette.text}" fill-opacity="0.9">${subtitle}</text>
-</svg>`;
-
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-};
-
-const selectedProjectIllustrations = {
-  issueHive: createAbstractIllustration(
-    "IssueHive",
-    "Issue reporting for campus voices",
-    {
-      bgStart: "#fee2e2",
-      bgEnd: "#fecaca",
-      accentA: "#7A3A30",
-      accentB: "#991b1b",
-      text: "#4c0519",
-    },
-  ),
-  fellowshipCommunityLabs: createAbstractIllustration(
-    "Fellowship Community Labs",
-    "Collaborative social innovation sessions",
-    {
-      bgStart: "#d1fae5",
-      bgEnd: "#99f6e4",
-      accentA: "#0f766e",
-      accentB: "#134e4a",
-      text: "#042f2e",
-    },
-  ),
-  ngoVolunteerManagement: createAbstractIllustration(
-    "NGO Volunteer Management",
-    "Event, matching, and operations platform",
-    {
-      bgStart: "#fee2e2",
-      bgEnd: "#fecaca",
-      accentA: "#be123c",
-      accentB: "#881337",
-      text: "#4c0519",
-    },
-  ),
-};
-
 import { assetPath } from '@/lib/assetPath';
 
 export const issueHiveHeroImage = assetPath('issue-hive.webp');
@@ -109,7 +44,6 @@ const netImages = {
   socialMedia:       unsplash('1611162617213-7d7a39e9b1d7'),  // social media on phone
   analytics:         unsplash('1551288049-bebda4e38f71'),     // data analytics dashboard
   design:            unsplash('1626785774573-4b799315345d'),  // graphic design workspace
-  fellowshipLab:     unsplash('1517245386807-bb43f82c33c4'),  // workshop / group ideation
   mentoring:         unsplash('1573496359142-b8d87734a5a2'),  // two people in mentoring session
   civicMission:      unsplash('1563986768494-4dee2763ff3f'),  // digital connection / cyber
 };
@@ -216,29 +150,14 @@ export const projectDetails: ProjectDetail[] = [
     ],
   },
   {
-    slug: "fellowship-community-labs",
-    title: "Fellowship Community Labs",
+    slug: "climate-literacy-all-in-fellowship",
+    title: "Climate Literacy & Environmental Awareness Project",
     serviceSlug: "advocacy-community",
-    category: "Community",
-    date: "14 Mar 2026",
-    summary: "Lab-style sessions where fellows framed real social problems, explored the people and systems behind them, and tested early-stage intervention ideas together through guided discussion, rapid validation, and collaborative feedback.",
-    challenge: "Participants had strong motivation but lacked a shared structure for ideation and validation.",
-    approach: "Used guided facilitation with problem statements, quick field validation, and feedback rounds to sharpen project direction.",
-    outcomes: [
-      "Faster movement from ideas to pilot-ready concepts.",
-      "Clearer collaboration roles inside fellowship teams.",
-      "Documented lab workflow for reuse in later cycles."
-    ],
-    tags: ["Fellowship", "Facilitation", "Social Impact"],
-    image: netImages.fellowshipLab,
-    gallery: [
-      "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=960&h=640&fit=crop&auto=format&q=80",
-    ],
-    sourceHref: "https://www.facebook.com/allinfoundationnp/"
+    category: "Climate Education",
+    date: "2026",
+    event: "All In Solution Fellowship 2026",
+    summary: "Facilitated a four-day participatory climate-education program for Grade 9–10 students in Helambu, Sindhupalchowk, using local environmental challenges to introduce climate change and climate justice.",
+    tags: ["Climate Education", "Climate Justice", "Youth Engagement"],
   },
   {
     slug: "youth-civic-program-rollout",
@@ -489,6 +408,7 @@ const projectSlugAliases: Record<string, string> = {
   "university-fit-engine": "edu-connect-global",
   "ai-hiring-assessment-flow": "devbus",
   "ngo-volunteer-management": "volunteer-recruitment-platform",
+  "fellowship-community-labs": "climate-literacy-all-in-fellowship",
 };
 
 export const getProjectBySlug = (slug: string) =>

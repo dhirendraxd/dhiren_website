@@ -91,9 +91,9 @@ const createAbstractIllustration = (
 };
 
 const selectedProjectIllustrations = {
-  fellowshipCommunityLabs: createAbstractIllustration(
-    "Fellowship Community Labs",
-    "Collaborative social innovation sessions",
+  climateLiteracy: createAbstractIllustration(
+    "Climate Literacy",
+    "Climate education for young people",
     {
       bgStart: "#d1fae5",
       bgEnd: "#99f6e4",
@@ -294,12 +294,12 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
         category: "Advocacy",
       },
       {
-        title: "Fellowship Community Labs",
-        description: "Facilitated collaboration tracks for social problem framing and solution ideation.",
-        image: selectedProjectIllustrations.fellowshipCommunityLabs,
-        date: "14 Mar 2026",
-        href: "/affiliations/1",
-        category: "Community",
+        title: "Climate Literacy & Environmental Awareness Project",
+        description: "Four-day participatory climate education for Grade 9–10 students in Helambu, Sindhupalchowk.",
+        image: selectedProjectIllustrations.climateLiteracy,
+        date: "2026",
+        href: "/projects/climate-literacy-all-in-fellowship",
+        category: "Climate Education",
       },
       {
         title: "Youth Civic Program Rollout",
