@@ -26,6 +26,20 @@ describe("technology project details", () => {
     ]);
   });
 
+  it("links Issue Hive to its live deployment", () => {
+    expect(getProjectBySlug("issue-hive-awarded-3rd-prize-at-kist-fair-2082")?.sourceHref).toBe(
+      "https://issue-hive-nine.vercel.app/",
+    );
+  });
+
+  it("lists the Issue Hive technologies", () => {
+    expect(getProjectBySlug("issue-hive-awarded-3rd-prize-at-kist-fair-2082")?.technologies).toEqual([
+      "React",
+      "Firebase",
+      "Tailwind CSS",
+    ]);
+  });
+
   it("resolves replaced project URLs to their renamed projects", () => {
     expect(getProjectBySlug("university-fit-engine")?.slug).toBe("edu-connect-global");
     expect(getProjectBySlug("ai-hiring-assessment-flow")?.slug).toBe("devbus");
@@ -46,6 +60,7 @@ describe("technology project details", () => {
       title: "Pulse AI",
       event: "FutureFront: Powering Digital Innovation through Content & AI",
       summary: expect.stringContaining("turns information found online into scripts, content ideas, and videos"),
+      technologies: ["React", "Tailwind CSS", "AI/LLM APIs"],
     });
   });
 });

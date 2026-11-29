@@ -316,7 +316,9 @@ export const projectDetails: ProjectDetail[] = [
     recognition: "3rd Prize",
     summary: "College-focused platform for students to submit, support, and track campus issues simply and transparently, with a student-first approach to community moderation.",
     tags: ["Campus Issues", "Student Platform", "Civic Tech"],
+    technologies: ["React", "Firebase", "Tailwind CSS"],
     image: issueHiveHeroImage,
+    sourceHref: "https://issue-hive-nine.vercel.app/",
   },
   {
     slug: "smarttrails",
@@ -386,6 +388,7 @@ export const projectDetails: ProjectDetail[] = [
     event: "FutureFront: Powering Digital Innovation through Content & AI",
     summary: "Pulse AI is a team-built, AI-powered content engine that turns information found online into scripts, content ideas, and videos. It was developed through FutureFront: Powering Digital Innovation through Content & AI, an initiative by the U.S. Embassy Nepal and Youth Innovation Lab Consult.",
     tags: ["Artificial Intelligence", "Content Creation", "Innovation Program"],
+    technologies: ["React", "Tailwind CSS", "AI/LLM APIs"],
   },
   {
     slug: "volunteer-recruitment-platform",

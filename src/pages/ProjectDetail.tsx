@@ -100,18 +100,22 @@ const ProjectDetail = () => {
 					<div>
 						<div className="mb-6 flex flex-wrap gap-2">
 							<span className="bg-[#2d2a28] px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-[#f5f1eb]">{project.category}</span>
-							<span className="border border-[#d4cbc0] px-3.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-[#6f655a]">Real Project</span>
 							{project.recognition && (
-								<span className="border border-[#7A3A30] px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-[#7A3A30]">{project.recognition}</span>
+								<span
+									title={project.event ? `${project.recognition} at ${project.event}` : project.recognition}
+									aria-label={project.event ? `${project.recognition} at ${project.event}` : project.recognition}
+									tabIndex={0}
+									className="cursor-help border border-[#3a3a3a] bg-[#3a3a3a] px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-[#f5f1eb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2"
+								>
+									{project.recognition}
+								</span>
 							)}
 						</div>
 						<h1 className="max-w-[52rem] break-words text-[clamp(2.4rem,4.5vw,4.5rem)] font-medium leading-[0.94] tracking-[-0.04em] text-[#3a3a3a]">
 							<span className="block font-semibold">{titleFirstLine}</span>
-							<span className="mt-3 block text-[0.78em] font-normal">
-								{titleSecondLine}
-								{titleSecondLine && " "}
-								<span className="text-[0.34em] font-normal tracking-[-0.02em] text-[#7A3A30]">/Real Project</span>
-							</span>
+							{titleSecondLine && (
+								<span className="mt-3 block text-[0.78em] font-normal">{titleSecondLine}</span>
+							)}
 						</h1>
 						<p className="mt-8 max-w-[37rem] text-[1rem] leading-[1.6] text-[#6f655a] sm:text-[1.1rem]">{project.summary}</p>
 						<div className="mt-8 flex flex-wrap gap-3">
@@ -120,7 +124,7 @@ const ProjectDetail = () => {
 									{isTechProject ? "Live Preview" : "View Organization"} <ArrowUpRight size={14} />
 								</a>
 							)}
-							<a href="/#contact" className="inline-flex items-center gap-2 border border-[#d4cbc0] bg-transparent px-5 py-3 text-[0.8rem] font-medium text-[#3a3a3a] transition-colors hover:border-[#7A3A30] hover:text-[#7A3A30] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
+							<a href="/#contact" className="inline-flex items-center gap-2 border border-[#d4cbc0] bg-transparent px-5 py-3 text-[0.8rem] font-medium text-[#3a3a3a] transition-colors hover:border-[#7A3A30] hover:bg-[#7A3A30] hover:text-[#f5f1eb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
 								Contact Me <ExternalLink size={13} />
 							</a>
 						</div>
@@ -136,12 +140,23 @@ const ProjectDetail = () => {
 											const TechnologyIcon = technologyIcons[index] ?? Code2;
 											const svglName = svglTechnologyNames[tag];
 											return (
-												<span key={tag} title={tag} aria-label={tag} className="flex h-10 w-10 items-center justify-center border border-[#8d8378]/60 bg-transparent text-[#3a3a3a]">
+													<span
+														key={tag}
+														aria-label={tag}
+														tabIndex={0}
+														className="group relative flex h-10 w-10 items-center justify-center border border-[#8d8378]/60 bg-transparent text-[#3a3a3a] transition-[box-shadow,border-color] duration-150 hover:border-[#7A3A30] hover:shadow-[0_0_5px_rgba(122,58,48,0.08)] focus-visible:border-[#7A3A30] focus-visible:outline-none focus-visible:shadow-[0_0_5px_rgba(122,58,48,0.08)]"
+													>
 													{svglName ? (
 														<SvglIcon name={svglName} alt="" className="h-[18px] w-[18px]" fallback={<TechnologyIcon size={18} strokeWidth={1.7} aria-hidden="true" />} />
 													) : (
 														<TechnologyIcon size={18} strokeWidth={1.7} aria-hidden="true" />
 													)}
+														<span
+															aria-hidden="true"
+															className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap bg-[#3a3a3a] px-2 py-1 text-[0.65rem] font-medium text-[#f5f1eb] opacity-0 transition-opacity duration-100 group-hover:opacity-100 group-focus-visible:opacity-100"
+														>
+															{tag}
+														</span>
 												</span>
 											);
 										})}
@@ -163,12 +178,23 @@ const ProjectDetail = () => {
 										const FocusIcon = communityIcons[index] ?? Users;
 										const svglName = svglTechnologyNames[tag];
 										return (
-											<span key={tag} title={tag} aria-label={tag} className="flex h-10 w-10 items-center justify-center border border-[#d4cbc0] text-[#7A3A30]">
+											<span
+												key={tag}
+												aria-label={tag}
+												tabIndex={0}
+												className="group relative flex h-10 w-10 items-center justify-center border border-[#d4cbc0] text-[#7A3A30] transition-[box-shadow,border-color] duration-150 hover:border-[#7A3A30] hover:shadow-[0_0_5px_rgba(122,58,48,0.08)] focus-visible:border-[#7A3A30] focus-visible:outline-none focus-visible:shadow-[0_0_5px_rgba(122,58,48,0.08)]"
+											>
 												{svglName ? (
 													<SvglIcon name={svglName} alt="" className="h-[18px] w-[18px]" fallback={<FocusIcon size={18} strokeWidth={1.7} aria-hidden="true" />} />
 												) : (
 													<FocusIcon size={18} strokeWidth={1.7} aria-hidden="true" />
 												)}
+												<span
+													aria-hidden="true"
+													className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 whitespace-nowrap bg-[#3a3a3a] px-2 py-1 text-[0.65rem] font-medium text-[#f5f1eb] opacity-0 transition-opacity duration-100 group-hover:opacity-100 group-focus-visible:opacity-100"
+												>
+													{tag}
+												</span>
 											</span>
 										);
 									})}

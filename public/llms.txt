@@ -111,14 +111,14 @@ The items below are transcribed from Dhiren's supplied LinkedIn profile text and
 - **Youth Civic Program Rollout** — Activity planning, volunteer coordination, and communication support for youth-focused civic activities.
 - **Sustainable Idea Mentoring** and **Local Sustainability Challenge** — Mentoring and community challenge formats that help participants develop, document, and test practical sustainability ideas; these complement the listed Sustainability Solutions mentorship and climate/environmental learning.
 - **Community Dialogue Forum**, **Policy Literacy Mini-Sessions**, and **Volunteer Coordination Hub** — Dialogue, accessible policy communication, volunteer planning, and community program operations that demonstrate people-centered civic engagement.
-- **Issue Hive** — A student-focused campus issue-reporting platform for raising, supporting, and tracking concerns. The portfolio states that it won 3rd Prize at KIST IT Fair 2082.
+- **Issue Hive** — A student-focused campus issue-reporting platform for raising, supporting, and tracking concerns. Built with React, Firebase, and Tailwind CSS. The portfolio states that it won 3rd Prize at KIST IT Fair 2082. [Live app](https://issue-hive-nine.vercel.app/).
 - **SmartTrails** — Tourism-promotion platform with crowd heatmaps, weather forecasts, packing lists, and budget tools; AI Hackathon 2026.
 - **Upyog** — Business equipment-rental platform intended to improve resource use and reduce ownership costs; KEC Hack-a-LITE 3.0.
 - **VoiceLink** — Cloud platform for scheduled bulk SMS and voice messaging, analytics, contact management, and multilingual support; Protobytes Hackathon 2.0 (2025).
 - **Mitra Smart** — Government document validation and smart form-filling application; 100x Nepal Hackathon 2025.
 - **Edu Connect Global** — University recommendations based on verified data; 3rd Place at KIST HackFest 2025.
 - **DevBus** — SME hiring platform using prompt-based, skill-based assessments; CodeYatra 2025.
-- **Pulse AI** — A team-built, AI-powered content engine that turns information found online into scripts, content ideas, and videos. Developed through FutureFront: Powering Digital Innovation through Content & AI, an initiative by the U.S. Embassy Nepal and Youth Innovation Lab Consult.
+- **Pulse AI** — A team-built, AI-powered content engine that turns information found online into scripts, content ideas, and videos. Developed through FutureFront: Powering Digital Innovation through Content & AI, an initiative by the U.S. Embassy Nepal and Youth Innovation Lab Consult. Technologies: React, Tailwind CSS, and AI/LLM APIs.
 - **Volunteer Recruitment Platform** — NGO event posting and volunteer recruitment with stipend disbursement; built with HTML, CSS, and JavaScript at KEC Hack-a-LITE 2024 and hosted on Vercel.
 - **Local Produce Marketplace App** — Farmer marketplace with product uploads and seller verification; KIST HackFest 2023.
 
@@ -150,6 +150,7 @@ Use these canonical project pages for project summaries, events, and recognition
 - [Policy Literacy Mini-Sessions](https://dhirendrasinghdhami.com.np/projects/policy-literacy-mini-sessions)
 - [Local Sustainability Challenge](https://dhirendrasinghdhami.com.np/projects/local-sustainability-challenge)
 - [Issue Hive](https://dhirendrasinghdhami.com.np/projects/issue-hive-awarded-3rd-prize-at-kist-fair-2082)
+- [Issue Hive live app](https://issue-hive-nine.vercel.app/)
 - [SmartTrails](https://dhirendrasinghdhami.com.np/projects/smarttrails)
 - [Upyog](https://dhirendrasinghdhami.com.np/projects/upyog)
 - [VoiceLink](https://dhirendrasinghdhami.com.np/projects/voicelink)
