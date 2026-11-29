@@ -5,7 +5,7 @@
   Strict-Transport-Security: max-age=31536000
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.emailjs.com https://api.svgl.app
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.emailjs.com https://api.svgl.app
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -17,6 +17,18 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /sitemap.xml
+  Cache-Control: public, max-age=3600
+
+/llms.txt
+  Content-Type: text/plain; charset=UTF-8
+  Cache-Control: public, max-age=3600
+
+/ai-catalog.json
+  Content-Type: application/json; charset=UTF-8
+  Cache-Control: public, max-age=3600
+
+/.well-known/ard.json
+  Content-Type: application/json; charset=UTF-8
   Cache-Control: public, max-age=3600
 
 /site.webmanifest

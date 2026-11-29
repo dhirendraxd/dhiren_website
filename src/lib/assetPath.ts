@@ -11,11 +11,21 @@ export const assetPath = (relativePath: string) => {
     return `/optimized_images/${webpPath}`;
   }
 
-  // In dev, resolve via import.meta.url for module-relative assets
-  try {
-    // relative to src/lib -> go up two levels to src
-    return new URL(`../assets/${normalized}`, import.meta.url).href;
-  } catch (e) {
-    return `/src/assets/${normalized}`;
+  return `/src/assets/${normalized}`;
+};
+
+export const responsiveAssetSrcSet = (relativePath: string) => {
+  if (!import.meta.env.PROD) {
+    return undefined;
   }
+
+  const clean = relativePath.replace(/^\/+/, '').replace(/\\/g, '/');
+  const webpPath = clean.endsWith('.webp')
+    ? clean
+    : clean.replace(/\.[^.]+$/, '.webp');
+  const basePath = webpPath.replace(/\.webp$/, '');
+
+  return [480, 768, 1024]
+    .map((width) => `/optimized_images/${basePath}-${width}.webp ${width}w`)
+    .join(', ');
 };

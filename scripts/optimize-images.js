@@ -11,6 +11,12 @@ const publicImageFiles = [
   'front viewabout me images.webp',
   'WhatsApp Image 2026-09-15 at 9.55.40 PM.jpeg',
 ];
+const responsiveImageFiles = new Set([
+  '2nd-new.webp',
+  'civic-tech.webp',
+  'untitled-design.webp',
+]);
+const responsiveWidths = [480, 768, 1024];
 
 function ensureDir(dir) {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -32,6 +38,20 @@ async function processFile(srcPath, relPath) {
     .webp({ quality: 80, effort: 6 })
     .toFile(destWebp);
   console.log(`Optimized: ${relPath} -> ${path.relative(ROOT, destWebp)}`);
+
+  if (sourceRoot === assetsDir && responsiveImageFiles.has(relPath)) {
+    const { width: sourceWidth } = await sharp(srcFull).metadata();
+    const variantWidths = responsiveWidths.filter((width) => width <= (sourceWidth ?? 0));
+
+    await Promise.all(variantWidths.map(async (width) => {
+      const variantPath = path.join(destDir, `${path.basename(relPath, path.extname(relPath))}-${width}.webp`);
+      await sharp(srcFull)
+        .resize({ width, withoutEnlargement: true })
+        .webp({ quality: 80, effort: 6 })
+        .toFile(variantPath);
+      console.log(`Optimized: ${relPath} -> ${path.relative(ROOT, variantPath)}`);
+    }));
+  }
 }
 
 async function walk(dir, base = '') {

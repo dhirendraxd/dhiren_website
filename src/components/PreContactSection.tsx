@@ -29,7 +29,7 @@ const PreContactSection = () => {
                 <p className={`font-rajdhani text-[2.4rem] font-semibold leading-none tracking-tight ${isMid ? "text-[#f5f1eb]" : "text-[#3a3a3a]"}`}>
                   {item.value}
                 </p>
-                <p className={`text-[0.75rem] font-normal uppercase tracking-[0.16em] ${isMid ? "text-[#a89f96]" : "text-[#a89f96]"}`}>{item.label}</p>
+                <p className={`text-[0.75rem] font-normal uppercase tracking-[0.16em] ${isMid ? "text-[#c8bfb5]" : "text-[#6f655a]"}`}>{item.label}</p>
               </div>
             );
           })}

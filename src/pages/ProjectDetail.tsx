@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight, Code2, Database, ExternalLink, Globe2, Megaphone, Users } from "lucide-react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { getProjectBySlug } from "@/data/projectDetails";
 import SvglIcon from "@/components/SvglIcon";
 import Seo from "@/components/Seo";
@@ -7,7 +7,7 @@ import Seo from "@/components/Seo";
 const socialLinks = [
 	{ href: "https://github.com/dhirendraxd", label: "GitHub", color: "text-[#181717]", glow: "group-hover:drop-shadow-[0_0_4px_rgba(24,23,23,0.28)]", underline: "bg-[#181717]" },
 	{ href: "https://instagram.com/dhirendraxd", label: "Instagram", color: "text-[#E4405F]", glow: "group-hover:drop-shadow-[0_0_4px_rgba(228,64,95,0.32)]", underline: "bg-[#E4405F]" },
-	{ href: "https://linkedin.com/in/dhirendraxd", label: "LinkedIn", color: "text-[#0A66C2]", glow: "group-hover:drop-shadow-[0_0_4px_rgba(10,102,194,0.32)]", underline: "bg-[#0A66C2]" },
+	{ href: "https://www.linkedin.com/in/dhirendra-singh-dhami/", label: "LinkedIn", color: "text-[#0A66C2]", glow: "group-hover:drop-shadow-[0_0_4px_rgba(10,102,194,0.32)]", underline: "bg-[#0A66C2]" },
 	{ href: "https://www.behance.net/dhirendraxd", label: "Behance", color: "text-[#1769ff]", glow: "group-hover:drop-shadow-[0_0_4px_rgba(24,23,23,0.28)]", underline: "bg-[#1769ff]" },
 ];
 
@@ -68,23 +68,43 @@ const ProjectDetail = () => {
 				imageAlt={`${project.title} project`}
 				type="article"
 				keywords={project.tags}
-				schema={{
-					"@context": "https://schema.org",
-					"@type": "CreativeWork",
-					name: project.title,
-					description: project.summary,
-					url: projectUrl,
-					image: projectImage,
-					creator: {
-						"@type": "Person",
-						name: "Dhirendra Singh Dhami",
-						url: "https://dhirendrasinghdhami.com.np/",
+				schema={[
+					{
+						"@context": "https://schema.org",
+						"@type": "CreativeWork",
+						name: project.title,
+						description: project.summary,
+						url: projectUrl,
+						image: projectImage,
+						creator: {
+							"@type": "Person",
+							name: "Dhirendra Singh Dhami",
+							url: "https://dhirendrasinghdhami.com.np/",
+						},
+						about: project.tags,
+						inLanguage: "en",
 					},
-					about: project.tags,
-					inLanguage: "en",
-				}}
+					{
+						"@context": "https://schema.org",
+						"@type": "BreadcrumbList",
+						itemListElement: [
+							{ "@type": "ListItem", position: 1, name: "Home", item: "https://dhirendrasinghdhami.com.np/" },
+							{ "@type": "ListItem", position: 2, name: "Projects", item: "https://dhirendrasinghdhami.com.np/projects" },
+							{ "@type": "ListItem", position: 3, name: project.title, item: projectUrl },
+						],
+					},
+				]}
 			/>
 			<main className="mx-auto max-w-[84rem] px-6 pb-10 pt-5 sm:px-8 lg:px-12">
+				<nav aria-label="Breadcrumb" className="mb-2 pt-3 text-[0.78rem] text-[#6f655a]">
+					<ol className="flex flex-wrap items-center gap-2">
+						<li><Link to="/" className="underline-offset-4 hover:text-[#7A3A30] hover:underline">Home</Link></li>
+						<li aria-hidden="true">/</li>
+						<li><Link to="/projects" className="underline-offset-4 hover:text-[#7A3A30] hover:underline">Projects</Link></li>
+						<li aria-hidden="true">/</li>
+						<li aria-current="page" className="font-medium text-[#3a3a3a]">{project.title}</li>
+					</ol>
+				</nav>
 				<header className="relative top-4 flex flex-wrap items-center justify-between gap-3">
 					<button type="button" onClick={() => navigate(-1)} className="group inline-flex items-center gap-2 border-b border-transparent py-2 text-[0.78rem] font-medium text-[#3f3932] transition-colors hover:border-[#7A3A30] hover:text-[#7A3A30] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
 						<ArrowLeft size={14} />

@@ -6,6 +6,7 @@ type SeoProps = {
   canonicalPath: string;
   image?: string;
   imageAlt?: string;
+  preloadImage?: boolean;
   type?: "website" | "article" | "profile";
   noIndex?: boolean;
   keywords?: string[] | string;
@@ -63,7 +64,7 @@ const removeTag = (selector: string) => {
   }
 };
 
-const Seo = ({ title, description, canonicalPath, image, imageAlt, type = "website", noIndex = false, keywords, schema }: SeoProps) => {
+const Seo = ({ title, description, canonicalPath, image, imageAlt, preloadImage = true, type = "website", noIndex = false, keywords, schema }: SeoProps) => {
   useEffect(() => {
     const canonicalUrl = normalizeUrl(canonicalPath);
     const imageType = image ? inferImageType(image) : null;
@@ -107,7 +108,7 @@ const Seo = ({ title, description, canonicalPath, image, imageAlt, type = "websi
       setTag('meta[name="twitter:image"]', { name: "twitter:image", content: imageUrl ?? image });
       setTag('meta[name="twitter:image:alt"]', { name: "twitter:image:alt", content: imageAlt ?? title });
 
-      if (!image.startsWith("data:")) {
+      if (!image.startsWith("data:") && preloadImage) {
         setTag('link[data-seo="preload-image"]', {
           rel: "preload",
           as: "image",
@@ -115,6 +116,8 @@ const Seo = ({ title, description, canonicalPath, image, imageAlt, type = "websi
           type: imageType ?? "image/jpeg",
           "data-seo": "preload-image",
         });
+      } else {
+        removeTag('link[data-seo="preload-image"]');
       }
     } else {
       removeTag('meta[property="og:image"]');
@@ -139,7 +142,7 @@ const Seo = ({ title, description, canonicalPath, image, imageAlt, type = "websi
     return () => {
       document.getElementById(schemaId)?.remove();
     };
-  }, [canonicalPath, description, image, imageAlt, keywords, noIndex, schema, title, type]);
+  }, [canonicalPath, description, image, imageAlt, keywords, noIndex, preloadImage, schema, title, type]);
 
   return null;
 };

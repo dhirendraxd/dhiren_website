@@ -170,7 +170,7 @@ const ConnectSection = () => {
                   <SvglIcon name="Instagram" alt="" className="h-[22px] w-[22px] transition-all duration-200 group-hover:drop-shadow-[0_0_4px_rgba(228,64,95,0.32)]" />
                   <span className="h-px w-0 bg-[#E4405F] transition-all duration-300 group-hover:w-full" aria-hidden="true" />
                 </a>
-                <a href="https://linkedin.com/in/dhirendraxd" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+                <a href="https://www.linkedin.com/in/dhirendra-singh-dhami/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
                   className="group inline-flex flex-col items-center gap-1 text-[#0A66C2] transition-all duration-200 hover:opacity-100">
                   <SvglIcon name="LinkedIn" alt="" className="h-[22px] w-[22px] transition-all duration-200 group-hover:drop-shadow-[0_0_4px_rgba(10,102,194,0.32)]" />
                   <span className="h-px w-0 bg-[#0A66C2] transition-all duration-300 group-hover:w-full" aria-hidden="true" />
@@ -199,7 +199,7 @@ const ConnectSection = () => {
                   <p className="font-rajdhani text-[1.4rem] tracking-tight text-[#3a3a3a]">Message sent — I'll get back to you soon.</p>
                   <button
                     onClick={() => { setSubmitted(false); setFormData({ name: "", subject: "", email: "" }); setTouched({}); setErrors({}); setStatus("idle"); setCompany(""); }}
-                    className="text-[0.7rem] font-rajdhani tracking-[0.14em] text-[#a89f96] hover:text-[#3a3a3a] transition-colors duration-200 underline underline-offset-4"
+                    className="text-[0.7rem] font-rajdhani tracking-[0.14em] text-[#6f655a] hover:text-[#3a3a3a] transition-colors duration-200 underline underline-offset-4"
                   >
                     Send another
                   </button>

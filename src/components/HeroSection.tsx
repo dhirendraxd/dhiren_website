@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { assetPath } from '@/lib/assetPath';
+import { assetPath, responsiveAssetSrcSet } from '@/lib/assetPath';
 const untitledDesignImage = assetPath('untitled-design.webp');
 
 const HeroSection = () => {
@@ -39,12 +39,12 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight text-muted-foreground"
+              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight text-[#6f655a]"
             >
               <span className="font-nekst">I</span>
               <span className="font-sans">'</span>
               <span className="font-nekst">m Into </span>
-              <span className="font-nekst text-muted-foreground">Digital </span>
+              <span className="font-nekst text-[#6f655a]">Digital </span>
               <span className="font-nekst text-[#7A3A30]">Marketing</span>
             </motion.h2>
 
@@ -59,18 +59,19 @@ const HeroSection = () => {
           >
             <div className="relative flex flex-col items-center">
               <img
+                srcSet={responsiveAssetSrcSet('untitled-design.webp')}
                 src={untitledDesignImage}
                 alt="Portrait illustration of Dhiren on the homepage"
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                width={800}
-                height={800}
-                sizes="(min-width: 1280px) 46rem, (min-width: 1024px) 40rem, (min-width: 768px) 36rem, 32rem"
+                width={1024}
+                height={1030}
+                sizes="(min-width: 1280px) clamp(30rem, 42vw, 52rem), (min-width: 1024px) clamp(26rem, 40vw, 46rem), (min-width: 768px) clamp(22rem, 36vw, 40rem), clamp(18rem, 32vw, 32rem)"
                 className="w-[clamp(18rem,32vw,32rem)] md:w-[clamp(22rem,36vw,40rem)] lg:w-[clamp(26rem,40vw,46rem)] xl:w-[clamp(30rem,42vw,52rem)] h-auto"
               />
               <p
-                className="text-base md:text-lg text-muted-foreground italic font-light mt-4"
+                className="text-base md:text-lg text-[#6f655a] italic font-light mt-4"
                 style={{ fontFamily: "cursive" }}
               >
                 Thats me!
@@ -88,7 +89,7 @@ const HeroSection = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.35 }}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 text-muted-foreground"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 text-[#6f655a]"
           >
             <span className="text-[10px] uppercase tracking-widest font-medium">Scroll</span>
             <motion.div

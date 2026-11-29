@@ -9,3 +9,4 @@ Disallow: /api/
 
 Sitemap: https://dhirendrasinghdhami.com.np/sitemap.xml
 # AI-readable site guide: https://dhirendrasinghdhami.com.np/llms.txt
+Agentmap: https://dhirendrasinghdhami.com.np/.well-known/ard.json

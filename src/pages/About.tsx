@@ -16,12 +16,22 @@ const About = () => (
       canonicalPath="/about"
       image={portraitImage}
       imageAlt="Illustrated portrait of Dhiren"
-      schema={{
-        "@context": "https://schema.org",
-        "@type": "AboutPage",
-        name: "About Dhirendra Singh Dhami",
-        url: "https://dhirendrasinghdhami.com.np/about",
-      }}
+      schema={[
+        {
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About Dhirendra Singh Dhami",
+          url: "https://dhirendrasinghdhami.com.np/about",
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://dhirendrasinghdhami.com.np/" },
+            { "@type": "ListItem", position: 2, name: "About", item: "https://dhirendrasinghdhami.com.np/about" },
+          ],
+        },
+      ]}
     />
     <ScrollProgressBar />
     <Navbar />

@@ -19,7 +19,7 @@ const socialLinks = [
     underline: "bg-[#E4405F]",
   },
   {
-    href:  "https://linkedin.com/in/dhirendraxd",
+    href:  "https://www.linkedin.com/in/dhirendra-singh-dhami/",
     label: "LinkedIn",
     svglName: "LinkedIn",
     color: "text-[#0A66C2] group-hover:text-[#08539d]",

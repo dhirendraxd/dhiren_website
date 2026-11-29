@@ -40,7 +40,7 @@ const experiences: ExperienceConfig[] = [
     order: 3,
     title: "Business Operations Intern",
     company: "Paramendo Nepal",
-    link: "https://www.linkedin.com/in/dhirendrasinghdhami/edit/forms/position/2952537919/",
+    link: "https://www.linkedin.com/in/dhirendra-singh-dhami/",
     dateConfig: {
       start: "2026-08",
     },

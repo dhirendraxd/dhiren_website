@@ -23,7 +23,7 @@ const homeSchema = [
     url: "https://dhirendrasinghdhami.com.np/",
     image: "https://dhirendrasinghdhami.com.np/optimized_images/untitled-design.webp",
     sameAs: [
-      "https://www.linkedin.com/in/dhirendraxd/",
+      "https://www.linkedin.com/in/dhirendra-singh-dhami/",
       "https://github.com/dhirendraxd",
       "https://www.instagram.com/dhirendraxd/",
       "https://www.behance.net/dhirendraxd",
@@ -83,6 +83,7 @@ const Index = () => {
         canonicalPath="/"
         image={heroImage}
         imageAlt="Portrait illustration of Dhiren on the homepage"
+        preloadImage={false}
         type="website"
         keywords={["Dhirendra Singh Dhami", "Dhiren", "digital marketer Nepal", "SEO specialist", "communication trainer", "content strategy", "youth advocacy", "climate justice", "digital rights", "internet governance"]}
         schema={homeSchema}

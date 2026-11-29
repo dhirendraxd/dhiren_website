@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:dhirendrasinghdhami.com.np:portfolio-guide",
+      "displayName": "Dhiren Portfolio Guide",
+      "type": "text/markdown",
+      "url": "https://dhirendrasinghdhami.com.np/llms.txt",
+      "description": "Concise, machine-readable guide to Dhirendra Singh Dhami's portfolio, professional focus, project case studies, and contact links.",
+      "tags": [
+        "portfolio",
+        "digital marketing",
+        "SEO",
+        "youth advocacy",
+        "projects"
+      ],
+      "representativeQueries": [
+        "Find Dhiren's digital marketing and SEO portfolio.",
+        "What projects has Dhiren worked on in climate education, civic technology, and AI?",
+        "How can I contact Dhiren about digital marketing or communication training?"
+      ]
+    }
+  ]
+}

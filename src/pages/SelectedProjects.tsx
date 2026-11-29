@@ -28,18 +28,28 @@ const sections = [
 
 const INITIAL_SHOW = 3;
 
-const projectsSchema = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	name: "Projects | Dhirendra Singh Dhami",
-	description: "A focused collection of Dhiren's featured projects.",
-	url: "https://dhirendrasinghdhami.com.np/projects",
-	isPartOf: {
-		"@type": "WebSite",
-		name: "Dhirendra Singh Dhami Portfolio",
-		url: "https://dhirendrasinghdhami.com.np/",
+const projectsSchema = [
+	{
+		"@context": "https://schema.org",
+		"@type": "CollectionPage",
+		name: "Projects | Dhirendra Singh Dhami",
+		description: "A focused collection of Dhiren's featured projects.",
+		url: "https://dhirendrasinghdhami.com.np/projects",
+		isPartOf: {
+			"@type": "WebSite",
+			name: "Dhirendra Singh Dhami Portfolio",
+			url: "https://dhirendrasinghdhami.com.np/",
+		},
 	},
-};
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "Home", item: "https://dhirendrasinghdhami.com.np/" },
+			{ "@type": "ListItem", position: 2, name: "Projects", item: "https://dhirendrasinghdhami.com.np/projects" },
+		],
+	},
+];
 
 const ProjectCard = ({
 	project,
@@ -105,7 +115,7 @@ const ProjectCard = ({
 								<span key={tag} className="inline-flex items-center gap-1.5">
 									<span className={tag === "Community"
 										? "bg-[#2d2a28] px-2 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[#f5f1eb]"
-										: "text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[#a89f96]"}
+										: "text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-[#6f655a]"}
 									>
 										{tag}
 									</span>
@@ -145,6 +155,13 @@ const ProjectsPage = () => {
 			<Navbar />
 
 			<main className="mx-auto max-w-[84rem] px-6 pt-28 pb-20 font-rajdhani sm:px-8 lg:px-12">
+				<nav aria-label="Breadcrumb" className="mb-8 text-[0.78rem] text-[#6f655a]">
+					<ol className="flex items-center gap-2">
+						<li><Link to="/" className="underline-offset-4 hover:text-[#7A3A30] hover:underline">Home</Link></li>
+						<li aria-hidden="true">/</li>
+						<li aria-current="page" className="font-medium text-[#3a3a3a]">Projects</li>
+					</ol>
+				</nav>
 				<motion.div
 					initial={{ opacity: 0, y: 18 }}
 					animate={{ opacity: 1, y: 0 }}
@@ -162,7 +179,7 @@ const ProjectsPage = () => {
 								</p>
 								<span className="inline-flex items-center gap-1.5 self-start md:self-auto">
 									<span className="font-mono text-[0.62rem] tabular-nums text-[#7A3A30] font-semibold">{String(totalProjects).padStart(2, "0")}</span>
-									<span className="text-[0.62rem] uppercase tracking-[0.16em] text-[#a89f96]">projects total</span>
+									<span className="text-[0.62rem] uppercase tracking-[0.16em] text-[#6f655a]">projects total</span>
 								</span>
 							</div>
 						</div>
@@ -196,16 +213,16 @@ const ProjectsPage = () => {
 										<div className="flex flex-1 items-baseline justify-between gap-4 border-b border-[#e0d8cf] pb-3">
 											<div className="flex items-baseline gap-3 flex-wrap">
 												<h2 className="font-rajdhani text-[1.25rem] font-bold tracking-tight text-[#3a3a3a]">{section.label}</h2>
-												<span className="text-[0.78rem] text-[#9a9089] hidden sm:inline">{section.description}</span>
+												<span className="text-[0.78rem] text-[#6f655a] hidden sm:inline">{section.description}</span>
 											</div>
-											<span className="shrink-0 font-mono text-[0.62rem] text-[#a89f96]">
+											<span className="shrink-0 font-mono text-[0.62rem] text-[#6f655a]">
 												{all.length} {all.length === 1 ? "project" : "projects"}
 											</span>
 										</div>
 									</div>
 
 									{all.length === 0 ? (
-										<p className="text-[0.82rem] text-[#a89f96] italic">Case studies coming soon.</p>
+										<p className="text-[0.82rem] text-[#6f655a] italic">Case studies coming soon.</p>
 									) : (
 										<>
 											{/* Featured first card — full width */}

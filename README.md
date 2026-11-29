@@ -195,7 +195,7 @@ Ambassador: NetMission.Asia (Internet governance & digital rights)
 
 - 📧 **Email:** dhirendraxd@gmail.com
 - 📱 **Phone:** +977-9862478859
-- 🔗 **LinkedIn:** [linkedin.com/in/dhirendrasinghdhami](https://www.linkedin.com/in/dhirendrasinghdhami/)
+- 🔗 **LinkedIn:** [linkedin.com/in/dhirendra-singh-dhami](https://www.linkedin.com/in/dhirendra-singh-dhami/)
 - 🐙 **GitHub:** [github.com/dhirendraxd](https://github.com/dhirendraxd)
 - 𝕏 **Twitter/X:** [@dhirendra_jsx](https://x.com/dhirendra_jsx)
 
@@ -242,7 +242,7 @@ Organic and human-first. The site uses best practices instead of stuffing phrase
   "sameAs": [
     "https://github.com/dhirendraxd",
     "https://x.com/dhirendra_jsx",
-    "https://www.linkedin.com/in/dhirendrasinghdhami/"
+    "https://www.linkedin.com/in/dhirendra-singh-dhami/"
   ]
 }
 ```
@@ -345,7 +345,7 @@ Suggestions welcome—open an issue or fork the repo.
 | Type | Link |
 |------|------|
 | Email | `dhirendraxd@gmail.com` |
-| LinkedIn | [https://www.linkedin.com/in/dhirendrasinghdhami/](https://www.linkedin.com/in/dhirendrasinghdhami/) |
+| LinkedIn | [https://www.linkedin.com/in/dhirendra-singh-dhami/](https://www.linkedin.com/in/dhirendra-singh-dhami/) |
 | X (Twitter) | [https://x.com/dhirendra_jsx](https://x.com/dhirendra_jsx) |
 | Portfolio | [https://dhirendrasinghdhami.com.np](https://dhirendrasinghdhami.com.np) |
 

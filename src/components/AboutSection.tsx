@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Megaphone, Code2, Users } from "lucide-react"
 import { Link } from "react-router-dom";
 import { getRelevantExperiences } from "@/data/affiliations";
 import { issueHiveThumbnail } from "@/data/projectDetails";
-import { assetPath } from "@/lib/assetPath";
+import { assetPath, responsiveAssetSrcSet } from "@/lib/assetPath";
 
 const AboutSection = () => {
   const [showAllExperiences, setShowAllExperiences] = useState(false);
@@ -32,13 +32,22 @@ const AboutSection = () => {
 
   const experiments = getRelevantExperiences();
 
-  const projects = [
+  const projects: Array<{
+    id: number;
+    type: string;
+    title: string;
+    description: string;
+    image: string;
+    srcSet?: string;
+    href: string;
+  }> = [
     {
       id: 2,
       type: "Community",
       title: "Climate Literacy & Environmental Awareness Project ",
       description: "Facilitated a four-day climate education program for Grade 9–10 students in Helambu, connecting local environmental challenges with climate change and climate justice.",
       image: assetPath("civic-tech.webp"),
+      srcSet: responsiveAssetSrcSet("civic-tech.webp"),
       href: "/projects/climate-literacy-all-in-fellowship",
     },
     {
@@ -47,6 +56,7 @@ const AboutSection = () => {
       title: "Pulse AI : AI-Powered Content Engine for Script & Video Generation",
       description: "An AI-powered content engine that turns online information into scripts, content ideas, and videos.",
       image: assetPath("2nd-new.webp"),
+      srcSet: responsiveAssetSrcSet("2nd-new.webp"),
       href: "/projects/pulse-ai",
     },
     {
@@ -113,7 +123,7 @@ const AboutSection = () => {
                         className={isAccent ? "text-[#FFF5F0]/75" : "text-[#3a3a3a]/70"}
                         strokeWidth={1.75}
                       />
-                      <span className={`font-mono text-[0.72rem] tabular-nums select-none ${isAccent ? "text-[#FFF5F0]/25" : "text-[#3a3a3a]/20"}`}>
+                      <span className={`font-mono text-[0.72rem] tabular-nums select-none ${isAccent ? "text-[#FFF5F0]/80" : "text-[#6f655a]"}`}>
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
@@ -127,6 +137,7 @@ const AboutSection = () => {
 
                   <Link
                     to={area.href}
+                    aria-label={`Explore ${area.title}`}
                     className={`group mt-6 inline-flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-200 ${
                       isAccent ? "text-[#FFF5F0]/70 hover:text-[#FFF5F0] hover:underline underline-offset-4 decoration-[#FFF5F0]/40" : "text-[#6f655a] hover:text-[#7A3A30] hover:underline underline-offset-4 decoration-[#7A3A30]/40"
                     }`}
@@ -181,7 +192,7 @@ const AboutSection = () => {
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
-                      <h4 className={`font-bold tracking-tight ${isDark ? "text-[1.15rem] text-white" : "text-[1.08rem] text-[#3a3a3a]"}`}>{item.title}</h4>
+                      <h3 className={`font-bold tracking-tight ${isDark ? "text-[1.15rem] text-white" : "text-[1.08rem] text-[#3a3a3a]"}`}>{item.title}</h3>
                       {item.link ? (
                         <a
                           href={item.link}
@@ -197,14 +208,14 @@ const AboutSection = () => {
                         </span>
                       )}
                       {item.suffix && (
-                        <span className={`ml-2 ${isDark ? "text-[0.88rem] text-[#6f655a]" : "text-[0.84rem] text-[#a89f96]"}`}>{item.suffix}</span>
+                        <span className={`ml-2 ${isDark ? "text-[0.88rem] text-[#c8bfb5]" : "text-[0.84rem] text-[#6f655a]"}`}>{item.suffix}</span>
                       )}
                     </div>
                   </div>
 
                   <div className="shrink-0 whitespace-nowrap">
                     <span className={`font-semibold ${isDark ? "text-[1rem] text-white" : "text-[0.94rem] text-[#3a3a3a]"}`}>{item.dateRange}</span>
-                    <span className={`ml-1.5 ${isDark ? "text-[0.88rem] text-[#6f655a]" : "text-[0.84rem] text-[#a89f96]"}`}>· {item.duration}</span>
+                    <span className={`ml-1.5 ${isDark ? "text-[0.88rem] text-[#c8bfb5]" : "text-[0.84rem] text-[#6f655a]"}`}>· {item.duration}</span>
                   </div>
                 </motion.div>
               );
@@ -241,9 +252,9 @@ const AboutSection = () => {
           >
             <div className="h-px w-full bg-gradient-to-r from-transparent via-[#e9e1d6] to-transparent mb-8" />
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <h3 className="font-rajdhani text-[clamp(1.8rem,3.2vw,2.8rem)] font-bold tracking-tight text-[#3a3a3a] leading-tight">
+              <h2 className="font-rajdhani text-[clamp(1.8rem,3.2vw,2.8rem)] font-bold tracking-tight text-[#3a3a3a] leading-tight">
                 Things I've Made
-              </h3>
+              </h2>
               <p className="text-[0.88rem] text-[#6f655a] leading-[1.72] max-w-[36ch] md:text-right">
                 Community programs, platform concepts, and a campus tool that won an award.
               </p>
@@ -269,9 +280,9 @@ const AboutSection = () => {
                       {project.type}
                     </p>
 
-                    <h4 className="mt-2.5 font-rajdhani text-[1.5rem] md:text-[1.85rem] font-bold tracking-tight leading-snug text-[#3a3a3a] max-w-xl">
+                    <h3 className="mt-2.5 font-rajdhani text-[1.5rem] md:text-[1.85rem] font-bold tracking-tight leading-snug text-[#3a3a3a] max-w-xl">
                       {project.title}
-                    </h4>
+                    </h3>
                     {project.description && (
                       <p className="mt-3 max-w-xl text-[0.9rem] leading-[1.7] text-[#6f655a]">
                         {project.description}
@@ -281,6 +292,7 @@ const AboutSection = () => {
                     <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                       <Link
                         to={project.href}
+                        aria-label={`Explore ${project.title}`}
                         className="group inline-flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#3a3a3a] transition-colors hover:text-[#7A3A30]"
                       >
                         <span className="relative after:absolute after:left-0 after:-bottom-px after:h-px after:w-0 after:bg-[#7A3A30] after:transition-all after:duration-200 group-hover:after:w-full">
@@ -296,13 +308,14 @@ const AboutSection = () => {
                     <Link to={project.href} aria-label={project.title} className="block w-full max-w-[34rem] overflow-hidden">
                       {project.image ? (
                         <img
+                          srcSet={project.srcSet}
                           src={project.image}
                           alt={`${project.title} project thumbnail`}
                           loading="lazy"
                           decoding="async"
                           width={544}
                           height={340}
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 544px"
+                          sizes="(max-width: 640px) calc(100vw - 4rem), (min-width: 1024px) calc((100vw - 9.5rem) / 2), 544px"
                           className="aspect-[16/10] w-full object-cover"
                         />
                       ) : (
