@@ -54,6 +54,21 @@ describe("ConnectSection", () => {
     expect(await screen.findByText(/message sent/i)).toBeInTheDocument();
   });
 
+  it("offers a direct email link when EmailJS is not configured", () => {
+    vi.stubEnv("VITE_EMAILJS_SERVICE_ID", "");
+    vi.stubEnv("VITE_EMAILJS_TEMPLATE_ID", "");
+    vi.stubEnv("VITE_EMAILJS_PUBLIC_KEY", "");
+
+    render(<ConnectSection />);
+
+    expect(screen.getByText(/the contact form is unavailable right now/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /email dhiren/i })).toHaveAttribute(
+      "href",
+      "mailto:dhirendraxd@gmail.com?subject=Portfolio%20inquiry",
+    );
+    expect(sendMock).not.toHaveBeenCalled();
+  });
+
   it("silently skips the real send and shows success when the honeypot is filled", async () => {
     render(<ConnectSection />);
 

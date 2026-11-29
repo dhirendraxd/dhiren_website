@@ -28,6 +28,10 @@ function validate(data: Fields): Errors {
 }
 
 const ConnectSection = () => {
+  const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+  const emailConfigured = Boolean(serviceId && templateId && publicKey);
   const [formData, setFormData] = useState<Fields>({ name: "", subject: "", email: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Touched>({});
@@ -100,10 +104,6 @@ const ConnectSection = () => {
       setSubmitted(true);
       return;
     }
-
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
     if (!serviceId || !templateId || !publicKey) {
       console.error("EmailJS is not configured: missing VITE_EMAILJS_* environment variables.");
@@ -184,7 +184,25 @@ const ConnectSection = () => {
             </div>
 
             <AnimatePresence mode="wait">
-              {submitted ? (
+              {!emailConfigured ? (
+                <motion.div
+                  key="email-fallback"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="w-full max-w-4xl flex flex-col items-center gap-4 py-10"
+                >
+                  <p className="font-rajdhani text-[1.2rem] tracking-tight text-[#3a3a3a]">
+                    The contact form is unavailable right now. You can email me directly instead.
+                  </p>
+                  <a
+                    href="mailto:dhirendraxd@gmail.com?subject=Portfolio%20inquiry"
+                    className="inline-flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-[#7A3A30] underline underline-offset-4"
+                  >
+                    Email Dhiren <ArrowRight size={13} aria-hidden="true" />
+                  </a>
+                </motion.div>
+              ) : submitted ? (
                 <motion.div
                   key="success"
                   initial={{ opacity: 0, y: 10 }}
