@@ -30,6 +30,14 @@ const experiences: ExperienceConfig[] = [
   },
   {
     order: 2,
+    title: "Communications & Graphic Designer",
+    company: "Rotaract Club of Kirtipur",
+    dateConfig: {
+      start: "2025-06",
+    },
+  },
+  {
+    order: 3,
     title: "Business Operations Intern",
     company: "Paramendo Nepal",
     link: "https://www.linkedin.com/in/dhirendrasinghdhami/edit/forms/position/2952537919/",
@@ -38,7 +46,7 @@ const experiences: ExperienceConfig[] = [
     },
   },
   {
-    order: 3,
+    order: 4,
     title: "Fellow",
     company: "ALL In Foundation (AIF)",
     link: "https://www.facebook.com/allinfoundationnp/",
@@ -48,21 +56,13 @@ const experiences: ExperienceConfig[] = [
     },
   },
   {
-    order: 4,
+    order: 5,
     title: "Sustainability Mentee",
     company: "Sustainability Solutions",
     link: "https://sustainability.com.np/",
     dateConfig: {
       start: "2025-08",
       end: "2025-12",
-    },
-  },
-  {
-    order: 5,
-    title: "Board Member — Communications & Graphic Design",
-    company: "Rotaract Club of Kirtipur",
-    dateConfig: {
-      start: "2025-06",
     },
   },
 ];
