@@ -4,7 +4,7 @@ interface ExperienceConfig {
   order: number;
   title: string;
   company: string;
-  link: string;
+  link?: string;
   dateConfig: DateConfig;
   suffix?: string;
 }
@@ -15,7 +15,7 @@ export interface RelevantExperience {
   suffix?: string;
   dateRange: string;
   duration: string;
-  link: string;
+  link?: string;
 }
 
 const experiences: ExperienceConfig[] = [
@@ -55,6 +55,14 @@ const experiences: ExperienceConfig[] = [
     dateConfig: {
       start: "2025-08",
       end: "2025-12",
+    },
+  },
+  {
+    order: 5,
+    title: "Board Member — Communications & Graphic Design",
+    company: "Rotaract Club of Kirtipur",
+    dateConfig: {
+      start: "2025-06",
     },
   },
 ];

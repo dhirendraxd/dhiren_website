@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Megaphone, Code2, Users } from "lucide-react"
 import { Link } from "react-router-dom";
 import { getRelevantExperiences } from "@/data/affiliations";
 import { issueHiveThumbnail } from "@/data/projectDetails";
+import { assetPath } from "@/lib/assetPath";
 
 const AboutSection = () => {
   const [showAllExperiences, setShowAllExperiences] = useState(false);
@@ -35,19 +36,24 @@ const AboutSection = () => {
     {
       id: 2,
       type: "Community",
-      title: "Climate Literacy & Environmental Awareness Project — All In Solution Fellowship",
+      title: "Climate Literacy & Environmental Awareness Project ",
+      description: "Facilitated a four-day climate education program for Grade 9–10 students in Helambu, connecting local environmental challenges with climate change and climate justice.",
+      image: assetPath("civic-tech.webp"),
       href: "/projects/climate-literacy-all-in-fellowship",
     },
     {
       id: 3,
       type: "Tech",
-      title: "Volunteer Recruitment Platform — KEC Hack-a-LITE 2024",
-      href: "/projects/volunteer-recruitment-platform",
+      title: "Pulse AI : AI-Powered Content Engine for Script & Video Generation",
+      description: "An AI-powered content engine that turns online information into scripts, content ideas, and videos.",
+      image: assetPath("2nd-new.webp"),
+      href: "/projects/pulse-ai",
     },
     {
       id: 1,
       type: "Tech",
-      title: "Issue Hive — 3rd Prize at KIST IT Fair 2082",
+      title: "Issue Hive : Connecting Students with Campus Issue Resolution",
+      description: "A student-first platform for submitting, supporting, and tracking campus issues transparently.",
       image: issueHiveThumbnail,
       href: "/projects/issue-hive-awarded-3rd-prize-at-kist-fair-2082",
     },
@@ -176,14 +182,20 @@ const AboutSection = () => {
                     </span>
                     <div>
                       <h4 className={`font-bold tracking-tight ${isDark ? "text-[1.15rem] text-white" : "text-[1.08rem] text-[#3a3a3a]"}`}>{item.title}</h4>
-                      <a
-                        href={item.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`${isDark ? "text-[1rem] text-[#c8bfb5] hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" : "text-[0.94rem] text-[#6f655a]"}`}
-                      >
-                        {item.company}
-                      </a>
+                      {item.link ? (
+                        <a
+                          href={item.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`${isDark ? "text-[1rem] text-[#c8bfb5] hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" : "text-[0.94rem] text-[#6f655a]"}`}
+                        >
+                          {item.company}
+                        </a>
+                      ) : (
+                        <span className={`block ${isDark ? "text-[1rem] text-[#c8bfb5]" : "text-[0.94rem] text-[#6f655a]"}`}>
+                          {item.company}
+                        </span>
+                      )}
                       {item.suffix && (
                         <span className={`ml-2 ${isDark ? "text-[0.88rem] text-[#6f655a]" : "text-[0.84rem] text-[#a89f96]"}`}>{item.suffix}</span>
                       )}
@@ -260,6 +272,11 @@ const AboutSection = () => {
                     <h4 className="mt-2.5 font-rajdhani text-[1.5rem] md:text-[1.85rem] font-bold tracking-tight leading-snug text-[#3a3a3a] max-w-xl">
                       {project.title}
                     </h4>
+                    {project.description && (
+                      <p className="mt-3 max-w-xl text-[0.9rem] leading-[1.7] text-[#6f655a]">
+                        {project.description}
+                      </p>
+                    )}
 
                     <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                       <Link
@@ -290,7 +307,7 @@ const AboutSection = () => {
                         />
                       ) : (
                         <div className="flex aspect-[16/10] w-full items-end bg-[linear-gradient(135deg,#f0e8de_0%,#e0d0be_100%)] p-6 text-xl font-bold text-[#3a3a3a]">
-                          Volunteer Recruitment Platform
+                          {project.title}
                         </div>
                       )}
                     </Link>

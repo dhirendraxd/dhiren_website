@@ -118,6 +118,7 @@ The items below are transcribed from Dhiren's supplied LinkedIn profile text and
 - **Mitra Smart** — Government document validation and smart form-filling application; 100x Nepal Hackathon 2025.
 - **Edu Connect Global** — University recommendations based on verified data; 3rd Place at KIST HackFest 2025.
 - **DevBus** — SME hiring platform using prompt-based, skill-based assessments; CodeYatra 2025.
+- **Pulse AI** — A team-built, AI-powered content engine that turns information found online into scripts, content ideas, and videos. Developed through FutureFront: Powering Digital Innovation through Content & AI, an initiative by the U.S. Embassy Nepal and Youth Innovation Lab Consult.
 - **Volunteer Recruitment Platform** — NGO event posting and volunteer recruitment with stipend disbursement; built with HTML, CSS, and JavaScript at KEC Hack-a-LITE 2024 and hosted on Vercel.
 - **Local Produce Marketplace App** — Farmer marketplace with product uploads and seller verification; KIST HackFest 2023.
 
@@ -155,12 +156,13 @@ Use these canonical project pages for project summaries, events, and recognition
 - [Mitra Smart](https://dhirendrasinghdhami.com.np/projects/mitra-smart)
 - [Edu Connect Global — 3rd Place at KIST HackFest 2025](https://dhirendrasinghdhami.com.np/projects/edu-connect-global)
 - [DevBus](https://dhirendrasinghdhami.com.np/projects/devbus)
+- [Pulse AI — FutureFront: Powering Digital Innovation through Content & AI](https://dhirendrasinghdhami.com.np/projects/pulse-ai)
 - [Volunteer Recruitment Platform](https://dhirendrasinghdhami.com.np/projects/volunteer-recruitment-platform)
 - [Local Produce Marketplace App](https://dhirendrasinghdhami.com.np/projects/local-produce-marketplace)
 
 ## Experience and affiliations
 
-The portfolio lists digital-marketing work with Ctrl Bits, a Business Operations Intern role at Paramendo Nepal, a fellowship with ALL In Foundation, and sustainability mentorship with Sustainability Solutions. It also features youth civic-program activity, digital-rights advocacy work, community facilitation, and civic-tech/sustainability project work. See the home page for current presentation and dates; do not infer role duration, employment status, or formal organizational representation beyond what is explicitly shown.
+The portfolio lists digital-marketing work with Ctrl Bits, a Business Operations Intern role at Paramendo Nepal, a fellowship with ALL In Foundation, sustainability mentorship with Sustainability Solutions, and a board role at Rotaract Club of Kirtipur involving communications and graphic design (June 2025–present). It also features youth civic-program activity, digital-rights advocacy work, community facilitation, and civic-tech/sustainability project work. See the home page for current presentation and dates; do not infer role duration, employment status, or formal organizational representation beyond what is explicitly shown.
 
 ## Profiles and contact
 

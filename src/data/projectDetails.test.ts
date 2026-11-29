@@ -4,7 +4,7 @@ import { getProjectBySlug, projectDetails } from "./projectDetails";
 describe("technology project details", () => {
   const techProjects = projectDetails.filter((project) => project.serviceSlug === "tech-projects");
 
-  it("lists the nine projects from the supplied résumé", () => {
+  it("lists the résumé projects and the added Pulse AI project", () => {
     expect(techProjects.map((project) => project.title)).toEqual([
       "Issue Hive",
       "SmartTrails",
@@ -13,6 +13,7 @@ describe("technology project details", () => {
       "Mitra Smart",
       "Edu Connect Global",
       "DevBus",
+      "Pulse AI",
       "Volunteer Recruitment Platform",
       "Local Produce Marketplace App",
     ]);
@@ -37,6 +38,14 @@ describe("technology project details", () => {
       title: "Climate Literacy & Environmental Awareness Project",
       event: "All In Solution Fellowship 2026",
       category: "Climate Education",
+    });
+  });
+
+  it("records Pulse AI with its stated program", () => {
+    expect(getProjectBySlug("pulse-ai")).toMatchObject({
+      title: "Pulse AI",
+      event: "FutureFront: Powering Digital Innovation through Content & AI",
+      summary: expect.stringContaining("turns information found online into scripts, content ideas, and videos"),
     });
   });
 });

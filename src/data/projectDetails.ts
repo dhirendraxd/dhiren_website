@@ -379,6 +379,15 @@ export const projectDetails: ProjectDetail[] = [
     tags: ["SME Hiring", "Skill Assessments", "AI"],
   },
   {
+    slug: "pulse-ai",
+    title: "Pulse AI",
+    serviceSlug: "tech-projects",
+    category: "AI Project",
+    event: "FutureFront: Powering Digital Innovation through Content & AI",
+    summary: "Pulse AI is a team-built, AI-powered content engine that turns information found online into scripts, content ideas, and videos. It was developed through FutureFront: Powering Digital Innovation through Content & AI, an initiative by the U.S. Embassy Nepal and Youth Innovation Lab Consult.",
+    tags: ["Artificial Intelligence", "Content Creation", "Innovation Program"],
+  },
+  {
     slug: "volunteer-recruitment-platform",
     title: "Volunteer Recruitment Platform",
     serviceSlug: "tech-projects",

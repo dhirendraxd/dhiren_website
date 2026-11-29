@@ -351,7 +351,7 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
   "tech-projects": {
     badge: "",
     heroTitle: "Hackathons and Builds",
-    heroSummary: "Nine named projects spanning tourism, equipment sharing, messaging, civic reporting, education, hiring, volunteering, and local marketplaces.",
+    heroSummary: "Named projects spanning tourism, equipment sharing, messaging, civic reporting, education, hiring, AI innovation, volunteering, and local marketplaces.",
     skillHighlights: [
       "Tourism & Travel",
       "Civic Tech",

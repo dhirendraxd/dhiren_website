@@ -127,6 +127,8 @@ const ProjectsPage = () => {
 	const featuredImage = projectDetails.find((p) => p.image)?.image ?? issueHiveThumbnail;
 	const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 	const totalProjects = projectDetails.length;
+	const techProjects = projectDetails.filter((project) => project.serviceSlug === "tech-projects");
+	const awardWinningProjects = techProjects.filter((project) => project.recognition);
 
 	return (
 		<div className="min-h-screen bg-[#f5f1eb] text-[#3a3a3a]">
@@ -156,7 +158,7 @@ const ProjectsPage = () => {
 							</h1>
 							<div className="flex flex-col gap-3 md:items-end">
 								<p className="max-w-[32ch] text-[0.93rem] leading-[1.75] text-[#6f655a] md:text-right">
-									Marketing and community work alongside nine named builds, including two award-winning hackathon projects.
+									Marketing and community work alongside {techProjects.length} named builds, including {awardWinningProjects.length} award-winning projects.
 								</p>
 								<span className="inline-flex items-center gap-1.5 self-start md:self-auto">
 									<span className="font-mono text-[0.62rem] tabular-nums text-[#7A3A30] font-semibold">{String(totalProjects).padStart(2, "0")}</span>

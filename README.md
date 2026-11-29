@@ -40,6 +40,7 @@ Great question. I've spent the past year proving that **career specialization is
 - **Mitra Smart** – Government document validation and smart form filling
 - **Edu Connect Global** – University recommendations using verified data; 3rd Place at KIST HackFest 2025
 - **DevBus** – Prompt-based skill assessments for SME hiring
+- **Pulse AI** – An AI-powered content engine that turns online information into scripts, content ideas, and videos; developed through FutureFront by Youth Innovation Lab Consult and the U.S. Embassy Nepal
 - **Volunteer Recruitment Platform** – NGO events and volunteer recruitment; KEC Hack-a-LITE 2024
 - **Local Produce Marketplace App** – Farmer listings and seller verification; KIST HackFest 2023
 
