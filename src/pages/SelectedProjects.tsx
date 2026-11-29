@@ -93,6 +93,9 @@ const ProjectCard = ({
 					<h3 className={`font-bold tracking-tight text-[#3a3a3a] leading-snug transition-colors duration-200 group-hover:text-[#7A3A30] ${featured ? "text-[1.15rem]" : "text-[0.95rem]"}`}>
 						{project.title}
 					</h3>
+					{project.recognition && (
+						<p className="text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-[#7A3A30]">{project.recognition}</p>
+					)}
 					{featured && (
 						<p className="text-[0.9rem] leading-[1.65] text-[#6f655a] line-clamp-2">{project.summary}</p>
 					)}
@@ -153,7 +156,7 @@ const ProjectsPage = () => {
 							</h1>
 							<div className="flex flex-col gap-3 md:items-end">
 								<p className="max-w-[32ch] text-[0.93rem] leading-[1.75] text-[#6f655a] md:text-right">
-									Community programs, platform concepts, and a campus tool that won an award — each with a case study.
+									Marketing and community work alongside nine named builds, including two award-winning hackathon projects.
 								</p>
 								<span className="inline-flex items-center gap-1.5 self-start md:self-auto">
 									<span className="font-mono text-[0.62rem] tabular-nums text-[#7A3A30] font-semibold">{String(totalProjects).padStart(2, "0")}</span>

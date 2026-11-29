@@ -5,7 +5,7 @@ import { Link, Navigate, useParams, useNavigate } from "react-router-dom";
 import Seo from "@/components/Seo";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import { getRelevantExperiences } from "@/data/affiliations";
-import { issueHiveThumbnail, projectDetails } from "@/data/projectDetails";
+import { projectDetails } from "@/data/projectDetails";
 import digitalMarketingAnalyticsIcon from "@/assets/digital-marketing-icons/analytics.webp";
 import digitalMarketingBriefcaseIcon from "@/assets/digital-marketing-icons/briefcase.webp";
 import digitalMarketingClimateChangeIcon from "@/assets/digital-marketing-icons/climate-change.webp";
@@ -22,7 +22,6 @@ import digitalMarketingSocialMediaIcon from "@/assets/digital-marketing-icons/so
 import digitalMarketingVolunteeringIcon from "@/assets/digital-marketing-icons/volunteering.webp";
 import techProjectCivicTechIcon from "@/assets/tech-projects/civic-tech.webp";
 import techProjectHackathonIcon from "@/assets/tech-projects/hackathon.webp";
-import techProjectClimateTechIcon from "@/assets/tech-projects/climate-tech.webp";
 import techProjectEdTechIcon from "@/assets/tech-projects/ed-tech.webp";
 import techProjectOthersIcon from "@/assets/tech-projects/others.webp";
 
@@ -52,14 +51,14 @@ type ShowcasePageConfig = {
   heroTitle: string;
   heroSummary: string;
   skillHighlights?: string[];
-  featured: ShowcaseCard[];
+  featured?: ShowcaseCard[];
   statsLabel: string;
   statsTitle: string;
   statsSummary: string;
   statsImage: string;
   stats: ShowcaseMetric[];
-  filters: string[];
-  projects: ShowcaseCard[];
+  filters?: string[];
+  projects?: ShowcaseCard[];
 };
 
 const createAbstractIllustration = (
@@ -92,17 +91,6 @@ const createAbstractIllustration = (
 };
 
 const selectedProjectIllustrations = {
-  issueHive: createAbstractIllustration(
-    "IssueHive",
-    "Issue reporting for campus voices",
-    {
-      bgStart: "#fee2e2",
-      bgEnd: "#fecaca",
-      accentA: "#7A3A30",
-      accentB: "#991b1b",
-      text: "#4c0519",
-    },
-  ),
   fellowshipCommunityLabs: createAbstractIllustration(
     "Fellowship Community Labs",
     "Collaborative social innovation sessions",
@@ -114,17 +102,6 @@ const selectedProjectIllustrations = {
       text: "#042f2e",
     },
   ),
-  ngoVolunteerManagement: createAbstractIllustration(
-    "NGO Volunteer Management",
-    "Event, matching, and operations platform",
-    {
-      bgStart: "#fee2e2",
-      bgEnd: "#fecaca",
-      accentA: "#be123c",
-      accentB: "#881337",
-      text: "#4c0519",
-    },
-  ),
 };
 
 import { assetPath } from '@/lib/assetPath';
@@ -132,7 +109,6 @@ import { assetPath } from '@/lib/assetPath';
 const imageAssets = {
   mitraSmart: assetPath('reference-image.webp'),
   eduConnect: assetPath('civic-tech.webp'),
-  devBus: assetPath('untitled-design.webp'),
   volunteerPlatform: assetPath('2nd-new.webp'),
 };
 
@@ -193,7 +169,7 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
     badge: "",
     heroTitle: "Crafting Campaigns, Building Measurable Growth",
     heroSummary:
-      "A focused view of my full-stack digital marketing work across SEO, PPC, social media, content, design, and email automation. Each project highlights measurable gains in reach, engagement, and conversions.",
+      "Digital marketing work across SEO, PPC, social media, content, design, and analytics, including optimization across 15+ websites and organic search performance across 8–9 websites.",
     skillHighlights: [
       "Search Engine Optimization (SEO)",
       "Pay-Per-Click (PPC) & SEM",
@@ -238,10 +214,8 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
     statsSummary: "",
     statsImage: imageAssets.mitraSmart,
     stats: [
-      { label: "SEO Projects", value: "20+" },
-      { label: "Paid Media Campaigns", value: "15+" },
-      { label: "Content Assets Published", value: "60+" },
-      { label: "Email Automation Flows", value: "10+" },
+      { label: "Websites Optimized", value: "15+" },
+      { label: "Monthly Organic Clicks Across 8–9 Websites", value: "~5,000" },
     ],
     filters: ["Digital Marketing"],
     projects: [
@@ -307,9 +281,8 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
     statsSummary: "",
     statsImage: imageAssets.mitraSmart,
     stats: [
-      { label: "Civic Tech", value: "6+" },
-      { label: "Governance and Democracy", value: "18+" },
-      { label: "Volunteering", value: "250+" },
+      { label: "Lovelace Talk Episodes", value: "20+" },
+      { label: "Climate Education Workshop", value: "4 days" },
     ],
     filters: ["Advocacy", "Community", "Leadership", "Sustainability"],
     projects: [
@@ -378,118 +351,22 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
   "tech-projects": {
     badge: "",
     heroTitle: "Hackathons and Builds",
-    heroSummary: "Hackathon experiments, civic tooling, and build work centered on practical delivery, validation, and iteration.",
+    heroSummary: "Nine named projects spanning tourism, equipment sharing, messaging, civic reporting, education, hiring, volunteering, and local marketplaces.",
     skillHighlights: [
-      "Workflow Automation",
-      "Others",
-      "Research & Validation",
+      "Tourism & Travel",
+      "Civic Tech",
+      "Education Technology",
+      "SME Tools",
+      "Hiring & Assessment",
+      "Agriculture & Marketplaces",
     ],
-    featured: [
-      {
-        title: "Document Validation Flow",
-        description: "AI-powered document validation and smart form guidance for public service workflows.",
-        image: imageAssets.mitraSmart,
-        date: "2025",
-        href: "/hackathon/1",
-        category: "Civic Tech",
-      },
-      {
-        title: "University Fit Engine",
-        description: "University matching platform combining profile intelligence and recommendation logic.",
-        image: imageAssets.eduConnect,
-        date: "2025",
-        href: "/hackathon/2",
-        category: "AI",
-      },
-      {
-        title: "AI Hiring Assessment Flow",
-        description: "SME recruitment workflow using AI-assisted assessment and matching mechanisms.",
-        image: imageAssets.devBus,
-        date: "2025",
-        href: "/hackathon/3",
-        category: "AI",
-      },
-      {
-        title: "Volunteer Recruitment Platform",
-        description: "Volunteer recruitment and matching flow for web-based community operations.",
-        image: imageAssets.volunteerPlatform,
-        date: "2024",
-        href: "/hackathon/4",
-        category: "Web Platform",
-      },
-    ],
-    statsLabel: "Statistics",
-    statsTitle: "Technical Delivery in Numbers",
+    statsLabel: "Project Counts",
+    statsTitle: "Technology Projects in Numbers",
     statsSummary: "",
     statsImage: imageAssets.mitraSmart,
     stats: [
-      { label: "Hackathon Builds", value: "12+" },
-      { label: "Civic Tech", value: "6+" },
-      { label: "Climate Tech", value: "4+" },
-      { label: "Ed Tech", value: "8+" },
-    ],
-    filters: ["Hackathon", "Web Platform", "AI", "Civic Tech"],
-    projects: [
-      {
-        title: "University Fit Engine",
-        description: "Recommendation logic and student profile matching for admission discovery.",
-        image: imageAssets.eduConnect,
-        date: "20 Feb 2025",
-        href: "/hackathon/2",
-        category: "AI",
-      },
-      {
-        title: "AI Hiring Assessment Flow",
-        description: "Prompt-based assessment sequence with role-matching and ranking support.",
-        image: imageAssets.devBus,
-        date: "16 Apr 2025",
-        href: "/hackathon/3",
-        category: "AI",
-      },
-      {
-        title: "Issue Hive - Awarded 3rd Prize at KIST Fair 2082",
-        description: "College-focused platform for students to submit, support, and track campus issues transparently.",
-        image: issueHiveThumbnail,
-        date: "Feb 2026",
-        href: "/hackathon/1",
-        category: "Campus Innovation",
-      },
-      {
-        title: "NGO Volunteer Management",
-        description: "Event publishing and volunteer matching system with stipend processing support.",
-        image: selectedProjectIllustrations.ngoVolunteerManagement,
-        date: "04 Oct 2024",
-        href: "/hackathon/4",
-        category: "Web Platform",
-      },
-      {
-        title: "Cloud Community Toolkit",
-        description: "Workshop support resources and platform docs for technical community sessions.",
-        date: "09 Jul 2025",
-        href: "/affiliations/2",
-        category: "Hackathon",
-      },
-      {
-        title: "Impact Program Microsite",
-        description: "Fast prototype structure for social initiative updates and onboarding flows.",
-        date: "27 Mar 2026",
-        href: "/affiliations/1",
-        category: "Web Platform",
-      },
-      {
-        title: "Digital Rights Resource Portal",
-        description: "Knowledge-sharing interface to present governance resources in digestible format.",
-        date: "06 Feb 2026",
-        href: "/affiliations/3",
-        category: "Civic Tech",
-      },
-      {
-        title: "Sustainability Idea Sandbox",
-        description: "Interactive concept board for testing sustainable business solution hypotheses.",
-        date: "30 Dec 2025",
-        href: "/affiliations/6",
-        category: "Hackathon",
-      },
+      { label: "Named Projects", value: String(techProjects.length) },
+      { label: "Award-Winning Builds", value: String(techProjects.filter((project) => project.recognition).length) },
     ],
   },
 };
@@ -525,6 +402,14 @@ type ExperienceSection = {
   summary: string;
   steps: ExperienceStep[];
 };
+
+const techProjects = projectDetails.filter((project) => project.serviceSlug === "tech-projects");
+const techProjectExperienceSteps: ExperienceStep[] = techProjects.map((project) => ({
+  title: project.title,
+  description: project.summary,
+  dateLabel: project.event ?? project.date ?? "Hackathon project",
+  icon: Search,
+}));
 
 const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
   "digital-marketing": {
@@ -645,49 +530,11 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
     ],
   },
   "tech-projects": {
-    badge: "WORK EXPERIENCE",
-    titleLineOne: "Work experience",
-    titleLineTwo: "behind every build",
-    summary:
-      "A snapshot of prototyping, API integration, delivery coordination, and debugging work that supports the technical side of the portfolio.",
-    steps: [
-      {
-        title: "Rapid Prototyping",
-        description: "Turning ideas into usable interfaces and working flows quickly enough to validate them early.",
-        dateLabel: "2024 - 2025",
-        icon: Search,
-      },
-      {
-        title: "Feature Implementation",
-        description: "Building pages and interactions that keep the product focused and usable.",
-        dateLabel: "2025",
-        icon: Share2,
-      },
-      {
-        title: "API Integration",
-        description: "Connecting external data and services into the product without breaking the flow.",
-        dateLabel: "2025",
-        icon: BarChart3,
-      },
-      {
-        title: "Debugging & Refinement",
-        description: "Finding issues, tightening behavior, and improving performance under pressure.",
-        dateLabel: "2025 - 2026",
-        icon: LineChart,
-      },
-      {
-        title: "Team Delivery",
-        description: "Keeping work coordinated across teammates, deadlines, and changing requirements.",
-        dateLabel: "2024 - 2026",
-        icon: Users,
-      },
-      {
-        title: "Launch Readiness",
-        description: "Polishing the final build so it can be presented, tested, and shared with confidence.",
-        dateLabel: "2025",
-        icon: Megaphone,
-      },
-    ],
+    badge: "HACKATHON PROJECTS",
+    titleLineOne: "Projects built",
+    titleLineTwo: "through hackathons and student innovation",
+    summary: `${techProjects.length} named builds spanning tourism, resource sharing, messaging, civic reporting, education, hiring, volunteering, and local marketplaces.`,
+    steps: techProjectExperienceSteps,
   },
 };
 
@@ -709,7 +556,7 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
   const routeSlug = forcedSlug ?? slug;
   const resolvedSlug = !routeSlug ? defaultServiceSlug : isServiceSlug(routeSlug) ? routeSlug : null;
   const experienceSection = serviceExperienceSections[resolvedSlug];
-  const visibleWorkItems = experienceSection.steps.slice(0, 5);
+  const visibleWorkItems = experienceSection.steps.slice(0, resolvedSlug === "tech-projects" ? 9 : 5);
   const activeProject = visibleWorkItems[activeWorkIndex] ?? visibleWorkItems[0];
   const relevantExperienceLookup = new Map(
     getRelevantExperiences().map((experience) => [normalizeCompanyName(experience.company), experience]),
@@ -737,6 +584,8 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
     Volunteering: digitalMarketingVolunteeringIcon,
     "Climate Change": digitalMarketingClimateChangeIcon,
     Podcast: digitalMarketingPodcastingIcon,
+    "Lovelace Talk Episodes": digitalMarketingPodcastingIcon,
+    "Climate Education Workshop": digitalMarketingClimateChangeIcon,
     "Digital Rights Advocacy": digitalMarketingDigitalRightsIcon,
     "Youth Leadership & Mobilization": digitalMarketingCommunityIcon,
     "Volunteer Coordination": digitalMarketingVolunteeringIcon,
@@ -744,11 +593,14 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
     "Sustainability Initiative Planning": digitalMarketingClimateChangeIcon,
   } as const;
   const techProjectIconMap = {
-    "Hackathon Builds": techProjectHackathonIcon,
+    "Named Projects": techProjectHackathonIcon,
+    "Award-Winning Builds": techProjectHackathonIcon,
+    "Tourism & Travel": techProjectOthersIcon,
     "Civic Tech": techProjectCivicTechIcon,
-    "Climate Tech": techProjectClimateTechIcon,
-    "Ed Tech": techProjectEdTechIcon,
-    Others: techProjectOthersIcon,
+    "Education Technology": techProjectEdTechIcon,
+    "SME Tools": techProjectOthersIcon,
+    "Hiring & Assessment": techProjectOthersIcon,
+    "Agriculture & Marketplaces": techProjectOthersIcon,
   } as const;
   const partnerItems = (
     resolvedSlug === "digital-marketing"

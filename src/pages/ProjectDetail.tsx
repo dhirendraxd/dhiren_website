@@ -36,21 +36,26 @@ const ProjectDetail = () => {
 	if (!project) {
 		return <Navigate to="/projects" replace />;
 	}
+	if (slug !== project.slug) {
+		return <Navigate to={`/projects/${project.slug}`} replace />;
+	}
 
 	const projectUrl = `https://dhirendrasinghdhami.com.np/projects/${project.slug}`;
 	const pageTitle = `${project.title} | Project Case Study | Dhirendra Singh Dhami`;
 	const projectImage = project.image ? new URL(project.image, "https://dhirendrasinghdhami.com.np").href : undefined;
-	const location = project.serviceSlug === "advocacy-community" ? "Nepal" : "Remote";
 	const isTechProject = project.serviceSlug === "tech-projects";
 	const isCommunityProject = project.serviceSlug === "advocacy-community";
-	const livePreviewHref = project.sourceHref ?? `/projects/${project.slug}`;
 	const titleWords = project.title.split(" ");
 	const titleFirstLine = titleWords.slice(0, 4).join(" ");
 	const titleSecondLine = titleWords.slice(4).join(" ");
 	const detailRows = [
 		{ label: "Service", value: project.category },
-		{ label: "Timeline", value: project.date },
-		{ label: "Location", value: location },
+		...(project.event
+			? [{ label: "Event", value: project.event }]
+			: project.date
+				? [{ label: "Timeline", value: project.date }]
+				: []),
+		...(project.recognition ? [{ label: "Recognition", value: project.recognition }] : []),
 	];
 
 	return (
@@ -96,6 +101,9 @@ const ProjectDetail = () => {
 						<div className="mb-6 flex flex-wrap gap-2">
 							<span className="bg-[#2d2a28] px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-[#f5f1eb]">{project.category}</span>
 							<span className="border border-[#d4cbc0] px-3.5 py-1.5 text-[0.7rem] font-medium uppercase tracking-[0.12em] text-[#6f655a]">Real Project</span>
+							{project.recognition && (
+								<span className="border border-[#7A3A30] px-3.5 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-[#7A3A30]">{project.recognition}</span>
+							)}
 						</div>
 						<h1 className="max-w-[52rem] break-words text-[clamp(2.4rem,4.5vw,4.5rem)] font-medium leading-[0.94] tracking-[-0.04em] text-[#3a3a3a]">
 							<span className="block font-semibold">{titleFirstLine}</span>
@@ -107,9 +115,9 @@ const ProjectDetail = () => {
 						</h1>
 						<p className="mt-8 max-w-[37rem] text-[1rem] leading-[1.6] text-[#6f655a] sm:text-[1.1rem]">{project.summary}</p>
 						<div className="mt-8 flex flex-wrap gap-3">
-							{(isTechProject || (project.sourceHref && !isCommunityProject)) && (
-								<a href={livePreviewHref} target={project.sourceHref ? "_blank" : undefined} rel={project.sourceHref ? "noopener noreferrer" : undefined} className="inline-flex items-center gap-2 bg-[#3a3a3a] px-5 py-3 text-[0.8rem] font-medium text-[#f5f1eb] transition-colors hover:bg-[#7A3A30] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
-									Live Preview <ArrowUpRight size={14} />
+							{project.sourceHref && !isCommunityProject && (
+								<a href={project.sourceHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#3a3a3a] px-5 py-3 text-[0.8rem] font-medium text-[#f5f1eb] transition-colors hover:bg-[#7A3A30] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
+									{isTechProject ? "Live Preview" : "View Organization"} <ArrowUpRight size={14} />
 								</a>
 							)}
 							<a href="/#contact" className="inline-flex items-center gap-2 border border-[#d4cbc0] bg-transparent px-5 py-3 text-[0.8rem] font-medium text-[#3a3a3a] transition-colors hover:border-[#7A3A30] hover:text-[#7A3A30] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
@@ -121,22 +129,30 @@ const ProjectDetail = () => {
 					<aside className="flex flex-wrap gap-x-10 gap-y-8 md:flex-nowrap md:flex-col md:items-end md:justify-end md:gap-8 lg:gap-10 lg:pb-1">
 						{isTechProject && (
 							<div className="flex flex-col gap-3 text-left md:items-end md:text-right">
-								<p className="text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-[#7A3A30]">Technologies</p>
-								<div className="flex items-center gap-3">
-									{project.tags.slice(0, 4).map((tag, index) => {
-										const TechnologyIcon = technologyIcons[index] ?? Code2;
-										const svglName = svglTechnologyNames[tag];
-										return (
-											<span key={tag} title={tag} aria-label={tag} className="flex h-10 w-10 items-center justify-center border border-[#8d8378]/60 bg-transparent text-[#3a3a3a]">
-												{svglName ? (
-													<SvglIcon name={svglName} alt="" className="h-[18px] w-[18px]" fallback={<TechnologyIcon size={18} strokeWidth={1.7} aria-hidden="true" />} />
-												) : (
-													<TechnologyIcon size={18} strokeWidth={1.7} aria-hidden="true" />
-												)}
-											</span>
-										);
-									})}
-								</div>
+								<p className="text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-[#7A3A30]">{project.technologies ? "Technologies" : "Project Focus"}</p>
+								{project.technologies ? (
+									<div className="flex items-center gap-3">
+										{project.technologies.slice(0, 4).map((tag, index) => {
+											const TechnologyIcon = technologyIcons[index] ?? Code2;
+											const svglName = svglTechnologyNames[tag];
+											return (
+												<span key={tag} title={tag} aria-label={tag} className="flex h-10 w-10 items-center justify-center border border-[#8d8378]/60 bg-transparent text-[#3a3a3a]">
+													{svglName ? (
+														<SvglIcon name={svglName} alt="" className="h-[18px] w-[18px]" fallback={<TechnologyIcon size={18} strokeWidth={1.7} aria-hidden="true" />} />
+													) : (
+														<TechnologyIcon size={18} strokeWidth={1.7} aria-hidden="true" />
+													)}
+												</span>
+											);
+										})}
+									</div>
+								) : (
+									<div className="flex max-w-[16rem] flex-wrap gap-2 md:justify-end">
+										{project.tags.slice(0, 4).map((tag) => (
+											<span key={tag} className="border border-[#d4cbc0] px-2.5 py-1 text-[0.68rem] text-[#6f655a]">{tag}</span>
+										))}
+									</div>
+								)}
 							</div>
 						)}
 						{isCommunityProject && (

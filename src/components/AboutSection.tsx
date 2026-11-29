@@ -43,14 +43,13 @@ const AboutSection = () => {
     {
       id: 3,
       type: "Tech",
-      title: "Volunteer platform design for NGOs and youth programs.",
-      image: assetPath('2nd-new.webp'),
-      href: "/projects/ngo-volunteer-management",
+      title: "Volunteer Recruitment Platform — KEC Hack-a-LITE 2024",
+      href: "/projects/volunteer-recruitment-platform",
     },
     {
       id: 1,
       type: "Tech",
-      title: "Issue Hive — Awarded 3rd Prize at KIST Fair 2082",
+      title: "Issue Hive — 3rd Prize at KIST IT Fair 2082",
       image: issueHiveThumbnail,
       href: "/projects/issue-hive-awarded-3rd-prize-at-kist-fair-2082",
     },
@@ -280,16 +279,22 @@ const AboutSection = () => {
 
                   <div className={`overflow-hidden ${isReverse ? "order-1 lg:order-2" : "order-1 lg:order-1"}`}>
                     <Link to={project.href} aria-label={project.title} className="block w-full max-w-[34rem] overflow-hidden">
-                      <img
-                        src={project.image}
-                        alt={`${project.title} project thumbnail`}
-                        loading="lazy"
-                        decoding="async"
-                        width={544}
-                        height={340}
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 544px"
-                        className="aspect-[16/10] w-full object-cover"
-                      />
+                      {project.image ? (
+                        <img
+                          src={project.image}
+                          alt={`${project.title} project thumbnail`}
+                          loading="lazy"
+                          decoding="async"
+                          width={544}
+                          height={340}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 80vw, 544px"
+                          className="aspect-[16/10] w-full object-cover"
+                        />
+                      ) : (
+                        <div className="flex aspect-[16/10] w-full items-end bg-[linear-gradient(135deg,#f0e8de_0%,#e0d0be_100%)] p-6 text-xl font-bold text-[#3a3a3a]">
+                          Volunteer Recruitment Platform
+                        </div>
+                      )}
                     </Link>
                   </div>
                 </motion.article>

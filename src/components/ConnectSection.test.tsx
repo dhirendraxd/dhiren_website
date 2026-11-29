@@ -54,17 +54,21 @@ describe("ConnectSection", () => {
     expect(await screen.findByText(/message sent/i)).toBeInTheDocument();
   });
 
-  it("offers a direct email link when EmailJS is not configured", () => {
+  it("keeps the form visible and explains when EmailJS is not configured", async () => {
     vi.stubEnv("VITE_EMAILJS_SERVICE_ID", "");
     vi.stubEnv("VITE_EMAILJS_TEMPLATE_ID", "");
     vi.stubEnv("VITE_EMAILJS_PUBLIC_KEY", "");
 
     render(<ConnectSection />);
 
-    expect(screen.getByText(/the contact form is unavailable right now/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /email dhiren/i })).toHaveAttribute(
+    expect(screen.getByRole("form", { name: "Contact form" })).toBeInTheDocument();
+    fillForm();
+    fireEvent.click(screen.getByRole("button", { name: /send/i }));
+
+    expect(await screen.findByText(/emailjs is not configured in this build/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "dhirendraxd@gmail.com" })).toHaveAttribute(
       "href",
-      "mailto:dhirendraxd@gmail.com?subject=Portfolio%20inquiry",
+      "mailto:dhirendraxd@gmail.com",
     );
     expect(sendMock).not.toHaveBeenCalled();
   });

@@ -3,12 +3,15 @@ export type ProjectDetail = {
   title: string;
   serviceSlug: "digital-marketing" | "advocacy-community" | "tech-projects";
   category: string;
-  date: string;
+  date?: string;
+  event?: string;
+  recognition?: string;
   summary: string;
-  challenge: string;
-  approach: string;
-  outcomes: string[];
+  challenge?: string;
+  approach?: string;
+  outcomes?: string[];
   tags: string[];
+  technologies?: string[];
   image?: string;
   gallery?: string[];
   sourceHref?: string;
@@ -386,204 +389,108 @@ export const projectDetails: ProjectDetail[] = [
   },
   {
     slug: "issue-hive-awarded-3rd-prize-at-kist-fair-2082",
-    title: "Issue Hive - Awarded 3rd Prize at KIST Fair 2082",
-    serviceSlug: "tech-projects",
-    category: "Campus Innovation",
-    date: "Feb 2026",
-    summary: "A campus reporting platform where students can raise, support, and track issues — built for visibility and won 3rd Prize at KIST Fair 2082.",
-    challenge: "Campus concerns were easy to raise informally but difficult to track, prioritize, and resolve in a visible way.",
-    approach: "Designed a minimal student-first reporting flow with community moderation, issue visibility, and simple status tracking.",
-    outcomes: [
-      "Won 3rd Prize at KIST Fair 2082.",
-      "Created a clearer path for students to raise and follow campus issues.",
-      "Established a lightweight model for transparent community moderation."
-    ],
-    tags: ["Firebase", "Vercel", "React", "Tailwind CSS"],
-    image: issueHiveHeroImage,
-    gallery: [
-      "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1509062522246-d23e4e59e61c?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1531945086322-65f4b0f0c2e1?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1558021212-51b6ecfa0db9?w=960&h=640&fit=crop&auto=format&q=80",
-    ]
-  },
-  {
-    slug: "university-fit-engine",
-    title: "University Fit Engine",
-    serviceSlug: "tech-projects",
-    category: "AI",
-    date: "20 Feb 2025",
-    summary: "Recommendation model concept to match student profiles with suitable university options.",
-    challenge: "Prospective students needed clearer, data-backed guidance for shortlisting institutions.",
-    approach: "Designed profile-based matching logic with transparent criteria and explainable fit factors.",
-    outcomes: [
-      "Improved relevance of suggested options.",
-      "More structured decision-making experience.",
-      "Prototype-ready matching framework."
-    ],
-    tags: ["React", "Tailwind CSS", "AI", "Recommendation", "Education Tech"],
-    image: images.eduConnect,
-    gallery: [
-      "https://images.unsplash.com/photo-1580582932707-520aef1e7625?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1509062522246-d23e4e59e61c?w=960&h=640&fit=crop&auto=format&q=80",
-    ],
-  },
-  {
-    slug: "ai-hiring-assessment-flow",
-    title: "AI Hiring Assessment Flow",
-    serviceSlug: "tech-projects",
-    category: "AI",
-    date: "16 Apr 2025",
-    summary: "Prompt-assisted recruitment flow concept for role-based screening and ranked candidate shortlisting.",
-    challenge: "Small teams needed a quicker and more consistent first-pass assessment process.",
-    approach: "Built a modular flow for criteria-based prompts, score normalization, and reviewer-friendly summaries.",
-    outcomes: [
-      "Faster initial evaluation cycle.",
-      "Improved screening consistency across reviewers.",
-      "Reusable model for role-specific hiring tracks."
-    ],
-    tags: ["React", "Tailwind CSS", "AI", "HR Tech", "Assessment"],
-    image: images.devBus,
-    gallery: [
-      "https://images.unsplash.com/photo-1534972195531-d236584f74d8?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1542744095-291d1f67b221?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1504868584819-0a05a73e4dc8?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=960&h=640&fit=crop&auto=format&q=80",
-    ],
-  },
-  {
-    slug: "ngo-volunteer-management",
-    title: "NGO Volunteer Management",
-    serviceSlug: "tech-projects",
-    category: "Web Platform",
-    date: "04 Oct 2024",
-    summary: "A platform concept that connects NGOs with volunteers — handling event publishing, role matching, and basic stipend tracking.",
-    challenge: "Volunteer coordination and event communication were fragmented across tools.",
-    approach: "Created an integrated flow for role matching, event lifecycle updates, and basic stipend status visibility.",
-    outcomes: [
-      "Improved volunteer-event fit in test scenarios.",
-      "Reduced coordination overhead for organizers.",
-      "Clear path for phased product expansion."
-    ],
-    tags: ["React", "Tailwind CSS", "Web Platform", "NGO", "Volunteer Ops"],
-    image: images.volunteerPlatform,
-    gallery: [
-      "https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1531482615286-7188771f0a3d?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1506869640319-fe1a20fd4ca2?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1517457373958-bac9ebd2f4e8?w=960&h=640&fit=crop&auto=format&q=80",
-    ],
-  },
-  {
-    slug: "cloud-community-toolkit",
-    title: "Cloud Community Toolkit",
-    serviceSlug: "tech-projects",
-    category: "Hackathon",
-    date: "09 Jul 2025",
-    summary: "Toolkit and support assets for technical workshops and community learning sessions.",
-    challenge: "Workshop resources were scattered, making facilitator handover difficult.",
-    approach: "Centralized templates, session checklists, and documentation patterns into a reusable kit.",
-    outcomes: [
-      "Faster workshop setup for new facilitators.",
-      "Improved consistency of participant experience.",
-      "Better documentation quality across sessions."
-    ],
-    tags: ["React", "Tailwind CSS", "Cloud", "Community", "Workshop"],
-    image: netImages.techCloud,
-    sourceHref: "https://aws.amazon.com",
-    gallery: [
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1534972195531-d236584f74d8?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=960&h=640&fit=crop&auto=format&q=80",
-    ],
-  },
-  {
-    slug: "impact-program-microsite",
-    title: "Impact Program Microsite",
-    serviceSlug: "tech-projects",
-    category: "Web Platform",
-    date: "27 Mar 2026",
-    summary: "Fast microsite prototype for social initiative updates, onboarding guidance, and program visibility.",
-    challenge: "Program communication lacked a single trusted destination.",
-    approach: "Built a concise information architecture with high-priority updates, onboarding steps, and clear calls to action.",
-    outcomes: [
-      "Improved discoverability of key program information.",
-      "Better onboarding clarity for new participants.",
-      "Reduced repetitive admin inquiries."
-    ],
-    tags: ["React", "Tailwind CSS", "Microsite", "Information Design", "Community"],
-    image: netImages.webDev,
-    sourceHref: "https://www.facebook.com/allinfoundationnp/",
-    gallery: [
-      "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1504868584819-0a05a73e4dc8?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1509062522246-d23e4e59e61c?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1568992687947-868a62a9f521?w=960&h=640&fit=crop&auto=format&q=80",
-    ],
-  },
-  {
-    slug: "digital-rights-resource-portal",
-    title: "Digital Rights Resource Portal",
+    title: "Issue Hive",
     serviceSlug: "tech-projects",
     category: "Civic Tech",
-    date: "06 Feb 2026",
-    summary: "Knowledge portal concept for making internet governance and rights resources easier to navigate.",
-    challenge: "Reference materials existed, but users struggled to find contextual and actionable content.",
-    approach: "Organized resources by intent and difficulty level, then added simple navigation pathways for newcomers.",
-    outcomes: [
-      "Improved usability of rights-related resources.",
-      "Higher clarity for first-time learners.",
-      "Scalable structure for future content additions."
-    ],
-    tags: ["React", "Tailwind CSS", "Civic Tech", "Knowledge Portal", "Digital Rights"],
-    image: netImages.digitalRights,
-    sourceHref: "https://netmission.asia",
-    gallery: [
-      "https://images.unsplash.com/photo-1555041469-db01c2d7e43c?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=960&h=640&fit=crop&auto=format&q=80",
-    ],
+    date: "2082",
+    event: "KIST IT Fair 2082",
+    recognition: "3rd Prize",
+    summary: "College-focused platform for students to submit, support, and track campus issues simply and transparently, with a student-first approach to community moderation.",
+    tags: ["Campus Issues", "Student Platform", "Civic Tech"],
+    image: issueHiveHeroImage,
   },
   {
-    slug: "sustainability-idea-sandbox",
-    title: "Sustainability Idea Sandbox",
+    slug: "smarttrails",
+    title: "SmartTrails",
     serviceSlug: "tech-projects",
-    category: "Hackathon",
-    date: "30 Dec 2025",
-    summary: "Interactive concept space for experimenting with and refining sustainable business hypotheses.",
-    challenge: "Early sustainability ideas needed a safer environment for rapid testing and iteration.",
-    approach: "Created a sandbox model with hypothesis cards, quick feedback loops, and iteration checkpoints.",
-    outcomes: [
-      "Faster concept validation cycles.",
-      "Better documentation of assumptions and learnings.",
-      "Improved readiness for pilot execution."
-    ],
-    tags: ["React", "Tailwind CSS", "Sustainability", "Innovation", "Prototyping"],
-    image: netImages.greenInnovation,
-    sourceHref: "https://sustainability.com.np/",
-    gallery: [
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1442850473887-3c39d36b9e94?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1500829242034-e6a0de0c6aee?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1561070791-2526f30ee1b4?w=960&h=640&fit=crop&auto=format&q=80",
-      "https://images.unsplash.com/photo-1536329583941-14287ec6fc4e?w=960&h=640&fit=crop&auto=format&q=80",
-    ],
-  }
+    category: "Tourism Tech",
+    date: "2026",
+    event: "AI Hackathon 2026",
+    summary: "Tourism-promotion platform with live crowd heatmaps, real-time weather forecasts, smart packing lists, and budget-planning tools.",
+    tags: ["Tourism", "Travel Planning", "Nepal"],
+  },
+  {
+    slug: "upyog",
+    title: "Upyog",
+    serviceSlug: "tech-projects",
+    category: "Marketplace",
+    event: "KEC Hack-a-LITE 3.0",
+    summary: "Platform connecting businesses with professional equipment rentals to improve resource utilization and reduce equipment ownership costs.",
+    tags: ["Equipment Rentals", "Business", "Resource Sharing"],
+  },
+  {
+    slug: "voicelink",
+    title: "VoiceLink",
+    serviceSlug: "tech-projects",
+    category: "Communication Tech",
+    date: "2025",
+    event: "Protobytes Hackathon 2.0 (2025)",
+    summary: "Cloud platform helping SMEs send bulk SMS and voice messages, with scheduling, analytics, contact management, and multilingual support.",
+    tags: ["SME Tools", "Messaging", "Cloud Platform"],
+  },
+  {
+    slug: "mitra-smart",
+    title: "Mitra Smart",
+    serviceSlug: "tech-projects",
+    category: "GovTech",
+    date: "2025",
+    event: "100x Nepal Hackathon 2025",
+    summary: "Government document validation and smart form-filling application with AI-powered document checks and context-aware form-filling hints.",
+    tags: ["Public Services", "Document Validation", "AI"],
+  },
+  {
+    slug: "edu-connect-global",
+    title: "Edu Connect Global",
+    serviceSlug: "tech-projects",
+    category: "Education Tech",
+    date: "2025",
+    event: "KIST HackFest 2025",
+    recognition: "3rd Place",
+    summary: "AI-powered university recommendation platform that matches students with suitable universities using verified data.",
+    tags: ["University Search", "Recommendations", "Education"],
+  },
+  {
+    slug: "devbus",
+    title: "DevBus",
+    serviceSlug: "tech-projects",
+    category: "HR Tech",
+    date: "2025",
+    event: "CodeYatra 2025",
+    summary: "AI-assisted hiring platform for SMEs, using skill-based assessments built with prompt-based technology.",
+    tags: ["SME Hiring", "Skill Assessments", "AI"],
+  },
+  {
+    slug: "volunteer-recruitment-platform",
+    title: "Volunteer Recruitment Platform",
+    serviceSlug: "tech-projects",
+    category: "Web Platform",
+    date: "2024",
+    event: "KEC Hack-a-LITE 2024",
+    summary: "Platform helping NGOs recruit volunteers through event posting and a stipend disbursement system. Built with HTML, CSS, and JavaScript and hosted on Vercel.",
+    tags: ["NGO Recruitment", "Event Posting", "Volunteer Platform"],
+    technologies: ["HTML", "CSS", "JavaScript"],
+  },
+  {
+    slug: "local-produce-marketplace",
+    title: "Local Produce Marketplace App",
+    serviceSlug: "tech-projects",
+    category: "Marketplace",
+    date: "2023",
+    event: "KIST HackFest 2023",
+    summary: "Marketplace platform for farmers to list produce, with product uploads and seller verification.",
+    tags: ["Agriculture", "Marketplace", "Seller Verification"],
+  },
 ];
 
 const projectDetailBySlug = new Map(projectDetails.map((project) => [project.slug, project]));
 const projectSlugByTitle = new Map(projectDetails.map((project) => [project.title, project.slug]));
 
-export const getProjectBySlug = (slug: string) => projectDetailBySlug.get(slug);
+const projectSlugAliases: Record<string, string> = {
+  "university-fit-engine": "edu-connect-global",
+  "ai-hiring-assessment-flow": "devbus",
+  "ngo-volunteer-management": "volunteer-recruitment-platform",
+};
+
+export const getProjectBySlug = (slug: string) =>
+  projectDetailBySlug.get(slug) ?? projectDetailBySlug.get(projectSlugAliases[slug]);
 export const getProjectSlugByTitle = (title: string) => projectSlugByTitle.get(title);

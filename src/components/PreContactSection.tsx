@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "3+", label: "Years of Practice" },
-  { value: "12+", label: "Projects Shipped" },
-  { value: "3", label: "Core Focus Areas" },
+  { value: "15+", label: "Websites Optimized" },
+  { value: "~5,000", label: "Monthly Organic Clicks Across 8–9 Websites" },
+  { value: "20+", label: "Lovelace Talk Episodes Co-hosted" },
 ];
 
 const PreContactSection = () => {

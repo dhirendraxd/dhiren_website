@@ -33,12 +33,15 @@ Great question. I've spent the past year proving that **career specialization is
 - OWASP ZAP enthusiast, Burp Suite believer, broken things finder
 
 ### 💡 **Hackathon Warrior**
-- **Mitra Smart** – AI government form validation (so bureaucracy becomes bearable)
-- **Edu Connect Global** – AI university recommender (because choosing colleges is traumatic)
-- **DevBus** – Job readiness AI (for when you panic at midnight)
-- **Impactify** – Volunteer management platform
-- **FreshMart** – Local farmers marketplace
-- And many more projects that sounded brilliant at 2 AM
+- **SmartTrails** – Tourism planning with crowd heatmaps, weather, packing, and budget tools
+- **Upyog** – Professional equipment rentals for businesses
+- **VoiceLink** – Bulk SMS and voice messaging for SMEs
+- **Issue Hive** – Campus issue reporting; 3rd Prize at KIST IT Fair 2082
+- **Mitra Smart** – Government document validation and smart form filling
+- **Edu Connect Global** – University recommendations using verified data; 3rd Place at KIST HackFest 2025
+- **DevBus** – Prompt-based skill assessments for SME hiring
+- **Volunteer Recruitment Platform** – NGO events and volunteer recruitment; KEC Hack-a-LITE 2024
+- **Local Produce Marketplace App** – Farmer listings and seller verification; KIST HackFest 2023
 
 ---
 
@@ -313,6 +316,7 @@ public/          # static assets, sitemap, resume, robots
      - `VITE_EMAILJS_SERVICE_ID`
      - `VITE_EMAILJS_TEMPLATE_ID`
      - `VITE_EMAILJS_PUBLIC_KEY`
+   - These `VITE_*` values are embedded during the build; trigger a new deploy after adding or changing them.
 
 ### Security Headers
 
