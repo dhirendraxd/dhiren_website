@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight, BarChart3, Briefcase, LineChart, Megaphone, Search, Share2, Users } from "lucide-react";
-import { Link, Navigate, useParams, useNavigate } from "react-router-dom";
+import { ArrowLeft, ArrowRight, BarChart3, Briefcase, LineChart, Megaphone, Search, Share2, Users } from "lucide-react";
+import { Navigate, useParams, useNavigate } from "react-router-dom";
 import Seo from "@/components/Seo";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import { getRelevantExperiences } from "@/data/affiliations";
@@ -215,8 +215,8 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
     statsSummary: "",
     statsImage: imageAssets.mitraSmart,
     stats: [
-      { label: "Websites Optimized", value: "15+" },
-      { label: "Monthly Organic Clicks Across 8–9 Websites", value: "~5,000" },
+      { label: "15+", value: "Websites Optimized" },
+      { label: "~5,000", value: "Monthly Organic Clicks Across 8–9 Websites" },
     ],
     filters: ["Digital Marketing"],
     projects: [
@@ -282,7 +282,7 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
     statsSummary: "",
     statsImage: imageAssets.mitraSmart,
     stats: [
-      { label: "Lovelace Talk Episodes", value: "20+" },
+      { label: "20+", value: "Lovelace Talk Episodes Co-hosted" },
       { label: "Climate Education Workshop", value: "4 days" },
     ],
     filters: ["Advocacy", "Community", "Leadership", "Sustainability"],
@@ -575,7 +575,6 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
   }
 
   const showcase = serviceShowcases[resolvedSlug];
-  const relatedProjects = projectDetails.filter((project) => project.serviceSlug === resolvedSlug);
   const pageTitle = `${showcase.heroTitle} | Dhirendra Singh Dhami`;
   const pageDescription = showcase.heroSummary;
   const advocacyCommunityIconMap = {
@@ -894,50 +893,6 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
 
           </div>
         </section>
-
-        {relatedProjects.length > 0 && (
-          <section className="bg-white px-5 py-16 text-[#3a3a3a] sm:px-8 sm:py-20 md:px-12" aria-labelledby="service-projects-heading">
-            <div className="mx-auto max-w-[74rem]">
-              <div className="mb-9 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[#7A3A30]">Selected work</p>
-                  <h2 id="service-projects-heading" className="mt-3 font-rajdhani text-[2.4rem] font-semibold leading-tight sm:text-[3rem]">
-                    Project case studies
-                  </h2>
-                  <p className="mt-3 max-w-[38rem] text-[0.92rem] leading-relaxed text-[#6f655a]">
-                    Explore projects related to this area, including the goals, work, and outcomes.
-                  </p>
-                </div>
-                <Link
-                  to="/projects"
-                  className="inline-flex shrink-0 items-center gap-2 text-[0.86rem] font-semibold text-[#7A3A30] underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30]"
-                >
-                  Browse all projects <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {relatedProjects.map((project) => (
-                  <article key={project.slug} className="h-full">
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      className="group flex h-full min-h-[12rem] flex-col border border-[#dfd6ca] bg-[#fdfcfb] p-6 transition-colors duration-200 hover:border-[#7A3A30] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30]"
-                    >
-                      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#7A3A30]">{project.category}</p>
-                      <h3 className="mt-3 text-[1.15rem] font-semibold leading-snug text-[#3a3a3a] group-hover:text-[#7A3A30]">
-                        {project.title}
-                      </h3>
-                      <p className="mt-3 text-[0.84rem] leading-relaxed text-[#6f655a]">{project.summary}</p>
-                      <span className="mt-auto inline-flex items-center gap-2 pt-5 text-[0.78rem] font-semibold text-[#3a3a3a]">
-                        Read case study <ArrowUpRight size={14} aria-hidden="true" />
-                      </span>
-                    </Link>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
       </motion.main>
     </div>
   );
