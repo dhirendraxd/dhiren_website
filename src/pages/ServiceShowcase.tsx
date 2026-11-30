@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, BarChart3, Briefcase, Globe2, LineChart, Megaphone, Search, Share2, Users } from "lucide-react";
 import { Navigate, useParams, useNavigate } from "react-router-dom";
 import Seo from "@/components/Seo";
@@ -437,6 +437,13 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
         icon: Megaphone,
       },
       {
+        company: "Lovelace Talk",
+        title: "Content & Growth Strategist",
+        description: "Creating growth content and audience strategies for technology, innovation, and community conversations.",
+        dateLabel: "Feb 2026 - Aug 2026",
+        icon: Share2,
+      },
+      {
         company: "AWS Cloud Club",
         title: "Paid Media Specialist",
         description: "I tuned campaign budgets, targeting, and creatives to improve reach, clicks, and conversions.",
@@ -485,21 +492,28 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
     titleLineOne: "Work experience",
     titleLineTwo: "with community impact",
     summary:
-      "Hands-on work across youth fellowship, business operations, community volunteering, and civic communication.",
+      "Hands-on work across youth fellowship, community volunteering, sustainability, digital rights, and civic leadership.",
     steps: [
       {
         company: "ALL In Foundation",
         title: "Fellow",
         description: "Participating in a youth fellowship focused on climate literacy, social impact, and community-centered action.",
-        dateLabel: "Feb 2026 - Present",
+        dateLabel: "Feb 2026 - Aug 2026",
         icon: Users,
       },
       {
-        company: "Paramendo Nepal",
-        title: "Business Operations Intern",
-        description: "Supporting operations, coordination, and day-to-day execution within a community-focused organization.",
-        dateLabel: "Aug 2026 - Present",
-        icon: Briefcase,
+        company: "Rotaract Club of Kirtipur",
+        title: "Board Member",
+        description: "Serving as Professional Development Chair and Interact Coordinator, supporting leadership learning and Interact-focused activities for the club.",
+        dateLabel: "Jun 2025 - Present",
+        icon: Megaphone,
+      },
+      {
+        company: "Technical Community Leadership",
+        title: "BIM Club and AWS Cloud Club Nepal",
+        description: "Leading BIM Club facilitation and learning activities while representing AWS Cloud Club Nepal through cloud education, campus events, and peer-to-peer technical community engagement.",
+        dateLabel: "2025 - Present",
+        icon: Share2,
       },
       {
         company: "Community Volunteering",
@@ -509,32 +523,24 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
         icon: Share2,
       },
       {
-        company: "Rotaract Club of Kirtipur",
-        title: "Communications & Graphic Designer",
-        description: "Creating communications and graphic-design support for youth service, civic engagement, and community programs.",
-        dateLabel: "Jun 2025 - Present",
+        company: "Lovelace Talk",
+        title: "Co Host",
+        description: "Co-hosting community conversations on technology, innovation, and youth participation.",
+        dateLabel: "Feb 2026 - Aug 2026",
         icon: Megaphone,
       },
       {
         company: "NetMission Academy",
         title: "Ambassador",
         description: "Representing NetMission through internet-governance, digital-rights, and youth engagement activities.",
-        dateLabel: "Dec 2025 - Present",
         icon: Globe2,
       },
       {
-        company: "BIM Club at KIST College",
-        title: "Lead Facilitator",
-        description: "Leading facilitation and community learning activities for students and club members.",
-        dateLabel: "Aug 2026",
+        company: "Sustainability Solutions",
+        title: "Sustainability Mentee",
+        description: "Mentoring participation focused on sustainability, ESG, leadership development, and social-impact learning.",
+        dateLabel: "Aug 2025 - Dec 2025",
         icon: Users,
-      },
-      {
-        company: "AWS Cloud Club Nepal",
-        title: "Cloud Club Representative",
-        description: "Supporting cloud learning, campus engagement, events, and peer-to-peer technical community activities.",
-        dateLabel: "Mar 2025 - Present",
-        icon: Share2,
       },
     ],
   },
@@ -546,15 +552,6 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
     steps: techProjectExperienceSteps,
   },
 };
-
-const progressBarWidths = [
-  "w-40",
-  "w-20",
-  "w-16",
-  "w-12",
-  "w-10",
-  "w-8",
-];
 
 const normalizeCompanyName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -575,9 +572,8 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
   );
   const activeExperience = relevantExperienceLookup.get(normalizeCompanyName(activeProject.company ?? activeProject.title));
   const activeProjectDateLabel = activeExperience
-    ? `${activeExperience.dateRange}${activeExperience.duration ? ` · ${activeExperience.duration}` : ""}`
+    ? activeExperience.dateRange
     : activeProject.dateLabel ?? "2025 - 2026";
-
   useEffect(() => {
     setActiveWorkIndex(0);
   }, [resolvedSlug]);
@@ -756,7 +752,7 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
                         {project.company ?? project.title}
                       </span>
                       <span
-                        className={`mt-1 block max-w-[29rem] text-[0.76rem] leading-[1.55] sm:text-[0.88rem] ${
+                        className={`mt-1 block h-[2.4rem] max-w-[29rem] overflow-hidden text-[0.76rem] leading-[1.55] sm:h-[2.75rem] sm:text-[0.88rem] ${
                           isActive ? "text-[#ffffff]/85" : "text-[#92877b]"
                         }`}
                         style={{
@@ -816,25 +812,14 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
                     <span className="block whitespace-nowrap">
                       {activeExperience?.dateRange ?? activeProjectDateLabel.split(" · ")[0]}
                     </span>
-                    <span className="mt-1 block whitespace-nowrap normal-case tracking-[0.14em] text-[#7A3A30]/80">
-                      {activeExperience?.duration ?? activeProjectDateLabel.split(" · ")[1] ?? ""}
-                    </span>
                   </span>
-                  <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeWorkIndex}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.14, ease: "easeOut" }}
-                    className="flex flex-1 flex-col"
-                  >
+                  <div className="flex flex-1 flex-col">
                   <div className="text-[3.4rem] font-normal leading-none text-[#3a3a3a]/10 sm:text-[5rem]">
                     {String(activeWorkIndex + 1).padStart(2, "0")}
                   </div>
                   <div className="mt-6 flex flex-1 flex-col sm:mt-8">
                     <div className="flex items-start gap-4 pr-20 sm:pr-28">
-                      <h2 className="flex items-center gap-2.5 text-[1.05rem] font-semibold leading-tight text-[#3a3a3a] sm:text-[1.45rem]">
+                      <h2 className="flex items-start gap-2.5 text-[1.05rem] font-semibold leading-tight text-[#3a3a3a] sm:text-[1.45rem]">
                         {activeProject.company === "CtrlBits" ? (
                           <Briefcase className="h-3.5 w-3.5" strokeWidth={1.7} />
                         ) : (
@@ -843,7 +828,26 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
                             return <ActiveIcon className="h-3.5 w-3.5" strokeWidth={1.7} />;
                           })()
                         )}
-                        {activeProject.title}
+                        <span>
+                          <span className="block text-[0.95em] font-semibold leading-tight text-[#3a3a3a]">
+                            {activeProject.title}
+                          </span>
+                          {activeProject.company === "Rotaract Club of Kirtipur" && (
+                            <span className="mt-1 block text-[0.68em] font-normal leading-snug text-[#8a7f74]">
+                              Professional Development Chair
+                            </span>
+                          )}
+                          {activeProject.company === "ALL In Foundation" && (
+                            <span className="mt-1 block text-[0.68em] font-normal leading-snug text-[#8a7f74]">
+                              All In Solution Fellowship 2026
+                            </span>
+                          )}
+                          {activeProject.company === "NetMission Academy" && (
+                            <span className="mt-1 block text-[0.68em] font-normal leading-snug text-[#8a7f74]">
+                              NetMission Ambassador 25/26
+                            </span>
+                          )}
+                        </span>
                       </h2>
                     </div>
                     <p
@@ -858,17 +862,16 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
                       {activeProject.description}
                     </p>
                     <div className="mt-auto flex items-center gap-2 pt-4 sm:pt-5">
-                      {visibleWorkItems.slice(0, 6).map((item, index) => (
+                      {visibleWorkItems.map((item, index) => (
                         <span
                           key={`${item.title}-progress`}
-                          className={`h-0.5 ${progressBarWidths[index] ?? "w-8"} ${index === activeWorkIndex ? "bg-[#3a3a3a]" : "bg-[#d8cfc3]"}`}
+                          className={`h-0.5 w-8 shrink-0 ${index === activeWorkIndex ? "bg-[#3a3a3a]" : "bg-[#d8cfc3]"}`}
                           aria-hidden="true"
                         />
                       ))}
                     </div>
                   </div>
-                  </motion.div>
-                  </AnimatePresence>
+                  </div>
                 </div>
               </aside>
             )}

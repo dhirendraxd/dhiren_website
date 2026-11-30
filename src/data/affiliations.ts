@@ -30,7 +30,7 @@ const experiences: ExperienceConfig[] = [
   },
   {
     order: 2,
-    title: "Communications & Graphic Designer",
+    title: "Board Member",
     company: "Rotaract Club of Kirtipur",
     dateConfig: {
       start: "2025-06",
@@ -52,7 +52,7 @@ const experiences: ExperienceConfig[] = [
     link: "https://www.facebook.com/allinfoundationnp/",
     dateConfig: {
       start: "2026-02",
-      autoEndAfterMonths: 6,
+      end: "2026-08",
     },
   },
   {

@@ -15,7 +15,7 @@ describe("relevant experiences", () => {
   it("includes the Rotaract Club of Kirtipur communications and graphic design role", () => {
     expect(getRelevantExperiences()).toContainEqual(
       expect.objectContaining({
-        title: "Communications & Graphic Designer",
+        title: "Board Member",
         company: "Rotaract Club of Kirtipur",
         dateRange: "Jun 2025 - Present",
       }),

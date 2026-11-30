@@ -1,4 +1,4 @@
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import ServiceShowcase from "./ServiceShowcase";
@@ -57,7 +57,7 @@ describe("service page project sections", () => {
   });
 
   it("shows the selected advocacy focus areas", () => {
-    const { container } = render(
+    const { container, getByLabelText } = render(
       <MemoryRouter initialEntries={["/advocacy-community"]}>
         <ServiceShowcase forcedSlug="advocacy-community" />
       </MemoryRouter>,
@@ -91,12 +91,31 @@ describe("service page project sections", () => {
     );
 
     expect(container.textContent).toContain("ALL In Foundation");
-    expect(container.textContent).toContain("Paramendo Nepal");
     expect(container.textContent).toContain("Community Volunteering");
     expect(container.textContent).toContain("Rotaract Club of Kirtipur");
   });
 
-  it("includes NetMission, BIM Club, and AWS Cloud Club in advocacy experiences", () => {
+  it("orders the advocacy timeline with ALL In first and NetMission sixth", () => {
+    const { container, getByLabelText } = render(
+      <MemoryRouter initialEntries={["/advocacy-community"]}>
+        <ServiceShowcase forcedSlug="advocacy-community" />
+      </MemoryRouter>,
+    );
+
+    const labels = Array.from(container.querySelectorAll('button[aria-label^="Show work item"]'));
+    expect(labels).toHaveLength(7);
+
+    const firstRow = labels[0]?.closest(".relative.grid");
+    const thirdRow = labels[2]?.closest(".relative.grid");
+    const sixthRow = labels[5]?.closest(".relative.grid");
+    expect(firstRow?.textContent).toContain("ALL In Foundation");
+    expect(thirdRow?.textContent).toContain("Technical Community Leadership");
+    expect(sixthRow?.textContent).toContain("NetMission Academy");
+    fireEvent.click(getByLabelText("Show work item 1"));
+    expect(container.textContent).toContain("Feb 2026 - Aug 2026");
+  });
+
+  it("includes the combined technical community role and NetMission in advocacy experiences", () => {
     const { container } = render(
       <MemoryRouter initialEntries={["/advocacy-community"]}>
         <ServiceShowcase forcedSlug="advocacy-community" />
@@ -104,9 +123,38 @@ describe("service page project sections", () => {
     );
 
     expect(container.textContent).toContain("NetMission Academy");
-    expect(container.textContent).toContain("BIM Club at KIST College");
-    expect(container.textContent).toContain("AWS Cloud Club Nepal");
+    expect(container.textContent).toContain("Technical Community Leadership");
     const timelineButtons = container.querySelectorAll('button[aria-label^="Show work item"]');
     expect(timelineButtons).toHaveLength(7);
+  });
+
+  it("includes Sustainability Solutions in advocacy experiences", () => {
+    const { container, getByLabelText } = render(
+      <MemoryRouter initialEntries={["/advocacy-community"]}>
+        <ServiceShowcase forcedSlug="advocacy-community" />
+      </MemoryRouter>,
+    );
+
+    expect(container.textContent).toContain("Sustainability Solutions");
+    const timelineButtons = container.querySelectorAll('button[aria-label^="Show work item"]');
+    expect(timelineButtons).toHaveLength(7);
+    fireEvent.click(getByLabelText("Show work item 7"));
+    expect(container.textContent).toContain("Sustainability Mentee");
+    expect(container.textContent).toContain("Aug 2025 - Dec 2025");
+  });
+
+  it("includes Lovelace Talk roles in advocacy experiences", () => {
+    const { container, getByLabelText } = render(
+      <MemoryRouter initialEntries={["/advocacy-community"]}>
+        <ServiceShowcase forcedSlug="advocacy-community" />
+      </MemoryRouter>,
+    );
+
+    expect(container.textContent).toContain("Lovelace Talk");
+    const timelineButtons = container.querySelectorAll('button[aria-label^="Show work item"]');
+    expect(timelineButtons).toHaveLength(7);
+    fireEvent.click(getByLabelText("Show work item 5"));
+    expect(container.textContent).toContain("Co Host");
+    expect(container.textContent).toContain("Feb 2026 - Aug 2026");
   });
 });
