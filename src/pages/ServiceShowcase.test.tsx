@@ -43,8 +43,70 @@ describe("service page project sections", () => {
     const categoryGrid = statsSection?.querySelector(".mt-12.grid");
     expect(categoryGrid?.children).toHaveLength(4);
     expect(categoryGrid?.className).toContain("lg:grid-cols-4");
-    expect(statsSection?.textContent).not.toContain("Focus Area");
-    expect(statsSection?.textContent).not.toContain("Named Projects");
-    expect(statsSection?.textContent).not.toContain("Award-Winning Builds");
+  });
+
+  it("limits the tech-projects timeline to five items", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/tech-projects"]}>
+        <ServiceShowcase forcedSlug="tech-projects" />
+      </MemoryRouter>,
+    );
+
+    const timelineButtons = container.querySelectorAll('button[aria-label^="Show work item"]');
+    expect(timelineButtons).toHaveLength(5);
+  });
+
+  it("shows the selected advocacy focus areas", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/advocacy-community"]}>
+        <ServiceShowcase forcedSlug="advocacy-community" />
+      </MemoryRouter>,
+    );
+
+    expect(container.textContent).toContain("Climate Change / Sustainability");
+    expect(container.textContent).toContain("Digital Rights Advocacy");
+    expect(container.textContent).toContain("Governance and Democracy");
+    expect(container.textContent).toContain("Social Entrepreneurship");
+    expect(container.textContent).toContain("Communication");
+    expect(container.textContent).toContain("Podcasting");
+    expect(container.textContent).not.toContain("Climate Justice");
+  });
+
+  it("uses an areas-of-interest summary on the advocacy page", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/advocacy-community"]}>
+        <ServiceShowcase forcedSlug="advocacy-community" />
+      </MemoryRouter>,
+    );
+
+    expect(container.textContent).toContain("Areas I Work in and Care About");
+    expect(container.textContent).toContain("A focus on climate and sustainability");
+  });
+
+  it("lists the four advocacy experience areas", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/advocacy-community"]}>
+        <ServiceShowcase forcedSlug="advocacy-community" />
+      </MemoryRouter>,
+    );
+
+    expect(container.textContent).toContain("ALL In Foundation");
+    expect(container.textContent).toContain("Paramendo Nepal");
+    expect(container.textContent).toContain("Community Volunteering");
+    expect(container.textContent).toContain("Rotaract Club of Kirtipur");
+  });
+
+  it("includes NetMission, BIM Club, and AWS Cloud Club in advocacy experiences", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/advocacy-community"]}>
+        <ServiceShowcase forcedSlug="advocacy-community" />
+      </MemoryRouter>,
+    );
+
+    expect(container.textContent).toContain("NetMission Academy");
+    expect(container.textContent).toContain("BIM Club at KIST College");
+    expect(container.textContent).toContain("AWS Cloud Club Nepal");
+    const timelineButtons = container.querySelectorAll('button[aria-label^="Show work item"]');
+    expect(timelineButtons).toHaveLength(7);
   });
 });

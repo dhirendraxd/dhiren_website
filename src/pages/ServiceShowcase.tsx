@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, BarChart3, Briefcase, LineChart, Megaphone, Search, Share2, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, BarChart3, Briefcase, Globe2, LineChart, Megaphone, Search, Share2, Users } from "lucide-react";
 import { Navigate, useParams, useNavigate } from "react-router-dom";
 import Seo from "@/components/Seo";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
@@ -20,6 +20,8 @@ import digitalMarketingGovernanceAndDemocracyIcon from "@/assets/digital-marketi
 import digitalMarketingSeoIcon from "@/assets/digital-marketing-icons/seo-search-symbol.webp";
 import digitalMarketingSocialMediaIcon from "@/assets/digital-marketing-icons/social-media-marketing.webp";
 import digitalMarketingVolunteeringIcon from "@/assets/digital-marketing-icons/volunteering.webp";
+import digitalMarketingSocialEntrepreneurshipIcon from "@/assets/digital-marketing-icons/social-entrepreneurship.webp";
+import digitalMarketingCommunicationIcon from "@/assets/digital-marketing-icons/communication.webp";
 import techProjectCivicTechIcon from "@/assets/tech-projects/civic-tech.webp";
 import techProjectHackathonIcon from "@/assets/tech-projects/hackathon.webp";
 import techProjectEdTechIcon from "@/assets/tech-projects/ed-tech.webp";
@@ -237,16 +239,12 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
     heroSummary:
       "This space highlights youth advocacy and community initiatives across climate change and climate justice, digital rights and internet governance, sustainability, civic engagement, and youth leadership. Communication training, facilitation, and collaboration help make complex issues accessible and turn participation into practical community action.",
     skillHighlights: [
-      "Climate Change",
-      "Climate Justice",
-      "Podcast",
+      "Climate Change / Sustainability",
       "Digital Rights Advocacy",
-      "Internet Governance",
-      "Youth Leadership & Mobilization",
-      "Communication Training & Facilitation",
-      "Volunteer Coordination",
-      "Partnership & Stakeholder Engagement",
-      "Sustainability Initiative Planning",
+      "Governance and Democracy",
+      "Social Entrepreneurship",
+      "Communication",
+      "Podcasting",
     ],
     featured: [
       {
@@ -279,13 +277,10 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
       },
     ],
     statsLabel: "Statistics",
-    statsTitle: "Advocacy and Community Work in Numbers",
-    statsSummary: "",
+    statsTitle: "Areas I Work in and Care About",
+    statsSummary: "A focus on climate and sustainability, digital rights and governance, social entrepreneurship, communication, and youth civic engagement.",
     statsImage: imageAssets.mitraSmart,
-    stats: [
-      { label: "20+", value: "Lovelace Talk Episodes Co-hosted" },
-      { label: "Climate Education Workshop", value: "4 days" },
-    ],
+    stats: [],
     filters: ["Advocacy", "Community", "Leadership", "Sustainability"],
     projects: [
       {
@@ -490,43 +485,56 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
     titleLineOne: "Work experience",
     titleLineTwo: "with community impact",
     summary:
-      "A focused look at community programs, digital-rights advocacy, volunteer coordination, and partnership-driven work that complements the page.",
+      "Hands-on work across youth fellowship, business operations, community volunteering, and civic communication.",
     steps: [
       {
-        title: "Community Program Design",
-        description: "Shaping initiatives that bring people together around clear goals and shared outcomes.",
-        dateLabel: "2025",
+        company: "ALL In Foundation",
+        title: "Fellow",
+        description: "Participating in a youth fellowship focused on climate literacy, social impact, and community-centered action.",
+        dateLabel: "Feb 2026 - Present",
         icon: Users,
       },
       {
-        title: "Digital Rights Advocacy",
-        description: "Helping translate rights-based topics into accessible communication and campaign formats.",
-        dateLabel: "2025",
-        icon: Megaphone,
+        company: "Paramendo Nepal",
+        title: "Business Operations Intern",
+        description: "Supporting operations, coordination, and day-to-day execution within a community-focused organization.",
+        dateLabel: "Aug 2026 - Present",
+        icon: Briefcase,
       },
       {
-        title: "Volunteer Coordination",
-        description: "Organizing people, schedules, and responsibilities so community activity stays dependable.",
-        dateLabel: "2024 - 2025",
+        company: "Community Volunteering",
+        title: "Volunteer Coordinator and Contributor",
+        description: "Contributing across volunteer activities, event support, youth mobilization, outreach, and community coordination.",
+        dateLabel: "2024 - Present",
         icon: Share2,
       },
       {
-        title: "Stakeholder Alignment",
-        description: "Keeping partners, contributors, and teams moving in the same direction.",
-        dateLabel: "2025",
-        icon: BarChart3,
+        company: "Rotaract Club of Kirtipur",
+        title: "Communications & Graphic Designer",
+        description: "Creating communications and graphic-design support for youth service, civic engagement, and community programs.",
+        dateLabel: "Jun 2025 - Present",
+        icon: Megaphone,
       },
       {
-        title: "Impact Tracking",
-        description: "Monitoring participation and outcomes to understand what is working and what needs tuning.",
-        dateLabel: "2025 - 2026",
-        icon: LineChart,
+        company: "NetMission Academy",
+        title: "Ambassador",
+        description: "Representing NetMission through internet-governance, digital-rights, and youth engagement activities.",
+        dateLabel: "Dec 2025 - Present",
+        icon: Globe2,
       },
       {
-        title: "Sustained Delivery",
-        description: "Carrying programs from planning into consistent, repeatable execution.",
-        dateLabel: "2025 - Present",
-        icon: Search,
+        company: "BIM Club at KIST College",
+        title: "Lead Facilitator",
+        description: "Leading facilitation and community learning activities for students and club members.",
+        dateLabel: "Aug 2026",
+        icon: Users,
+      },
+      {
+        company: "AWS Cloud Club Nepal",
+        title: "Cloud Club Representative",
+        description: "Supporting cloud learning, campus engagement, events, and peer-to-peer technical community activities.",
+        dateLabel: "Mar 2025 - Present",
+        icon: Share2,
       },
     ],
   },
@@ -557,7 +565,10 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
   const routeSlug = forcedSlug ?? slug;
   const resolvedSlug = !routeSlug ? defaultServiceSlug : isServiceSlug(routeSlug) ? routeSlug : null;
   const experienceSection = serviceExperienceSections[resolvedSlug];
-  const visibleWorkItems = experienceSection.steps.slice(0, resolvedSlug === "tech-projects" ? 9 : 5);
+  const visibleWorkItems = experienceSection.steps.slice(
+    0,
+    resolvedSlug === "tech-projects" ? 5 : resolvedSlug === "advocacy-community" ? 7 : 5,
+  );
   const activeProject = visibleWorkItems[activeWorkIndex] ?? visibleWorkItems[0];
   const relevantExperienceLookup = new Map(
     getRelevantExperiences().map((experience) => [normalizeCompanyName(experience.company), experience]),
@@ -583,10 +594,13 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
     "Governance and Democracy": digitalMarketingGovernanceAndDemocracyIcon,
     Volunteering: digitalMarketingVolunteeringIcon,
     "Climate Change": digitalMarketingClimateChangeIcon,
-    Podcast: digitalMarketingPodcastingIcon,
+    "Climate Change / Sustainability": digitalMarketingClimateChangeIcon,
+    Communication: digitalMarketingCommunicationIcon,
+    Podcasting: digitalMarketingPodcastingIcon,
     "Lovelace Talk Episodes": digitalMarketingPodcastingIcon,
     "Climate Education Workshop": digitalMarketingClimateChangeIcon,
     "Digital Rights Advocacy": digitalMarketingDigitalRightsIcon,
+    "Social Entrepreneurship": digitalMarketingSocialEntrepreneurshipIcon,
     "Youth Leadership & Mobilization": digitalMarketingCommunityIcon,
     "Volunteer Coordination": digitalMarketingVolunteeringIcon,
     "Partnership & Stakeholder Engagement": digitalMarketingCommunityIcon,
@@ -871,7 +885,9 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
                 <span>{showcase.statsTitle.split(" ").slice(2).join(" ")}</span>
               </h2>
               <p className="mx-auto mt-5 max-w-[34rem] text-[0.92rem] leading-relaxed text-[#6f655a] sm:text-[1rem]">
-                {resolvedSlug === "digital-marketing" ? "A visual summary of the core skills used in my digital marketing work." : showcase.heroSummary}
+                {resolvedSlug === "digital-marketing"
+                  ? "A visual summary of the core skills used in my digital marketing work."
+                  : showcase.statsSummary || showcase.heroSummary}
               </p>
             </div>
 
