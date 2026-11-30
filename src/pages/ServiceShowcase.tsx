@@ -24,6 +24,7 @@ import techProjectCivicTechIcon from "@/assets/tech-projects/civic-tech.webp";
 import techProjectHackathonIcon from "@/assets/tech-projects/hackathon.webp";
 import techProjectEdTechIcon from "@/assets/tech-projects/ed-tech.webp";
 import techProjectOthersIcon from "@/assets/tech-projects/others.webp";
+import techProjectClimateTechIcon from "@/assets/tech-projects/climate-tech.webp";
 
 type ServiceSlug = "digital-marketing" | "advocacy-community" | "tech-projects";
 
@@ -592,14 +593,15 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
     "Sustainability Initiative Planning": digitalMarketingClimateChangeIcon,
   } as const;
   const techProjectIconMap = {
-    "Named Projects": techProjectHackathonIcon,
-    "Award-Winning Builds": techProjectHackathonIcon,
-    "Tourism & Travel": techProjectOthersIcon,
     "Civic Tech": techProjectCivicTechIcon,
-    "Education Technology": techProjectEdTechIcon,
-    "SME Tools": techProjectOthersIcon,
-    "Hiring & Assessment": techProjectOthersIcon,
-    "Agriculture & Marketplaces": techProjectOthersIcon,
+    "Education Tech": techProjectEdTechIcon,
+    "Climate Tech": techProjectClimateTechIcon,
+    "Hackathon Projects": techProjectHackathonIcon,
+    "Communication Tech": techProjectHackathonIcon,
+    "GovTech": techProjectCivicTechIcon,
+    "HR Tech": techProjectOthersIcon,
+    "AI Project": techProjectHackathonIcon,
+    "Web Platform": techProjectOthersIcon,
   } as const;
   const partnerItems = (
     resolvedSlug === "digital-marketing"
@@ -621,18 +623,13 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
             })),
           ]
       : [
-          ...showcase.stats.map((stat) => ({
-            title: stat.label,
-            subtitle: stat.value,
-            icon: techProjectIconMap[stat.label as keyof typeof techProjectIconMap] ?? digitalMarketingIcons.analytics,
-          })),
-          ...(showcase.skillHighlights ?? []).map((skill) => ({
-            title: skill,
-            subtitle: "Focus Area",
-            icon: techProjectIconMap[skill as keyof typeof techProjectIconMap] ?? digitalMarketingIcons.analytics,
-          })),
+          { title: "Civic Tech", subtitle: String(techProjects.filter((project) => project.category === "Civic Tech").length), icon: techProjectCivicTechIcon },
+          { title: "Education Tech", subtitle: String(techProjects.filter((project) => project.category === "Education Tech").length), icon: techProjectEdTechIcon },
+          { title: "Climate Tech", subtitle: String(projectDetails.filter((project) => project.category === "Climate Education").length), icon: techProjectClimateTechIcon },
+          { title: "Hackathon Projects", subtitle: String(techProjects.length), icon: techProjectHackathonIcon },
         ]
-  ).slice(0, 6);
+  );
+  const visiblePartnerItems = resolvedSlug === "tech-projects" ? partnerItems : partnerItems.slice(0, 6);
 
   return (
     <div className="min-h-screen bg-[#f5f1eb] text-[#3a3a3a]">
@@ -878,11 +875,15 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
               </p>
             </div>
 
-            <div className="mt-12 grid border-y border-[#dfd6ca] sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-              {partnerItems.map((item, index) => (
+            <div className={`mt-12 grid border-y border-[#dfd6ca] sm:grid-cols-2 lg:mt-14 ${resolvedSlug === "tech-projects" ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+              {visiblePartnerItems.map((item, index) => (
                 <div
                   key={`${item.title}-${index}`}
-                  className="flex min-h-[9rem] flex-col items-center justify-center border-[#dfd6ca] px-5 py-7 text-center sm:border-l sm:[&:nth-child(2n+1)]:border-l-0 lg:[&:nth-child(2n+1)]:border-l lg:[&:nth-child(3n+1)]:border-l-0 lg:[&:nth-child(n+4)]:border-t"
+                  className={`flex min-h-[9rem] flex-col items-center justify-center border-[#dfd6ca] px-5 py-7 text-center sm:border-l ${
+                    resolvedSlug === "tech-projects"
+                      ? "sm:[&:nth-child(2n+1)]:border-l-0 lg:border-l lg:[&:nth-child(4n+1)]:border-l-0"
+                      : "sm:[&:nth-child(2n+1)]:border-l-0 lg:[&:nth-child(2n+1)]:border-l lg:[&:nth-child(3n+1)]:border-l-0 lg:[&:nth-child(n+4)]:border-t"
+                  }`}
                 >
                   <img src={item.icon} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-12 w-12 object-contain sm:h-14 sm:w-14" />
                   <p className="mt-4 text-[0.9rem] font-semibold text-[#3a3a3a] sm:text-[0.98rem]">{item.title}</p>

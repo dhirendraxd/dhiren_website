@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight, Code2, Database, ExternalLink, Globe2, Megaphone, Users } from "lucide-react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { getProjectBySlug } from "@/data/projectDetails";
 import SvglIcon from "@/components/SvglIcon";
 import Seo from "@/components/Seo";
@@ -96,15 +96,6 @@ const ProjectDetail = () => {
 				]}
 			/>
 			<main className="mx-auto max-w-[84rem] px-6 pb-10 pt-5 sm:px-8 lg:px-12">
-				<nav aria-label="Breadcrumb" className="mb-2 pt-3 text-[0.78rem] text-[#6f655a]">
-					<ol className="flex flex-wrap items-center gap-2">
-						<li><Link to="/" className="underline-offset-4 hover:text-[#7A3A30] hover:underline">Home</Link></li>
-						<li aria-hidden="true">/</li>
-						<li><Link to="/projects" className="underline-offset-4 hover:text-[#7A3A30] hover:underline">Projects</Link></li>
-						<li aria-hidden="true">/</li>
-						<li aria-current="page" className="font-medium text-[#3a3a3a]">{project.title}</li>
-					</ol>
-				</nav>
 				<header className="relative top-4 flex flex-wrap items-center justify-between gap-3">
 					<button type="button" onClick={() => navigate(-1)} className="group inline-flex items-center gap-2 border-b border-transparent py-2 text-[0.78rem] font-medium text-[#3f3932] transition-colors hover:border-[#7A3A30] hover:text-[#7A3A30] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
 						<ArrowLeft size={14} />
