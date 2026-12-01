@@ -21,4 +21,14 @@ describe("relevant experiences", () => {
       }),
     );
   });
+
+  it("shows Paramendo Nepal as a three-month role", () => {
+    expect(getRelevantExperiences()).toContainEqual(
+      expect.objectContaining({
+        company: "Paramendo Nepal",
+        dateRange: "Aug 2026 - Oct 2026",
+        duration: "3 mos",
+      }),
+    );
+  });
 });

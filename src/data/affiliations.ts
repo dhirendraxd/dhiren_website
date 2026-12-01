@@ -43,6 +43,7 @@ const experiences: ExperienceConfig[] = [
     link: "https://www.linkedin.com/in/dhirendra-singh-dhami/",
     dateConfig: {
       start: "2026-08",
+      end: "2026-10",
     },
   },
   {

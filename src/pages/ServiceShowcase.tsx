@@ -425,7 +425,7 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
       {
         company: "Paramendo Nepal",
         title: "Business Operations Intern",
-        description: "Designed social media posts and supported LinkedIn reach and engagement through creative visual content.",
+        description: "Supported day-to-day business operations and coordination, while designing social media posts and growing LinkedIn reach and engagement through creative visual content.",
         dateLabel: "Aug 2026 - Present",
         icon: Briefcase,
       },

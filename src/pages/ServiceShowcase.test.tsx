@@ -65,6 +65,7 @@ describe("service page project sections", () => {
 
     expect(container.textContent).toContain("Rotaract Club of Kirtipur");
     expect(container.textContent).toContain("design, communications, and social media");
+    expect(container.textContent).toContain("business operations and coordination");
     expect(container.textContent).toContain("BIM Club at KIST College");
     expect(container.textContent).toContain("creative design and communication");
     expect(container.textContent).not.toContain("AWS Cloud Club");
