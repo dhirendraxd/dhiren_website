@@ -19,7 +19,6 @@ import digitalMarketingCivicTechIcon from "@/assets/digital-marketing-icons/civi
 import digitalMarketingGovernanceAndDemocracyIcon from "@/assets/digital-marketing-icons/governance-and-democracy.webp";
 import digitalMarketingSeoIcon from "@/assets/digital-marketing-icons/seo-search-symbol.webp";
 import digitalMarketingSocialMediaIcon from "@/assets/digital-marketing-icons/social-media-marketing.webp";
-import digitalMarketingVolunteeringIcon from "@/assets/digital-marketing-icons/volunteering.webp";
 import digitalMarketingSocialEntrepreneurshipIcon from "@/assets/digital-marketing-icons/social-entrepreneurship.webp";
 import digitalMarketingCommunicationIcon from "@/assets/digital-marketing-icons/communication.webp";
 import techProjectCivicTechIcon from "@/assets/tech-projects/civic-tech.webp";
@@ -586,7 +585,7 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
   const advocacyCommunityIconMap = {
     "Civic Tech": digitalMarketingCivicTechIcon,
     "Governance and Democracy": digitalMarketingGovernanceAndDemocracyIcon,
-    Volunteering: digitalMarketingVolunteeringIcon,
+    Volunteering: digitalMarketingSocialEntrepreneurshipIcon,
     "Climate Change": digitalMarketingClimateChangeIcon,
     "Climate Change / Sustainability": digitalMarketingClimateChangeIcon,
     Communication: digitalMarketingCommunicationIcon,
@@ -596,7 +595,7 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
     "Digital Rights Advocacy": digitalMarketingDigitalRightsIcon,
     "Social Entrepreneurship": digitalMarketingSocialEntrepreneurshipIcon,
     "Youth Leadership & Mobilization": digitalMarketingCommunityIcon,
-    "Volunteer Coordination": digitalMarketingVolunteeringIcon,
+    "Volunteer Coordination": digitalMarketingSocialEntrepreneurshipIcon,
     "Partnership & Stakeholder Engagement": digitalMarketingCommunityIcon,
     "Sustainability Initiative Planning": digitalMarketingClimateChangeIcon,
   } as const;

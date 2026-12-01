@@ -47,7 +47,7 @@ const AboutSection = () => {
       title: "Climate Literacy & Environmental Awareness Project ",
       description: "Facilitated a four-day climate education program for Grade 9–10 students in Helambu, connecting local environmental challenges with climate change and climate justice.",
       image: assetPath("civic-tech.webp"),
-      srcSet: responsiveAssetSrcSet("civic-tech.webp"),
+      srcSet: responsiveAssetSrcSet("civic-tech.webp", 3062),
       href: "/projects/climate-literacy-all-in-fellowship",
     },
     {
@@ -56,7 +56,7 @@ const AboutSection = () => {
       title: "Pulse AI : AI-Powered Content Engine for Script & Video Generation",
       description: "An AI-powered content engine that turns online information into scripts, content ideas, and videos.",
       image: assetPath("2nd-new.webp"),
-      srcSet: responsiveAssetSrcSet("2nd-new.webp"),
+      srcSet: responsiveAssetSrcSet("2nd-new.webp", 5000),
       href: "/projects/pulse-ai",
     },
     {

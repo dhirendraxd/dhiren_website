@@ -14,7 +14,7 @@ export const assetPath = (relativePath: string) => {
   return `/src/assets/${normalized}`;
 };
 
-export const responsiveAssetSrcSet = (relativePath: string) => {
+export const responsiveAssetSrcSet = (relativePath: string, sourceWidth: number) => {
   if (!import.meta.env.PROD) {
     return undefined;
   }
@@ -24,8 +24,15 @@ export const responsiveAssetSrcSet = (relativePath: string) => {
     ? clean
     : clean.replace(/\.[^.]+$/, '.webp');
   const basePath = webpPath.replace(/\.webp$/, '');
+  const widths = [480, 768, 1024].filter((width) => width < sourceWidth);
 
-  return [480, 768, 1024]
-    .map((width) => `/optimized_images/${basePath}-${width}.webp ${width}w`)
+  if (sourceWidth <= 1024) {
+    widths.push(sourceWidth);
+  }
+
+  return widths
+    .map((width) => width === sourceWidth
+      ? `/optimized_images/${webpPath} ${width}w`
+      : `/optimized_images/${basePath}-${width}.webp ${width}w`)
     .join(', ');
 };

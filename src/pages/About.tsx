@@ -2,8 +2,6 @@ import Navbar from "@/components/Navbar";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import Seo from "@/components/Seo";
 import Footer from "@/components/Footer";
-import { assetPath } from "@/lib/assetPath";
-
 const introImage = "/optimized_images/front%20viewabout%20me%20images.webp";
 const portraitImage = "/optimized_images/about%20me.webp";
 const closingImage = "/optimized_images/WhatsApp%20Image%202026-09-15%20at%209.55.40%20PM.webp";

@@ -59,7 +59,7 @@ const HeroSection = () => {
           >
             <div className="relative flex flex-col items-center">
               <img
-                srcSet={responsiveAssetSrcSet('untitled-design.webp')}
+                srcSet={responsiveAssetSrcSet('untitled-design.webp', 1024)}
                 src={untitledDesignImage}
                 alt="Portrait illustration of Dhiren on the homepage"
                 loading="eager"
