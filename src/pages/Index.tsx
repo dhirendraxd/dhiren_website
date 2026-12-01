@@ -25,7 +25,7 @@ const homeSchema = [
     sameAs: [
       "https://www.linkedin.com/in/dhirendra-singh-dhami/",
       "https://github.com/dhirendraxd",
-      "https://www.instagram.com/dhirendraxd/",
+      "https://www.instagram.com/punny_pioneer/",
       "https://www.behance.net/dhirendraxd",
     ],
     knowsAbout: [

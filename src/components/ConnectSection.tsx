@@ -165,7 +165,7 @@ const ConnectSection = () => {
                   <SvglIcon name="GitHub" alt="" className="h-[22px] w-[22px] transition-all duration-200 group-hover:drop-shadow-[0_0_4px_rgba(24,23,23,0.28)]" />
                   <span className="h-px w-0 bg-[#231d18] transition-all duration-300 group-hover:w-full" aria-hidden="true" />
                 </a>
-                <a href="https://instagram.com/dhirendraxd" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                <a href="https://www.instagram.com/punny_pioneer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
                   className="group inline-flex flex-col items-center gap-1 text-[#E4405F] transition-all duration-200 hover:opacity-100">
                   <SvglIcon name="Instagram" alt="" className="h-[22px] w-[22px] transition-all duration-200 group-hover:drop-shadow-[0_0_4px_rgba(228,64,95,0.32)]" />
                   <span className="h-px w-0 bg-[#E4405F] transition-all duration-300 group-hover:w-full" aria-hidden="true" />

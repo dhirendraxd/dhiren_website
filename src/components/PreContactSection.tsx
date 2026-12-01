@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "15+", label: "Websites Optimized" },
+  { value: "3+ Years", label: "In Digital Marketing" },
   { value: "~5,000", label: "Monthly Organic Clicks Across 8–9 Websites" },
   { value: "20+", label: "Lovelace Talk Episodes Co-hosted" },
 ];

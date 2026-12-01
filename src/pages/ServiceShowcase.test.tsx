@@ -56,6 +56,21 @@ describe("service page project sections", () => {
     expect(timelineButtons).toHaveLength(5);
   });
 
+  it("shows Rotaract and BIM Club roles in the digital marketing timeline", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/digital-marketing"]}>
+        <ServiceShowcase forcedSlug="digital-marketing" />
+      </MemoryRouter>,
+    );
+
+    expect(container.textContent).toContain("Rotaract Club of Kirtipur");
+    expect(container.textContent).toContain("design, communications, and social media");
+    expect(container.textContent).toContain("BIM Club at KIST College");
+    expect(container.textContent).toContain("creative design and communication");
+    expect(container.textContent).not.toContain("AWS Cloud Club");
+    expect(container.textContent).not.toContain("ALL In Foundation");
+  });
+
   it("shows the selected advocacy focus areas", () => {
     const { container, getByLabelText } = render(
       <MemoryRouter initialEntries={["/advocacy-community"]}>

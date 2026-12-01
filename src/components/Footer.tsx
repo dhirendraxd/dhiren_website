@@ -11,7 +11,7 @@ const socialLinks = [
     underline: "bg-[#181717]",
   },
   {
-    href:  "https://instagram.com/dhirendraxd",
+    href: "https://www.instagram.com/punny_pioneer/",
     label: "Instagram",
     svglName: "Instagram",
     color: "text-[#E4405F] group-hover:text-[#b63156]",
