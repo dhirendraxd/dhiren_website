@@ -25,39 +25,49 @@ const experiences: ExperienceConfig[] = [
     company: "Ctrl Bits",
     link: "https://www.ctrlbits.com/",
     dateConfig: {
-      start: "2026-01",
+      start: "2025-06",
     },
   },
   {
     order: 2,
     title: "Board Member",
     company: "Rotaract Club of Kirtipur",
+    link: "https://www.instagram.com/rotaract_kirtipur/",
     dateConfig: {
       start: "2025-06",
     },
   },
   {
     order: 3,
+    title: "Marketing, Communication & Outreach Associate",
+    company: "Paramendo Nepal",
+    link: "https://paramendonepal.com/",
+    dateConfig: {
+      start: "2026-12",
+    },
+  },
+  {
+    order: 4,
     title: "Business Operations Intern",
     company: "Paramendo Nepal",
-    link: "https://www.linkedin.com/in/dhirendra-singh-dhami/",
+    link: "https://paramendonepal.com/",
     dateConfig: {
       start: "2026-08",
       end: "2026-10",
     },
   },
   {
-    order: 4,
+    order: 5,
     title: "Fellow",
     company: "ALL In Foundation (AIF)",
-    link: "https://www.facebook.com/allinfoundationnp/",
+    link: "https://allinfoundation.org.np/#top",
     dateConfig: {
       start: "2026-02",
       end: "2026-08",
     },
   },
   {
-    order: 5,
+    order: 6,
     title: "Sustainability Mentee",
     company: "Sustainability Solutions",
     link: "https://sustainability.com.np/",

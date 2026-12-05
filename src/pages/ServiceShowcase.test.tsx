@@ -56,20 +56,36 @@ describe("service page project sections", () => {
     expect(timelineButtons).toHaveLength(5);
   });
 
-  it("shows Rotaract and BIM Club roles in the digital marketing timeline", () => {
-    const { container } = render(
+  it("shows the Paramendo Nepal marketing role in the digital marketing timeline", () => {
+    const { container, getByLabelText } = render(
       <MemoryRouter initialEntries={["/digital-marketing"]}>
         <ServiceShowcase forcedSlug="digital-marketing" />
       </MemoryRouter>,
     );
 
+    fireEvent.click(getByLabelText("Show work item 2"));
+    expect(container.textContent).toContain("Marketing, Communication & Outreach Associate");
+    expect(container.textContent).not.toContain("Business Operations Intern");
+    expect(container.textContent).not.toContain("business operations and coordination");
+    expect(container.textContent).toContain("Dec 2026 - Present");
+    expect(container.textContent).toContain("Handles marketing, communications, and outreach for Paramendo Nepal");
+    expect(container.textContent).toContain("growing the brand's LinkedIn reach and engagement");
+
+    fireEvent.click(getByLabelText("Show work item 3"));
+    expect(container.textContent).toContain("Graphic Designer & Communications");
+    expect(container.textContent).toContain("Designs engaging social media creatives, plans and publishes content");
+    expect(container.textContent).not.toContain("Professional Development Chair");
+    expect(container.textContent).not.toContain("Board Member");
     expect(container.textContent).toContain("Rotaract Club of Kirtipur");
-    expect(container.textContent).toContain("design, communications, and social media");
-    expect(container.textContent).toContain("business operations and coordination");
     expect(container.textContent).toContain("BIM Club at KIST College");
     expect(container.textContent).toContain("creative design and communication");
     expect(container.textContent).not.toContain("AWS Cloud Club");
     expect(container.textContent).not.toContain("ALL In Foundation");
+
+    fireEvent.click(getByLabelText("Show work item 1"));
+    expect(container.textContent).toContain("SEO, SMM, and SEM");
+    expect(container.textContent).toContain("campaign management, and graphic design");
+    expect(container.textContent).toContain("marketing strategies");
   });
 
   it("shows the selected advocacy focus areas", () => {

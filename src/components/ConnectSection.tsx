@@ -165,24 +165,28 @@ const ConnectSection = () => {
               <span className="flex-1 h-px bg-[#e9e1d6]/60" aria-hidden="true" />
               <nav className="flex items-center gap-6 shrink-0" role="navigation" aria-label="Social links">
                 <a href="https://github.com/dhirendraxd" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-                  className="group inline-flex flex-col items-center gap-1 text-[#231d18] transition-all duration-200 hover:opacity-100">
+                  className="group relative inline-flex flex-col items-center gap-1 text-[#231d18] transition-all duration-200 hover:opacity-100">
                   <SvglIcon name="GitHub" alt="" className="h-[22px] w-[22px] transition-all duration-200 group-hover:drop-shadow-[0_0_4px_rgba(24,23,23,0.28)]" />
                   <span className="h-px w-0 bg-[#231d18] transition-all duration-300 group-hover:w-full" aria-hidden="true" />
+                  <span className="social-link-tooltip pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded bg-[#3a3a3a] px-2 py-1 text-[0.65rem] tracking-[0.08em] text-[#f5f1eb] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" aria-hidden="true">GitHub</span>
                 </a>
                 <a href="https://www.instagram.com/punny_pioneer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
-                  className="group inline-flex flex-col items-center gap-1 text-[#E4405F] transition-all duration-200 hover:opacity-100">
+                  className="group relative inline-flex flex-col items-center gap-1 text-[#E4405F] transition-all duration-200 hover:opacity-100">
                   <SvglIcon name="Instagram" alt="" className="h-[22px] w-[22px] transition-all duration-200 group-hover:drop-shadow-[0_0_4px_rgba(228,64,95,0.32)]" />
                   <span className="h-px w-0 bg-[#E4405F] transition-all duration-300 group-hover:w-full" aria-hidden="true" />
+                  <span className="social-link-tooltip pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded bg-[#3a3a3a] px-2 py-1 text-[0.65rem] tracking-[0.08em] text-[#f5f1eb] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" aria-hidden="true">Instagram</span>
                 </a>
                 <a href="https://www.linkedin.com/in/dhirendra-singh-dhami/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-                  className="group inline-flex flex-col items-center gap-1 text-[#0A66C2] transition-all duration-200 hover:opacity-100">
+                  className="group relative inline-flex flex-col items-center gap-1 text-[#0A66C2] transition-all duration-200 hover:opacity-100">
                   <SvglIcon name="LinkedIn" alt="" className="h-[22px] w-[22px] transition-all duration-200 group-hover:drop-shadow-[0_0_4px_rgba(10,102,194,0.32)]" />
                   <span className="h-px w-0 bg-[#0A66C2] transition-all duration-300 group-hover:w-full" aria-hidden="true" />
+                  <span className="social-link-tooltip pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded bg-[#3a3a3a] px-2 py-1 text-[0.65rem] tracking-[0.08em] text-[#f5f1eb] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" aria-hidden="true">LinkedIn</span>
                 </a>
                 <a href="https://www.behance.net/dhirendraxd" target="_blank" rel="noopener noreferrer" aria-label="Behance"
-                  className="group inline-flex flex-col items-center gap-1 text-[#1769ff] transition-all duration-200 hover:opacity-100">
+                  className="group relative inline-flex flex-col items-center gap-1 text-[#1769ff] transition-all duration-200 hover:opacity-100">
                   <SvglIcon name="Behance" alt="" className="h-[22px] w-[22px] transition-all duration-200 group-hover:drop-shadow-[0_0_4px_rgba(24,23,23,0.28)]" />
                   <span className="h-px w-0 bg-[#1769ff] transition-all duration-300 group-hover:w-full" aria-hidden="true" />
+                  <span className="social-link-tooltip pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded bg-[#3a3a3a] px-2 py-1 text-[0.65rem] tracking-[0.08em] text-[#f5f1eb] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" aria-hidden="true">Behance</span>
                 </a>
               </nav>
             </div>

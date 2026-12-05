@@ -417,21 +417,22 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
       {
         company: "CtrlBits",
         title: "Digital Marketer",
-        description: "Optimized web pages, keyword targeting, and site structure to improve discoverability for the brand and its services.",
+        description: "Plans and executes digital marketing strategies across SEO, SMM, and SEM, combining keyword research, on-page optimization, campaign management, and graphic design to strengthen brand visibility and engagement.",
         dateLabel: "Jan 2026 - Present",
         icon: Search,
       },
       {
         company: "Paramendo Nepal",
-        title: "Business Operations Intern",
-        description: "Supported day-to-day business operations and coordination, while designing social media posts and growing LinkedIn reach and engagement through creative visual content.",
-        dateLabel: "Aug 2026 - Present",
+        title: "Marketing, Communication & Outreach Associate",
+        description: "Handles marketing, communications, and outreach for Paramendo Nepal, creating social media content and growing the brand's LinkedIn reach and engagement.",
+        dateLabel: "Dec 2026 - Present",
         icon: Briefcase,
       },
       {
         company: "Rotaract Club of Kirtipur",
-        title: "Board Member",
-        description: "Supports design, communications, and social media for club activities and community initiatives.",
+        title: "Graphic Designer & Communications",
+        description: "Designs engaging social media creatives, plans and publishes content, and manages the club's channels to strengthen engagement with its activities and community initiatives.",
+        dateLabel: "Jun 2025 - Present",
         icon: Megaphone,
       },
       {
@@ -551,6 +552,8 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
 };
 
 const normalizeCompanyName = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+const getExperienceKey = (company: string, title: string) =>
+  `${normalizeCompanyName(company)}:${normalizeCompanyName(title)}`;
 
 const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
   const { slug } = useParams<{ slug: string }>();
@@ -565,9 +568,14 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
   );
   const activeProject = visibleWorkItems[activeWorkIndex] ?? visibleWorkItems[0];
   const relevantExperienceLookup = new Map(
-    getRelevantExperiences().map((experience) => [normalizeCompanyName(experience.company), experience]),
+    getRelevantExperiences().map((experience) => [
+      getExperienceKey(experience.company, experience.title),
+      experience,
+    ]),
   );
-  const activeExperience = relevantExperienceLookup.get(normalizeCompanyName(activeProject.company ?? activeProject.title));
+  const activeExperience = relevantExperienceLookup.get(
+    getExperienceKey(activeProject.company ?? activeProject.title, activeProject.title),
+  );
   const activeProjectDateLabel = activeExperience
     ? activeExperience.dateRange
     : activeProject.dateLabel ?? "2025 - 2026";
@@ -829,11 +837,6 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
                           <span className="block text-[0.95em] font-semibold leading-tight text-[#3a3a3a]">
                             {activeProject.title}
                           </span>
-                          {activeProject.company === "Rotaract Club of Kirtipur" && (
-                            <span className="mt-1 block text-[0.68em] font-normal leading-snug text-[#8a7f74]">
-                              Professional Development Chair
-                            </span>
-                          )}
                           {activeProject.company === "ALL In Foundation" && (
                             <span className="mt-1 block text-[0.68em] font-normal leading-snug text-[#8a7f74]">
                               All In Solution Fellowship 2026

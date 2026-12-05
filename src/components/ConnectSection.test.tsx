@@ -26,6 +26,15 @@ describe("ConnectSection", () => {
     vi.unstubAllEnvs();
   });
 
+  it("adds a hover label to each social icon", () => {
+    render(<ConnectSection />);
+    const socialLinks = screen.getByRole("navigation", { name: "Social links" });
+
+    expect(
+      Array.from(socialLinks.querySelectorAll(".social-link-tooltip")).map((tooltip) => tooltip.textContent),
+    ).toEqual(["GitHub", "Instagram", "LinkedIn", "Behance"]);
+  });
+
   it("renders a decorative pixel grid inside the send button", () => {
     render(<ConnectSection />);
     const sendButton = screen.getByRole("button", { name: /send/i });

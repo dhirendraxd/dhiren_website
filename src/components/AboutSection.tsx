@@ -198,7 +198,11 @@ const AboutSection = () => {
                           href={item.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`${isDark ? "text-[1rem] text-[#c8bfb5] hover:text-white transition-colors duration-200 underline-offset-4 hover:underline" : "text-[0.94rem] text-[#6f655a]"}`}
+                          className={`transition-colors duration-200 underline-offset-4 hover:underline focus-visible:underline ${
+                            isDark
+                              ? "text-[1rem] text-[#c8bfb5] hover:text-white"
+                              : "text-[0.94rem] text-[#6f655a] hover:text-[#7A3A30]"
+                          }`}
                         >
                           {item.company}
                         </a>
