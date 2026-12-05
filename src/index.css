@@ -267,6 +267,70 @@ body::after {
 }
 
 @layer utilities {
+  .send-button-pixel {
+    position: relative;
+  }
+
+  .send-button-pixel::before,
+  .send-button-pixel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 140ms linear;
+  }
+
+  .send-button-pixel::before {
+    background-color: rgba(110, 110, 110, 0.55);
+    transition-delay: calc(var(--pixel-index) * 10ms);
+  }
+
+  .send-button-pixel::after {
+    background-color: #000;
+    transition-delay: calc(var(--pixel-index) * 10ms + 120ms);
+  }
+
+  .send-button-content {
+    position: relative;
+    z-index: 20;
+    opacity: 1;
+  }
+
+  .pixel-dissolve-button:not(:disabled):is(:hover, :focus-visible) {
+    color: #f5f1eb;
+    border-color: #000;
+  }
+
+  .pixel-dissolve-button:not(:disabled):is(:hover, :focus-visible) .send-button-content {
+    color: #f5f1eb;
+    transition: none;
+  }
+
+  .project-action-button .send-button-pixel::after {
+    background-color: #7A3A30;
+  }
+
+  .project-action-button .send-button-pixel::before {
+    background-color: rgba(122, 58, 48, 0.55);
+  }
+
+  .project-action-button:not(:disabled):is(:hover, :focus-visible) {
+    border-color: #7A3A30;
+  }
+
+  .pixel-dissolve-button:not(:disabled):is(:hover, :focus-visible) .send-button-pixel::before,
+  .pixel-dissolve-button:not(:disabled):is(:hover, :focus-visible) .send-button-pixel::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .send-button-pixel::before,
+    .send-button-pixel::after {
+      transition-duration: 0ms;
+      transition-delay: 0ms;
+    }
+  }
+
   .animate-fade-up {
     animation: fadeUp 0.6s ease-out forwards;
   }

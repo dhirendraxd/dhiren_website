@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import emailjs from "@emailjs/browser";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
@@ -8,6 +8,7 @@ type Fields = { name: string; subject: string; email: string };
 type Errors = Partial<Fields>;
 type Touched = Partial<Record<keyof Fields, boolean>>;
 type Status = "idle" | "sending" | "error";
+type PixelStyle = CSSProperties & { "--pixel-index": number };
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -84,6 +85,9 @@ const ConnectSection = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const updated = { ...formData, [e.target.name]: e.target.value };
     setFormData(updated);
+    if (submitted) {
+      setSubmitted(false);
+    }
     if (touched[e.target.name as keyof Fields]) {
       setErrors(validate(updated));
     }
@@ -183,38 +187,14 @@ const ConnectSection = () => {
               </nav>
             </div>
 
-            <AnimatePresence mode="wait">
-              {submitted ? (
-                <motion.div
-                  key="success"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35 }}
-                  className="w-full max-w-4xl flex flex-col items-center gap-4 py-10"
-                >
-                  <div className="flex items-center justify-center w-11 h-11 rounded-full border border-[#3a3a3a]">
-                    <Check size={18} strokeWidth={1.75} className="text-[#3a3a3a]" />
-                  </div>
-                  <p className="font-rajdhani text-[1.4rem] tracking-tight text-[#3a3a3a]">Message sent — I'll get back to you soon.</p>
-                  <button
-                    onClick={() => { setSubmitted(false); setFormData({ name: "", subject: "", email: "" }); setTouched({}); setErrors({}); setStatus("idle"); setCompany(""); }}
-                    className="text-[0.7rem] font-rajdhani tracking-[0.14em] text-[#6f655a] hover:text-[#3a3a3a] transition-colors duration-200 underline underline-offset-4"
-                  >
-                    Send another
-                  </button>
-                </motion.div>
-              ) : (
-                <motion.form
-                  key="form"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onSubmit={handleSubmit}
-                  noValidate
-                  className="relative w-full max-w-4xl flex flex-col gap-10 text-left"
-                  aria-label="Contact form"
-                >
+            <motion.form
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              onSubmit={handleSubmit}
+              noValidate
+              className="relative w-full max-w-4xl flex flex-col gap-10 text-left"
+              aria-label="Contact form"
+            >
                   {/* Honeypot field: hidden from sighted users and screen readers, catches bots that auto-fill every field */}
                   <div className="absolute left-[-9999px] w-px h-px overflow-hidden" aria-hidden="true">
                     <label htmlFor="company">Company</label>
@@ -324,26 +304,37 @@ const ConnectSection = () => {
                     <button
                       type="submit"
                       disabled={status === "sending"}
-                      className="group flex items-center gap-2.5 bg-[#f5f1eb] hover:bg-[#3a3a3a] hover:text-[#f5f1eb] text-[#3a3a3a] border border-[#d4cbc0] hover:border-[#3a3a3a] font-rajdhani font-normal text-[0.85rem] tracking-[0.14em] px-7 py-3.5 transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:bg-[#f5f1eb] disabled:hover:text-[#3a3a3a]"
+                      className="pixel-dissolve-button group relative isolate flex items-center gap-2.5 overflow-hidden bg-[#f5f1eb] text-[#3a3a3a] border border-[#d4cbc0] font-rajdhani font-normal text-[0.85rem] tracking-[0.14em] px-7 py-3.5 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      <span>{status === "sending" ? "Sending" : "Send"}</span>
+                      <span className="pointer-events-none absolute inset-0 z-0 grid grid-cols-8 grid-rows-4" aria-hidden="true">
+                        {Array.from({ length: 32 }, (_, index) => (
+                          <span
+                            key={index}
+                            className="send-button-pixel"
+                            style={{ "--pixel-index": index } as PixelStyle}
+                          />
+                        ))}
+                      </span>
+                      <span className="send-button-content">
+                        {status === "sending" ? "Sending" : submitted ? "Sent" : "Send"}
+                      </span>
                       <motion.span
-                        animate={status !== "sending" && isReady ? { x: [0, 4, 0] } : { x: 0 }}
-                        transition={status !== "sending" && isReady ? { repeat: Infinity, duration: 1.1, ease: "easeInOut" } : {}}
-                        className="flex items-center"
+                        animate={status !== "sending" && !submitted && isReady ? { x: [0, 4, 0] } : { x: 0 }}
+                        transition={status !== "sending" && !submitted && isReady ? { repeat: Infinity, duration: 1.1, ease: "easeInOut" } : {}}
+                        className="send-button-content flex items-center"
                         aria-hidden="true"
                       >
                         {status === "sending" ? (
                           <Loader2 size={13} className="animate-spin" />
+                        ) : submitted ? (
+                          <Check size={13} />
                         ) : (
                           <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1" />
                         )}
                       </motion.span>
                     </button>
                   </div>
-                </motion.form>
-              )}
-            </AnimatePresence>
+            </motion.form>
 
           </div>
         </motion.div>

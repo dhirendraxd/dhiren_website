@@ -26,6 +26,17 @@ describe("ConnectSection", () => {
     vi.unstubAllEnvs();
   });
 
+  it("renders a decorative pixel grid inside the send button", () => {
+    render(<ConnectSection />);
+    const sendButton = screen.getByRole("button", { name: /send/i });
+    const pixelGrid = sendButton.querySelector('[aria-hidden="true"]');
+
+    expect(pixelGrid).toBeInTheDocument();
+    expect(pixelGrid?.children).toHaveLength(32);
+    expect(sendButton.querySelectorAll(".send-button-pixel")).toHaveLength(32);
+    expect(sendButton.querySelectorAll(".send-button-content")).toHaveLength(2);
+  });
+
   it("shows validation errors and does not send when required fields are empty", () => {
     render(<ConnectSection />);
     fireEvent.click(screen.getByRole("button", { name: /send/i }));
@@ -36,7 +47,7 @@ describe("ConnectSection", () => {
     expect(sendMock).not.toHaveBeenCalled();
   });
 
-  it("sends the form via EmailJS and shows the success state", async () => {
+  it("keeps the form in place and shows Sent with a checkmark in the button", async () => {
     sendMock.mockResolvedValueOnce({ status: 200, text: "OK" });
     render(<ConnectSection />);
 
@@ -51,7 +62,13 @@ describe("ConnectSection", () => {
       { publicKey: "public_test" },
     );
 
-    expect(await screen.findByText(/message sent/i)).toBeInTheDocument();
+    const sentButton = await screen.findByRole("button", { name: "Sent" });
+    expect(screen.getByRole("form", { name: "Contact form" })).toBeInTheDocument();
+    expect(screen.getByLabelText(/^name/i)).toHaveValue("Ada Lovelace");
+    expect(screen.getByLabelText(/^email/i)).toHaveValue("ada@example.com");
+    expect(screen.getByLabelText(/^subject/i)).toHaveValue("Let's collaborate");
+    expect(sentButton.querySelector("svg.lucide-check")).toBeInTheDocument();
+    expect(screen.queryByText(/message sent/i)).not.toBeInTheDocument();
   });
 
   it("keeps the form visible and explains when EmailJS is not configured", async () => {
@@ -73,14 +90,16 @@ describe("ConnectSection", () => {
     expect(sendMock).not.toHaveBeenCalled();
   });
 
-  it("silently skips the real send and shows success when the honeypot is filled", async () => {
+  it("silently skips the real send when the honeypot is filled", async () => {
     render(<ConnectSection />);
 
     fillForm();
     fireEvent.change(screen.getByLabelText("Company"), { target: { value: "spambot inc" } });
     fireEvent.click(screen.getByRole("button", { name: /send/i }));
 
-    expect(await screen.findByText(/message sent/i)).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Sent" })).toBeInTheDocument();
+    expect(screen.getByRole("form", { name: "Contact form" })).toBeInTheDocument();
+    expect(screen.queryByText(/message sent/i)).not.toBeInTheDocument();
     expect(sendMock).not.toHaveBeenCalled();
   });
 

@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowUpRight, Code2, Database, ExternalLink, Globe2, Megaphone, Users } from "lucide-react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
+import type { CSSProperties } from "react";
 import { getProjectBySlug } from "@/data/projectDetails";
 import SvglIcon from "@/components/SvglIcon";
 import Seo from "@/components/Seo";
@@ -27,6 +28,20 @@ const svglTechnologyNames: Record<string, string> = {
 	Analytics: "Google Analytics",
 	"Tailwind CSS": "Tailwind CSS",
 };
+const pixelIndices = Array.from({ length: 32 }, (_, index) => index);
+type PixelStyle = CSSProperties & { "--pixel-index": number };
+
+const PixelDissolveOverlay = () => (
+	<span className="pointer-events-none absolute inset-0 z-0 grid grid-cols-8 grid-rows-4" aria-hidden="true">
+		{pixelIndices.map((index) => (
+			<span
+				key={index}
+				className="send-button-pixel"
+				style={{ "--pixel-index": index } as PixelStyle}
+			/>
+		))}
+	</span>
+);
 
 const ProjectDetail = () => {
 	const { slug } = useParams<{ slug: string }>();
@@ -131,12 +146,25 @@ const ProjectDetail = () => {
 						<p className="mt-8 max-w-[37rem] text-[1rem] leading-[1.6] text-[#6f655a] sm:text-[1.1rem]">{project.summary}</p>
 						<div className="mt-8 flex flex-wrap gap-3">
 							{project.sourceHref && !isCommunityProject && (
-								<a href={project.sourceHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#3a3a3a] px-5 py-3 text-[0.8rem] font-medium text-[#f5f1eb] transition-colors hover:bg-[#7A3A30] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
-									{isTechProject ? "Live Preview" : "View Organization"} <ArrowUpRight size={14} />
+								<a
+									href={project.sourceHref}
+									target="_blank"
+									rel="noopener noreferrer"
+									className={isTechProject
+										? "group inline-flex items-center gap-2 bg-[#3a3a3a] px-5 py-3 text-[0.8rem] font-medium text-[#f5f1eb] transition-colors hover:bg-[#7A3A30] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2"
+										: "project-action-button pixel-dissolve-button group relative isolate inline-flex items-center gap-2 overflow-hidden bg-[#3a3a3a] px-5 py-3 text-[0.8rem] font-medium text-[#f5f1eb] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2"}
+								>
+									{!isTechProject && <PixelDissolveOverlay />}
+									<span className="relative z-10 inline-flex items-center gap-2">
+										{isTechProject ? "Live Preview" : "View Organization"} <ArrowUpRight size={14} />
+									</span>
 								</a>
 							)}
-							<a href="/#contact" className="inline-flex items-center gap-2 border border-[#d4cbc0] bg-transparent px-5 py-3 text-[0.8rem] font-medium text-[#3a3a3a] transition-colors hover:border-[#7A3A30] hover:bg-[#7A3A30] hover:text-[#f5f1eb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
-								Contact Me <ExternalLink size={13} />
+							<a href="/#contact" className="project-action-button pixel-dissolve-button group relative isolate inline-flex items-center gap-2 overflow-hidden border border-[#d4cbc0] bg-transparent px-5 py-3 text-[0.8rem] font-medium text-[#3a3a3a] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
+								<PixelDissolveOverlay />
+								<span className="relative z-10 inline-flex items-center gap-2">
+									Contact Me <ExternalLink size={13} />
+								</span>
 							</a>
 						</div>
 					</div>
