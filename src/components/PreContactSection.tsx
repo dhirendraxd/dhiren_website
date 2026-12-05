@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
+import { getCompletedYears } from "@/lib/experienceYears";
 
 const stats = [
-  { value: "3+ Years", label: "In Digital Marketing" },
-  { value: "~5,000", label: "Monthly Organic Clicks Across 8–9 Websites" },
-  { value: "20+", label: "Lovelace Talk Episodes Co-hosted" },
+  { startDate: "2023-09-05", label: "Community & Youth Engagement" },
+  { startDate: "2024-09-05", label: "In Digital Marketing" },
+  { value: "360°", label: "From Strategy to Execution" },
 ];
 
 const PreContactSection = () => {
@@ -19,6 +20,10 @@ const PreContactSection = () => {
         >
           {stats.map((item, i) => {
             const isMid = i === 1;
+            const value = "startDate" in item
+              ? `${getCompletedYears(item.startDate)}+ Years`
+              : item.value;
+
             return (
               <div
                 key={item.label}
@@ -27,7 +32,7 @@ const PreContactSection = () => {
                 }`}
               >
                 <p className={`font-rajdhani text-[2.4rem] font-semibold leading-none tracking-tight ${isMid ? "text-[#f5f1eb]" : "text-[#3a3a3a]"}`}>
-                  {item.value}
+                  {value}
                 </p>
                 <p className={`text-[0.75rem] font-normal uppercase tracking-[0.16em] ${isMid ? "text-[#c8bfb5]" : "text-[#6f655a]"}`}>{item.label}</p>
               </div>

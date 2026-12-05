@@ -8,7 +8,7 @@ const buildResourceHints = {
   transformIndexHtml(html: string) {
     const hints = [
       '<link rel="preconnect" href="https://api.svgl.app" crossorigin />',
-      '<link rel="preload" imagesrcset="/optimized_images/untitled-design-480.webp 480w, /optimized_images/untitled-design-768.webp 768w, /optimized_images/untitled-design-1024.webp 1024w" imagesizes="(min-width: 1280px) clamp(30rem, 42vw, 52rem), (min-width: 1024px) clamp(26rem, 40vw, 46rem), (min-width: 768px) clamp(22rem, 36vw, 40rem), clamp(18rem, 32vw, 32rem)" as="image" fetchpriority="high" />',
+      '<link rel="preload" imagesrcset="/optimized_images/untitled-design-480.webp 480w, /optimized_images/untitled-design-768.webp 768w, /optimized_images/untitled-design.webp 1024w" imagesizes="(min-width: 1280px) clamp(30rem, 42vw, 52rem), (min-width: 1024px) clamp(26rem, 40vw, 46rem), (min-width: 768px) clamp(22rem, 36vw, 40rem), clamp(18rem, 32vw, 32rem)" as="image" fetchpriority="high" />',
       '<link rel="preload" href="/fonts/Fontspring-DEMO-nekst-bold.otf" as="font" type="font/otf" crossorigin />',
       '<link rel="preload" href="/fonts/Rajdhani_Complete/Fonts/WEB/fonts/Rajdhani-Variable.woff2" as="font" type="font/woff2" crossorigin />',
     ].join("\n    ");

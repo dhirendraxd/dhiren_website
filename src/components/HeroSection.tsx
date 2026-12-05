@@ -63,7 +63,7 @@ const HeroSection = () => {
                 src={untitledDesignImage}
                 alt="Portrait illustration of Dhiren on the homepage"
                 loading="eager"
-                decoding="async"
+                decoding="sync"
                 fetchPriority="high"
                 width={1024}
                 height={1030}
