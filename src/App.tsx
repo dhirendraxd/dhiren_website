@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { AnimatePresence, motion, type Transition } from "framer-motion";
 
 const Index = lazy(() => import("./pages/Index"));
@@ -8,6 +8,11 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const ServiceShowcase = lazy(() => import("./pages/ServiceShowcase"));
 const Projects = lazy(() => import("./pages/SelectedProjects"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
+
+const LegacyProjectRedirect = () => {
+  const { slug } = useParams<{ slug: string }>();
+  return <Navigate to={slug ? `/${slug}` : "/projects"} replace />;
+};
 
 const pageVariants = {
   initial: { opacity: 0, y: 10 },
@@ -53,7 +58,8 @@ const AnimatedRoutes = () => {
             <Route path="/affiliations/*" element={<Navigate to="/advocacy-community" replace />} />
             <Route path="/hackathon/*" element={<Navigate to="/tech-projects" replace />} />
             <Route path="/projects" element={<Projects />} />
-            <Route path="/projects/:slug" element={<ProjectDetail />} />
+            <Route path="/projects/:slug" element={<LegacyProjectRedirect />} />
+            <Route path="/:slug" element={<ProjectDetail />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </motion.main>

@@ -6,6 +6,25 @@ import ServiceShowcase from "./ServiceShowcase";
 afterEach(cleanup);
 
 describe("service page project sections", () => {
+  it("optimizes the digital marketing page for social ventures and startups", () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={["/digital-marketing"]}>
+        <ServiceShowcase forcedSlug="digital-marketing" />
+      </MemoryRouter>,
+    );
+
+    expect(document.title).toBe("Digital Marketing for Social Ventures & Startups | Dhiren");
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content")).toContain(
+      "hands-on community experience",
+    );
+    expect(document.head.querySelector('meta[name="keywords"]')?.getAttribute("content")).toContain(
+      "digital marketing for social ventures",
+    );
+    expect(container.textContent).toContain("firsthand experience in community and youth initiatives");
+    expect(container.textContent).toContain("shape marketing around real people and needs");
+    expect(container.textContent).toContain("15+ websites optimized");
+  });
+
   it.each(["digital-marketing", "advocacy-community", "tech-projects"] as const)(
     "does not add a bottom case-study section to %s",
     (serviceSlug) => {
@@ -45,7 +64,7 @@ describe("service page project sections", () => {
     expect(categoryGrid?.className).toContain("lg:grid-cols-4");
   });
 
-  it("limits the tech-projects timeline to five items", () => {
+  it("shows only the currently published technology projects", () => {
     const { container } = render(
       <MemoryRouter initialEntries={["/tech-projects"]}>
         <ServiceShowcase forcedSlug="tech-projects" />
@@ -53,7 +72,10 @@ describe("service page project sections", () => {
     );
 
     const timelineButtons = container.querySelectorAll('button[aria-label^="Show work item"]');
-    expect(timelineButtons).toHaveLength(5);
+    expect(timelineButtons).toHaveLength(2);
+    expect(container.textContent).toContain("Issue Hive");
+    expect(container.textContent).toContain("Pulse AI");
+    expect(container.textContent).not.toContain("SmartTrails");
   });
 
   it("shows the Paramendo Nepal marketing role in the digital marketing timeline", () => {

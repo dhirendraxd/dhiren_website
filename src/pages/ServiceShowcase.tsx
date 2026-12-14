@@ -38,80 +38,23 @@ type ShowcaseMetric = {
   value: string;
 };
 
-type ShowcaseCard = {
-  title: string;
-  description: string;
-  image?: string;
-  date: string;
-  href?: string;
-  category: string;
-  external?: boolean;
-};
-
 type ShowcasePageConfig = {
   badge: string;
   heroTitle: string;
   heroSummary: string;
   skillHighlights?: string[];
-  featured?: ShowcaseCard[];
   statsLabel: string;
   statsTitle: string;
   statsSummary: string;
   statsImage: string;
   stats: ShowcaseMetric[];
   filters?: string[];
-  projects?: ShowcaseCard[];
-};
-
-const createAbstractIllustration = (
-  title: string,
-  subtitle: string,
-  palette: { bgStart: string; bgEnd: string; accentA: string; accentB: string; text: string },
-) => {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${title}">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${palette.bgStart}" />
-      <stop offset="100%" stop-color="${palette.bgEnd}" />
-    </linearGradient>
-    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="${palette.accentA}" stop-opacity="0.8" />
-      <stop offset="100%" stop-color="${palette.accentB}" stop-opacity="0.85" />
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)" />
-  <circle cx="150" cy="110" r="120" fill="${palette.accentA}" fill-opacity="0.25" />
-  <circle cx="1060" cy="520" r="170" fill="${palette.accentB}" fill-opacity="0.2" />
-  <path d="M0,440 C220,360 420,510 650,440 C860,375 980,310 1200,355 L1200,630 L0,630 Z" fill="url(#wave)" />
-  <path d="M0,305 C210,235 400,350 620,290 C830,235 980,160 1200,205" stroke="${palette.accentA}" stroke-opacity="0.45" stroke-width="8" fill="none" />
-  <path d="M0,360 C180,300 370,390 590,345 C830,295 1000,235 1200,275" stroke="${palette.accentB}" stroke-opacity="0.5" stroke-width="6" fill="none" />
-  <text x="74" y="510" font-family="Rajdhani, Arial, sans-serif" font-size="56" font-weight="700" fill="${palette.text}">${title}</text>
-  <text x="74" y="558" font-family="Rajdhani, Arial, sans-serif" font-size="26" font-weight="600" fill="${palette.text}" fill-opacity="0.9">${subtitle}</text>
-</svg>`;
-
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-};
-
-const selectedProjectIllustrations = {
-  climateLiteracy: createAbstractIllustration(
-    "Climate Literacy",
-    "Climate education for young people",
-    {
-      bgStart: "#d1fae5",
-      bgEnd: "#99f6e4",
-      accentA: "#0f766e",
-      accentB: "#134e4a",
-      text: "#042f2e",
-    },
-  ),
 };
 
 import { assetPath } from '@/lib/assetPath';
 
 const imageAssets = {
   mitraSmart: assetPath('reference-image.webp'),
-  eduConnect: assetPath('civic-tech.webp'),
-  volunteerPlatform: assetPath('2nd-new.webp'),
 };
 
 const digitalMarketingIcons = {
@@ -173,7 +116,7 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
     badge: "",
     heroTitle: "Crafting Campaigns, Building Measurable Growth",
     heroSummary:
-      "Digital marketing work across SEO, PPC, social media, content, design, and analytics, including optimization across 15+ websites and organic search performance across 8–9 websites.",
+      "I combine digital marketing experience at Ctrl Bits and Paramendo Nepal with hands-on work in youth, sustainability, digital-rights, and community initiatives. That firsthand context helps me understand the people, priorities, and challenges behind social ventures and startups, shaping relevant SEO, social media, content, design, and campaigns around real needs—not just clicks. My portfolio highlights 15+ websites optimized and around 5,000 monthly organic clicks across 8–9 websites.",
     skillHighlights: [
       "Search Engine Optimization (SEO)",
       "Pay-Per-Click (PPC) & SEM",
@@ -181,36 +124,6 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
       "Email Marketing & Automation",
       "Graphic Design",
       "Content Creation & Strategy",
-    ],
-    featured: [
-      {
-        title: "CtrlBits Organic Growth Sprint",
-        description: "SEO-led blog strategy and technical optimization to lift discoverability for product and service pages.",
-        date: "Jan 2026",
-        href: "https://www.ctrlbits.com/",
-        category: "SEO & Technical Optimization",
-        external: true,
-      },
-      {
-        title: "AIF Awareness Content Series",
-        description: "Story-driven social content that improved campaign clarity for fellowship and community initiatives.",
-        date: "Feb 2026",
-        href: "/projects/climate-literacy-all-in-fellowship",
-        category: "Content Storytelling",
-      },
-      {
-        title: "AWS Event Promotion Funnel",
-        description: "Community event promotion framework combining outreach posts, sign-up tracking, and follow-up loops.",
-        date: "Mar 2025",
-        category: "Campaign Strategy",
-      },
-      {
-        title: "NetMission Advocacy Media Plan",
-        description: "Content calendar and publishing cadence designed to increase participation around digital rights topics.",
-        date: "Dec 2025",
-        href: "/projects/digital-rights-awareness-series",
-        category: "Content Planning",
-      },
     ],
     statsLabel: "Skills",
     statsTitle: "Digital Marketing Skills",
@@ -221,16 +134,6 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
       { label: "~5,000", value: "Monthly Organic Clicks Across 8–9 Websites" },
     ],
     filters: ["Digital Marketing"],
-    projects: [
-      {
-        title: "CtrlBits : Digital Marketing",
-        description: "Led integrated digital marketing at CtrlBits covering SEO, SMM, SEM, and PPC, including on-page optimization, social media execution, ad campaign tuning, and performance tracking.",
-        date: "16 Jan 2026",
-        href: "https://www.ctrlbits.com/",
-        category: "Digital Marketing",
-        external: true,
-      },
-    ],
   },
   "advocacy-community": {
     badge: "",
@@ -245,116 +148,20 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
       "Communication",
       "Podcasting",
     ],
-    featured: [
-      {
-        title: "ALL In Foundation Fellowship",
-        description: "Community-centered fellowship work focused on social impact and collaborative learning initiatives.",
-        date: "Feb 2026",
-        href: "/projects/climate-literacy-all-in-fellowship",
-        category: "Community",
-      },
-      {
-        title: "NetMission Digital Rights Track",
-        description: "Advocacy projects and learning cohorts around internet governance and rights-based participation.",
-        date: "Dec 2025",
-        href: "/projects/digital-rights-awareness-series",
-        category: "Advocacy",
-      },
-      {
-        title: "Rotaract Youth Programs",
-        description: "Service and leadership activities designed to support youth participation in civic projects.",
-        date: "Jun 2025",
-        href: "/projects/youth-civic-program-rollout",
-        category: "Leadership",
-      },
-      {
-        title: "Sustainability Mentorship",
-        description: "Structured mentorship for sustainable business model experimentation.",
-        date: "Aug 2025",
-        href: "/projects/sustainable-idea-mentoring",
-        category: "Sustainability",
-      },
-    ],
     statsLabel: "Statistics",
     statsTitle: "Areas I Work in and Care About",
     statsSummary: "A focus on climate and sustainability, digital rights and governance, social entrepreneurship, communication, and youth civic engagement.",
     statsImage: imageAssets.mitraSmart,
     stats: [],
     filters: ["Advocacy", "Community", "Leadership", "Sustainability"],
-    projects: [
-      {
-        title: "Digital Rights Awareness Series",
-        description: "Local-first content sessions to simplify digital rights and internet governance topics.",
-        date: "19 Jan 2026",
-        href: "/projects/digital-rights-awareness-series",
-        category: "Advocacy",
-      },
-      {
-        title: "Climate Literacy & Environmental Awareness Project",
-        description: "Four-day participatory climate education for Grade 9–10 students in Helambu, Sindhupalchowk.",
-        image: selectedProjectIllustrations.climateLiteracy,
-        date: "2026",
-        href: "/projects/climate-literacy-all-in-fellowship",
-        category: "Climate Education",
-      },
-      {
-        title: "Youth Civic Program Rollout",
-        description: "Support operations for youth-focused events and volunteering programs.",
-        date: "28 Jul 2025",
-        href: "/projects/youth-civic-program-rollout",
-        category: "Leadership",
-      },
-      {
-        title: "Sustainable Idea Mentoring",
-        description: "Mentorship project around design thinking and practical sustainability models.",
-        date: "03 Nov 2025",
-        href: "/projects/sustainable-idea-mentoring",
-        category: "Sustainability",
-      },
-      {
-        title: "Community Dialogue Forum",
-        description: "Cross-group dialogue format connecting volunteers, fellows, and civic contributors.",
-        date: "09 Aug 2025",
-        href: "/projects/community-dialogue-forum",
-        category: "Community",
-      },
-      {
-        title: "Volunteer Coordination Hub",
-        description: "Community volunteer pipeline planning for local outreach and recurring events.",
-        image: imageAssets.volunteerPlatform,
-        date: "10 Oct 2024",
-        href: "/projects/volunteer-coordination-hub",
-        category: "Leadership",
-      },
-      {
-        title: "Policy Literacy Mini-Sessions",
-        description: "Short-format sessions translating policy language into practical action points.",
-        image: imageAssets.mitraSmart,
-        date: "11 Feb 2026",
-        href: "/projects/policy-literacy-mini-sessions",
-        category: "Advocacy",
-      },
-      {
-        title: "Local Sustainability Challenge",
-        description: "Community challenge model encouraging idea submissions for sustainable living projects.",
-        image: imageAssets.eduConnect,
-        date: "17 Dec 2025",
-        href: "/projects/local-sustainability-challenge",
-        category: "Sustainability",
-      },
-    ],
   },
   "tech-projects": {
     badge: "",
     heroTitle: "Hackathons and Builds",
-    heroSummary: "Named projects spanning tourism, equipment sharing, messaging, civic reporting, education, hiring, AI innovation, volunteering, and local marketplaces.",
+    heroSummary: `${techProjects.length} current builds: ${techProjects.map((project) => project.title).join(" and ")}.`,
     skillHighlights: [
-      "Tourism & Travel",
       "Civic Tech",
-      "Education Technology",
-      "SME Tools",
-      "Hiring & Assessment",
-      "Agriculture & Marketplaces",
+      "AI Content Creation",
     ],
     statsLabel: "Project Counts",
     statsTitle: "Technology Projects in Numbers",
@@ -412,7 +219,7 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
     titleLineOne: "Work experience",
     titleLineTwo: "that powers digital growth",
     summary:
-      "Experience across digital marketing, Rotaract community work, creative communication, and student club engagement.",
+      "I bring together SEO, social media, search campaigns, content, design, and analytics with firsthand experience in community and youth initiatives. Having worked within the kinds of communities social ventures serve, I can better understand their priorities and shape marketing around real people and needs. My portfolio highlights 15+ websites optimized and around 5,000 monthly organic clicks across 8–9 websites.",
     steps: [
       {
         company: "CtrlBits",
@@ -546,7 +353,7 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
     badge: "HACKATHON PROJECTS",
     titleLineOne: "Projects built",
     titleLineTwo: "through hackathons and student innovation",
-    summary: `${techProjects.length} named builds spanning tourism, resource sharing, messaging, civic reporting, education, hiring, volunteering, and local marketplaces.`,
+    summary: `${techProjects.length} current builds: ${techProjects.map((project) => project.title).join(" and ")}.`,
     steps: techProjectExperienceSteps,
   },
 };
@@ -588,8 +395,13 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
   }
 
   const showcase = serviceShowcases[resolvedSlug];
-  const pageTitle = `${showcase.heroTitle} | Dhirendra Singh Dhami`;
-  const pageDescription = showcase.heroSummary;
+  const isDigitalMarketingPage = resolvedSlug === "digital-marketing";
+  const pageTitle = isDigitalMarketingPage
+    ? "Digital Marketing for Social Ventures & Startups | Dhiren"
+    : `${showcase.heroTitle} | Dhirendra Singh Dhami`;
+  const pageDescription = isDigitalMarketingPage
+    ? "Digital marketer for social ventures and startups. Dhiren combines SEO and campaign expertise with hands-on community experience to build relevant, people-centered growth."
+    : showcase.heroSummary;
   const advocacyCommunityIconMap = {
     "Civic Tech": digitalMarketingCivicTechIcon,
     "Governance and Democracy": digitalMarketingGovernanceAndDemocracyIcon,
@@ -652,6 +464,21 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
         title={pageTitle}
         description={pageDescription}
         canonicalPath={`/${resolvedSlug}`}
+        keywords={isDigitalMarketingPage
+          ? [
+              "digital marketing for social ventures",
+              "digital marketing for startups",
+              "marketing for purpose-led organizations",
+              "startup digital marketing Nepal",
+              "social venture marketing Nepal",
+              "SEO",
+              "social media marketing",
+              "search engine marketing",
+              "graphic design",
+              "marketing strategy",
+              "Dhirendra Singh Dhami",
+            ]
+          : undefined}
         image={showcase.statsImage}
         imageAlt={`${showcase.statsTitle} visual summary`}
         schema={[

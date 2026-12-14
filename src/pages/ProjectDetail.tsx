@@ -1,15 +1,38 @@
-import { ArrowLeft, ArrowUpRight, Code2, Database, ExternalLink, Globe2, Megaphone, Users } from "lucide-react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowUpRight, Code2, Database, ExternalLink, Globe2, Mail, Megaphone, Users } from "lucide-react";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import type { CSSProperties } from "react";
 import { getProjectBySlug } from "@/data/projectDetails";
 import SvglIcon from "@/components/SvglIcon";
 import Seo from "@/components/Seo";
+import NotFound from "@/pages/NotFound";
 
 const socialLinks = [
 	{ href: "https://github.com/dhirendraxd", label: "GitHub", color: "text-[#181717]", glow: "group-hover:drop-shadow-[0_0_4px_rgba(24,23,23,0.28)]", underline: "bg-[#181717]" },
 	{ href: "https://www.instagram.com/punny_pioneer/", label: "Instagram", color: "text-[#E4405F]", glow: "group-hover:drop-shadow-[0_0_4px_rgba(228,64,95,0.32)]", underline: "bg-[#E4405F]" },
 	{ href: "https://www.linkedin.com/in/dhirendra-singh-dhami/", label: "LinkedIn", color: "text-[#0A66C2]", glow: "group-hover:drop-shadow-[0_0_4px_rgba(10,102,194,0.32)]", underline: "bg-[#0A66C2]" },
 	{ href: "https://www.behance.net/dhirendraxd", label: "Behance", color: "text-[#1769ff]", glow: "group-hover:drop-shadow-[0_0_4px_rgba(24,23,23,0.28)]", underline: "bg-[#1769ff]" },
+];
+
+const footerLinkGroups = [
+	{
+		label: "Explore",
+		links: [
+			{ label: "Home", to: "/" },
+			{ label: "About", to: "/about" },
+			{ label: "Digital Marketing", to: "/digital-marketing" },
+		],
+	},
+	{
+		label: "Work",
+		links: [
+			{ label: "Advocacy & Community", to: "/advocacy-community" },
+			{ label: "Projects", to: "/projects" },
+		],
+	},
+	{
+		label: "Connect",
+		links: [{ label: "Contact", to: "/#contact" }],
+	},
 ];
 
 const technologyIcons = [Code2, Globe2, Database];
@@ -49,17 +72,20 @@ const ProjectDetail = () => {
 	const navigate = useNavigate();
 
 	if (!project) {
-		return <Navigate to="/projects" replace />;
+		return <NotFound />;
 	}
 	if (slug !== project.slug) {
-		return <Navigate to={`/projects/${project.slug}`} replace />;
+		return <Navigate to={`/${project.slug}`} replace />;
 	}
 
-	const projectUrl = `https://dhirendrasinghdhami.com.np/projects/${project.slug}`;
+	const projectUrl = `https://dhirendrasinghdhami.com.np/${project.slug}`;
 	const pageTitle = `${project.title} | Project Case Study | Dhirendra Singh Dhami`;
 	const projectImage = project.image ? new URL(project.image, "https://dhirendrasinghdhami.com.np").href : undefined;
 	const isTechProject = project.serviceSlug === "tech-projects";
 	const isCommunityProject = project.serviceSlug === "advocacy-community";
+	const footerSocialLinks = isTechProject
+		? socialLinks.filter(({ label }) => label === "GitHub" || label === "LinkedIn")
+		: socialLinks.filter(({ label }) => label === "Instagram" || label === "Behance" || label === "LinkedIn");
 	const titleWords = project.title.split(" ");
 	const titleFirstLine = titleWords.slice(0, 4).join(" ");
 	const titleSecondLine = titleWords.slice(4).join(" ");
@@ -74,7 +100,7 @@ const ProjectDetail = () => {
 	];
 
 	return (
-		<div className="min-h-screen bg-[#f5f1eb] text-[#3a3a3a] font-rajdhani">
+		<div className="flex min-h-screen flex-col bg-[#f5f1eb] text-[#3a3a3a] font-rajdhani">
 			<Seo
 				title={pageTitle}
 				description={project.summary}
@@ -104,13 +130,12 @@ const ProjectDetail = () => {
 						"@type": "BreadcrumbList",
 						itemListElement: [
 							{ "@type": "ListItem", position: 1, name: "Home", item: "https://dhirendrasinghdhami.com.np/" },
-							{ "@type": "ListItem", position: 2, name: "Projects", item: "https://dhirendrasinghdhami.com.np/projects" },
-							{ "@type": "ListItem", position: 3, name: project.title, item: projectUrl },
+							{ "@type": "ListItem", position: 2, name: project.title, item: projectUrl },
 						],
 					},
 				]}
 			/>
-			<main className="mx-auto max-w-[84rem] px-6 pb-10 pt-5 sm:px-8 lg:px-12">
+			<main className="mx-auto w-full max-w-[84rem] flex-1 px-6 pb-10 pt-5 sm:px-8 lg:px-12">
 				<header className="relative top-4 flex flex-wrap items-center justify-between gap-3">
 					<button type="button" onClick={() => navigate(-1)} className="group inline-flex items-center gap-2 border-b border-transparent py-2 text-[0.78rem] font-medium text-[#3f3932] transition-colors hover:border-[#7A3A30] hover:text-[#7A3A30] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2">
 						<ArrowLeft size={14} />
@@ -249,18 +274,90 @@ const ProjectDetail = () => {
 					</aside>
 				</section>
 
-				<footer className="mt-12 pt-3 pb-1">
-					<div className="h-px w-full bg-gradient-to-r from-transparent via-[#8b8377]/40 to-transparent" aria-hidden="true" />
-					<div className="mt-2 flex items-center justify-center gap-5">
-										{socialLinks.map(({ href, label, color, glow, underline }) => (
-											<a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={`group relative inline-flex h-6 w-6 items-center justify-center transition-all hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2 ${color}`}>
-												<SvglIcon name={label} alt="" className={`h-[17px] w-[17px] transition-all duration-200 ${glow}`} fallback={<span className="text-[9px] font-bold" aria-hidden="true">{label.slice(0, 1)}</span>} />
-												<span className={`absolute -bottom-1 left-0 h-px w-0 ${underline} transition-all duration-200 group-hover:w-full`} aria-hidden="true" />
-							</a>
-						))}
+				<section
+					aria-labelledby="project-coming-soon"
+					tabIndex={0}
+					className="pixel-dissolve-button project-action-button group relative isolate overflow-hidden border border-[#3a302a] bg-[#111111] px-6 py-8 text-[#f5f1eb] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7A3A30] focus-visible:ring-offset-2 sm:px-10 sm:py-10"
+				>
+					<PixelDissolveOverlay />
+					<div className="send-button-content">
+						<p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[#d5a39b]">
+							Coming Soon
+						</p>
+						<h2 id="project-coming-soon" className="mt-3 text-[1.5rem] font-semibold tracking-tight text-[#f5f1eb] sm:text-[1.8rem]">
+							More from this project is on the way
+						</h2>
+						<p className="mt-3 max-w-[42rem] text-[0.95rem] leading-relaxed text-[#e0d8cf]">
+							More project highlights and updates will be shared here soon. Stay tuned for what&apos;s next.
+						</p>
 					</div>
-				</footer>
+				</section>
 			</main>
+
+			<footer className="mt-12 w-full text-[#f5f1eb]" role="contentinfo">
+				<div className="mx-auto w-full max-w-[84rem] px-6 sm:px-8 lg:px-12">
+					<div className="bg-[#3a3a3a] px-6 py-8 sm:px-10 sm:py-10">
+						<div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+							<div className="lg:row-span-2">
+								<p className="font-rajdhani text-[1.2rem] font-semibold tracking-wide">Dhirendra Singh Dhami</p>
+							</div>
+							<nav aria-label="Footer navigation" className="grid grid-cols-2 gap-8 sm:col-span-2 lg:col-span-3 lg:grid-cols-3">
+								{footerLinkGroups.map(({ label, links }) => (
+									<div key={label}>
+										<h2 className="text-[0.9rem] font-semibold">{label}</h2>
+										<div className="mt-4 flex flex-col items-start gap-3">
+											{links.map(({ label: linkLabel, to }) => (
+												<Link
+													key={linkLabel}
+													to={to}
+													className="text-left text-[0.9rem] text-[#d3cbc2] underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:text-white focus-visible:underline"
+												>
+													{linkLabel}
+												</Link>
+											))}
+										</div>
+										{label === "Connect" && (
+											<nav aria-label="Social links" className="mt-5 flex items-center gap-4">
+												{footerSocialLinks.map(({ href, label: socialLabel, glow, underline }) => (
+													<a
+														key={socialLabel}
+														href={href}
+														target="_blank"
+														rel="noopener noreferrer"
+														aria-label={socialLabel}
+														className="group relative inline-flex h-6 w-6 items-center justify-center text-[#f5f1eb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d5a39b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#3a3a3a]"
+													>
+														<SvglIcon
+															name={socialLabel}
+															alt=""
+															className={`h-[18px] w-[18px] transition-all duration-200 ${socialLabel === "Instagram" || socialLabel === "Behance" ? "" : "brightness-0 invert"} ${glow}`}
+															fallback={<span className="text-[10px] font-bold" aria-hidden="true">{socialLabel.slice(0, 1)}</span>}
+														/>
+														<span className={`absolute -bottom-1 left-0 h-px w-0 ${underline} transition-all duration-200 group-hover:w-full`} aria-hidden="true" />
+													</a>
+												))}
+												{isTechProject && (
+													<a
+														href="mailto:dhirendraxd@gmail.com"
+														aria-label="Email"
+														className="group relative inline-flex h-6 w-6 items-center justify-center text-[#f5f1eb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d5a39b] focus-visible:ring-offset-2 focus-visible:ring-offset-[#3a3a3a]"
+													>
+														<Mail size={18} aria-hidden="true" />
+														<span className="absolute -bottom-1 left-0 h-px w-0 bg-[#d5a39b] transition-all duration-200 group-hover:w-full" aria-hidden="true" />
+													</a>
+												)}
+											</nav>
+										)}
+									</div>
+								))}
+							</nav>
+						</div>
+						<div className="mt-8 border-t border-white/15 pt-4 text-[0.95rem] font-medium leading-relaxed text-[#b8afa6] sm:text-base">
+							{project.footerTagline}
+						</div>
+					</div>
+				</div>
+			</footer>
 		</div>
 	);
 };

@@ -48,7 +48,7 @@ const AboutSection = () => {
       description: "Facilitated a four-day climate education program for Grade 9–10 students in Helambu, connecting local environmental challenges with climate change and climate justice.",
       image: assetPath("civic-tech.webp"),
       srcSet: responsiveAssetSrcSet("civic-tech.webp", 3062),
-      href: "/projects/climate-literacy-all-in-fellowship",
+      href: "/climate-literacy-all-in-fellowship",
     },
     {
       id: 3,
@@ -57,7 +57,7 @@ const AboutSection = () => {
       description: "An AI-powered content engine that turns online information into scripts, content ideas, and videos.",
       image: assetPath("2nd-new.webp"),
       srcSet: responsiveAssetSrcSet("2nd-new.webp", 5000),
-      href: "/projects/pulse-ai",
+      href: "/pulse-ai",
     },
     {
       id: 1,
@@ -65,7 +65,7 @@ const AboutSection = () => {
       title: "Issue Hive : Connecting Students with Campus Issue Resolution",
       description: "A student-first platform for submitting, supporting, and tracking campus issues transparently.",
       image: issueHiveThumbnail,
-      href: "/projects/issue-hive-awarded-3rd-prize-at-kist-fair-2082",
+      href: "/issue-hive-awarded-3rd-prize-at-kist-fair-2082",
     },
   ];
 

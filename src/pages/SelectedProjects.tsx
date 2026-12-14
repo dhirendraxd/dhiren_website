@@ -72,7 +72,7 @@ const ProjectCard = ({
 		>
 			<span className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-[#7A3A30] transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
 
-			<Link to={`/projects/${project.slug}`} className="block">
+			<Link to={`/${project.slug}`} className="block">
 				{/* Image */}
 				<div className="relative overflow-hidden">
 					{hasImage ? (
@@ -136,6 +136,9 @@ const ProjectCard = ({
 const ProjectsPage = () => {
 	const featuredImage = projectDetails.find((p) => p.image)?.image ?? issueHiveThumbnail;
 	const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+	const visibleSections = sections.filter((section) =>
+	  projectDetails.some((project) => project.serviceSlug === section.slug),
+	);
 	const totalProjects = projectDetails.length;
 	const techProjects = projectDetails.filter((project) => project.serviceSlug === "tech-projects");
 	const awardWinningProjects = techProjects.filter((project) => project.recognition);
@@ -189,7 +192,7 @@ const ProjectsPage = () => {
 
 					{/* Sections */}
 					<div className="flex flex-col gap-20">
-						{sections.map((section, sectionIdx) => {
+						{visibleSections.map((section, sectionIdx) => {
 							const all = projectDetails.filter((p) => p.serviceSlug === section.slug);
 							const isExpanded = expanded[section.slug];
 							const visible = isExpanded ? all : all.slice(0, INITIAL_SHOW);

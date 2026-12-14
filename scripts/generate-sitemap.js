@@ -39,7 +39,7 @@ for (const r of staticRoutes) {
   urls.push({ loc: `${base}${r.path}`, priority: r.priority });
 }
 for (const slug of slugs) {
-  urls.push({ loc: `${base}/projects/${slug}`, priority: '0.7' });
+  urls.push({ loc: `${base}/${slug}`, priority: '0.7' });
 }
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls

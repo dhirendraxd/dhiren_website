@@ -19,7 +19,7 @@ const homeSchema = [
     alternateName: ["Dhiren"],
     jobTitle: "Digital Marketer, SEO Specialist, Youth Advocate, and Communication Trainer",
     description:
-      "Kathmandu-based digital marketer focused on SEO, content, campaigns, and analytics. Also a communication trainer and youth advocate working across climate action and justice, digital rights, internet governance, civic engagement, and community initiatives.",
+      "Kathmandu-based digital marketer specializing in growth for startups and social ventures. Combines SEO, social media, and campaign experience at Ctrl Bits and Paramendo Nepal with hands-on community, youth, and advocacy work to build relevant, people-centered strategies.",
     url: "https://dhirendrasinghdhami.com.np/",
     image: "https://dhirendrasinghdhami.com.np/optimized_images/untitled-design.webp",
     sameAs: [
@@ -30,7 +30,15 @@ const homeSchema = [
     ],
     knowsAbout: [
       "Digital Marketing",
+      "Digital Marketing for Social Ventures",
+      "Digital Marketing for Startups",
       "Search Engine Optimization",
+      "Social Media Marketing",
+      "Search Engine Marketing",
+      "Graphic Design",
+      "Marketing Strategy",
+      "Community-Centered Marketing",
+      "Marketing for Social Impact",
       "Content Strategy",
       "Campaign Analytics",
       "Communication Training",
@@ -50,7 +58,7 @@ const homeSchema = [
     name: "Dhirendra Singh Dhami Portfolio",
     url: "https://dhirendrasinghdhami.com.np/",
     description:
-      "Portfolio of Dhirendra Singh Dhami (Dhiren), a digital marketer, communication trainer, and youth advocate in Kathmandu, Nepal.",
+      "Portfolio of Dhirendra Singh Dhami (Dhiren), a Kathmandu-based digital marketer combining SEO and campaign expertise with community experience to support startups and social ventures.",
   },
 ];
 
@@ -79,13 +87,13 @@ const Index = () => {
     <div id="home" className="min-h-screen bg-card scroll-mt-24">
       <Seo
         title="Dhirendra Singh Dhami (Dhiren) | Digital Marketer & SEO Specialist"
-        description="Dhirendra Singh Dhami (Dhiren) is a Kathmandu-based digital marketer specializing in SEO, content and campaigns, and a communication trainer and youth advocate."
+        description="Dhirendra Singh Dhami (Dhiren) combines SEO and campaign expertise with hands-on community experience to help startups and social ventures grow through relevant, people-centered digital marketing."
         canonicalPath="/"
         image={heroImage}
         imageAlt="Portrait illustration of Dhiren on the homepage"
         preloadImage={false}
         type="website"
-        keywords={["Dhirendra Singh Dhami", "Dhiren", "digital marketer Nepal", "SEO specialist", "communication trainer", "content strategy", "youth advocacy", "climate justice", "digital rights", "internet governance"]}
+        keywords={["Dhirendra Singh Dhami", "Dhiren", "digital marketer Nepal", "digital marketing for social ventures", "digital marketing for startups", "social venture marketing", "startup digital marketing", "SEO specialist", "social media marketing", "search engine marketing", "graphic design", "marketing strategy", "communication trainer", "youth advocacy", "climate justice", "digital rights", "internet governance"]}
         schema={homeSchema}
       />
       <ScrollProgressBar />

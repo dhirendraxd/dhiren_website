@@ -4,25 +4,24 @@ import { getProjectBySlug, projectDetails } from "./projectDetails";
 describe("technology project details", () => {
   const techProjects = projectDetails.filter((project) => project.serviceSlug === "tech-projects");
 
-  it("lists the résumé projects and the added Pulse AI project", () => {
-    expect(techProjects.map((project) => project.title)).toEqual([
+  it("publishes only the three currently featured projects", () => {
+    expect(projectDetails.map((project) => project.title)).toEqual([
+      "Climate Literacy & Environmental Awareness Project",
       "Issue Hive",
-      "SmartTrails",
-      "Upyog",
-      "VoiceLink",
-      "Mitra Smart",
-      "Edu Connect Global",
-      "DevBus",
       "Pulse AI",
-      "Volunteer Recruitment Platform",
-      "Local Produce Marketplace App",
     ]);
   });
 
-  it("records only the two stated project awards", () => {
+  it("lists only the two current technology projects", () => {
+    expect(techProjects.map((project) => project.title)).toEqual([
+      "Issue Hive",
+      "Pulse AI",
+    ]);
+  });
+
+  it("records the Issue Hive award", () => {
     expect(techProjects.filter((project) => project.recognition).map((project) => project.title)).toEqual([
       "Issue Hive",
-      "Edu Connect Global",
     ]);
   });
 
@@ -40,11 +39,14 @@ describe("technology project details", () => {
     ]);
   });
 
-  it("resolves replaced project URLs to their renamed projects", () => {
-    expect(getProjectBySlug("university-fit-engine")?.slug).toBe("edu-connect-global");
-    expect(getProjectBySlug("ai-hiring-assessment-flow")?.slug).toBe("devbus");
-    expect(getProjectBySlug("ngo-volunteer-management")?.slug).toBe("volunteer-recruitment-platform");
+  it("resolves the previous climate project URL to the current project", () => {
     expect(getProjectBySlug("fellowship-community-labs")?.slug).toBe("climate-literacy-all-in-fellowship");
+  });
+
+  it("does not expose project details that are not in the current portfolio", () => {
+    expect(getProjectBySlug("smarttrails")).toBeUndefined();
+    expect(getProjectBySlug("edu-connect-global")).toBeUndefined();
+    expect(getProjectBySlug("digital-rights-awareness-series")).toBeUndefined();
   });
 
   it("uses the supplied All In climate-literacy project details", () => {

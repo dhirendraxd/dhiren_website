@@ -61,17 +61,12 @@ His portfolio shows both professional work and public-interest projects.
 
 ## Youth and community work
 
-Dhiren's interest in youth and civic engagement is supported by project and program work.
-His portfolio describes youth program planning, communication, volunteer coordination,
-community dialogue, and civic initiatives.
+Dhiren's interest in youth and civic engagement is supported by hands-on program and
+community experience, including youth program planning, communication, volunteer
+coordination, community dialogue, climate learning, and civic initiatives.
 
-- **Digital Rights Awareness Series:** made online rights easier for young people to understand.
-- **Youth Civic Program Rollout:** supported activity planning, volunteers, and communication.
-- **Community Dialogue Forum:** connected fellows, volunteers, and civic contributors.
-- **Policy Literacy Mini-Sessions:** explained public policy in short, clear sessions.
 - **Climate Literacy Project:** connected local environmental issues with climate learning.
 - **Issue Hive:** created a way for students to report and follow campus concerns.
-- **Sustainability work:** supported mentoring and practical community challenges.
 
 ## Work and impact
 
@@ -83,8 +78,7 @@ The portfolio highlights these results and contributions:
 - Lovelace Talk covered climate, technology, startups, internet governance, and social issues.
 - Helped deliver a **four-day climate learning program** for Grade 9-10 students in Helambu.
 - Helped build **Issue Hive**, which received **3rd Prize at KIST IT Fair 2082**.
-- Helped build **Edu Connect Global**, which received **3rd Place at KIST HackFest 2025**.
-- Has contributed to projects in marketing, climate, youth, civic life, and technology.
+- Experience spans marketing, climate, youth, civic life, and technology.
 
 These numbers and achievements are listed in Dhiren's portfolio.
 Keep the 5,000 monthly clicks figure approximate.
@@ -107,30 +101,9 @@ Check the portfolio for current role dates and descriptions.
 
 ## Selected projects
 
-- [Issue Hive](https://dhirendrasinghdhami.com.np/projects/issue-hive-awarded-3rd-prize-at-kist-fair-2082): student campus issue reporting; built with React, Firebase, and Tailwind CSS; 3rd Prize at KIST IT Fair 2082. [Live app](https://issue-hive-nine.vercel.app/).
-- [Climate Literacy and Environmental Awareness](https://dhirendrasinghdhami.com.np/projects/climate-literacy-all-in-fellowship): four-day climate learning program for Grade 9-10 students in Helambu.
-- [Pulse AI](https://dhirendrasinghdhami.com.np/projects/pulse-ai): team-built AI content engine that turns online information into scripts, ideas, and videos.
-- [Edu Connect Global](https://dhirendrasinghdhami.com.np/projects/edu-connect-global): university recommendations using verified data; 3rd Place at KIST HackFest 2025.
-- [SmartTrails](https://dhirendrasinghdhami.com.np/projects/smarttrails): trip planning with crowd heatmaps, weather, packing, and budget tools.
-- [Upyog](https://dhirendrasinghdhami.com.np/projects/upyog): business equipment rental concept that supports sharing instead of ownership.
-- [VoiceLink](https://dhirendrasinghdhami.com.np/projects/voicelink): scheduled SMS and voice messaging for small and medium-sized businesses.
-- [Mitra Smart](https://dhirendrasinghdhami.com.np/projects/mitra-smart): concept for government document checks and easier form filling.
-- [DevBus](https://dhirendrasinghdhami.com.np/projects/devbus): skill-based hiring assessments for small and medium-sized businesses.
-- [Volunteer Recruitment Platform](https://dhirendrasinghdhami.com.np/projects/volunteer-recruitment-platform): NGO event posting and volunteer recruitment.
-- [Local Produce Marketplace](https://dhirendrasinghdhami.com.np/projects/local-produce-marketplace): farmer marketplace with product uploads and seller checks.
-- [SEO and SMM Strategy](https://dhirendrasinghdhami.com.np/projects/seo-smm-content-strategy): keyword planning, content themes, and social media publishing.
-- [Graphics Design and Brand Identity](https://dhirendrasinghdhami.com.np/projects/graphics-design-brand-identity): brand kits, social assets, and campaign design.
-- [Analytics and Paid Ads](https://dhirendrasinghdhami.com.np/projects/analytics-paid-ads-performance): campaign tracking and reporting for better ad decisions.
-- [Digital Rights Awareness Series](https://dhirendrasinghdhami.com.np/projects/digital-rights-awareness-series): clear, local learning about digital rights.
-- [Youth Civic Program Rollout](https://dhirendrasinghdhami.com.np/projects/youth-civic-program-rollout): planning and communication for youth civic programs.
-- [Sustainable Idea Mentoring](https://dhirendrasinghdhami.com.np/projects/sustainable-idea-mentoring): mentoring for practical sustainability ideas.
-- [Community Dialogue Forum](https://dhirendrasinghdhami.com.np/projects/community-dialogue-forum): community discussion and shared priorities.
-- [Volunteer Coordination Hub](https://dhirendrasinghdhami.com.np/projects/volunteer-coordination-hub): volunteer planning for outreach and events.
-- [Policy Literacy Mini-Sessions](https://dhirendrasinghdhami.com.np/projects/policy-literacy-mini-sessions): short sessions that explain policy in plain language.
-- [Local Sustainability Challenge](https://dhirendrasinghdhami.com.np/projects/local-sustainability-challenge): a community challenge for testing local sustainability ideas.
-
-These pages include both completed work and project concepts.
-Do not describe every concept as a launched product.
+- [Issue Hive](https://dhirendrasinghdhami.com.np/issue-hive-awarded-3rd-prize-at-kist-fair-2082): student campus issue reporting; built with React, Firebase, and Tailwind CSS; 3rd Prize at KIST IT Fair 2082. [Live app](https://issue-hive-nine.vercel.app/).
+- [Climate Literacy and Environmental Awareness](https://dhirendrasinghdhami.com.np/climate-literacy-all-in-fellowship): four-day climate learning program for Grade 9-10 students in Helambu.
+- [Pulse AI](https://dhirendrasinghdhami.com.np/pulse-ai): team-built AI content engine that turns online information into scripts, ideas, and videos.
 
 ## Training and recognition
 

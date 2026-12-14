@@ -33,7 +33,7 @@ function walk(dir) {
 }
 walk(srcDir);
 
-const hrefRegex = /(?:href|to)=\{?\s*"(\/[^"\s#?]+)"\s*\}?/g;
+const hrefRegex = /(?:href|to)\s*(?:=|:)\s*\{?\s*"(\/[^"\s#?]+)"\s*\}?/g;
 const bad = [];
 
 for (const f of files) {
@@ -43,9 +43,10 @@ for (const f of files) {
     const p = mh[1];
     if (allowedStatic.has(p)) continue;
     if (p.startsWith('/affiliations/') || p.startsWith('/hackathon/')) continue;
-    if (p.startsWith('/projects/')) {
-      const slug = p.replace('/projects/', '').replace(/\/$/, '');
-      if (!slugs.has(slug)) bad.push({ file: f, link: p, reason: 'missing project slug' });
+    const slug = p.replace(/^\//, '').replace(/\/$/, '');
+    if (p.startsWith('/projects/') || slugs.has(slug)) {
+      const projectSlug = p.startsWith('/projects/') ? slug.replace(/^projects\//, '') : slug;
+      if (!slugs.has(projectSlug)) bad.push({ file: f, link: p, reason: 'missing project slug' });
     }
   }
 }
