@@ -36,6 +36,7 @@ describe("service page project sections", () => {
       expect(container.querySelector('[aria-labelledby="service-projects-heading"]')).toBeNull();
       expect(container.textContent).not.toContain("Project case studies");
       expect(container.querySelectorAll('a[href^="/projects/"]')).toHaveLength(0);
+      expect(container.querySelectorAll('footer[role="contentinfo"]')).toHaveLength(0);
     },
   );
 

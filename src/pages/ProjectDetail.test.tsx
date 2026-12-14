@@ -1,7 +1,38 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import ProjectDetail from "./ProjectDetail";
+
+vi.mock("@lottiefiles/dotlottie-react", () => ({
+  DotLottieReact: ({
+    src,
+    className,
+    layout,
+    "aria-describedby": ariaDescribedBy,
+    "aria-label": ariaLabel,
+    role,
+    tabIndex,
+  }: {
+    src: string;
+    className?: string;
+    layout?: { align?: [number, number] };
+    "aria-describedby"?: string;
+    "aria-label"?: string;
+    role?: string;
+    tabIndex?: number;
+  }) => (
+    <div
+      data-testid="dotlottie-player"
+      data-src={src}
+      data-align={layout?.align?.join(",")}
+      className={className}
+      aria-describedby={ariaDescribedBy}
+      aria-label={ariaLabel}
+      role={role}
+      tabIndex={tabIndex}
+    />
+  ),
+}));
 
 describe("ProjectDetail calls to action", () => {
   it.each([
@@ -17,12 +48,12 @@ describe("ProjectDetail calls to action", () => {
       </MemoryRouter>,
     );
 
-    const teaser = screen.getByRole("region", { name: "More from this project is on the way" });
+    const teaser = screen.getByRole("region", { name: "More details are coming. Eventually." });
     expect(teaser).toHaveClass("pixel-dissolve-button", "project-action-button");
     expect(teaser.querySelectorAll(".send-button-pixel")).toHaveLength(32);
     expect(screen.getByText("Coming Soon")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "More from this project is on the way" })).toBeInTheDocument();
-    expect(screen.getByText(/More project highlights and updates will be shared here soon/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "More details are coming. Eventually." })).toBeInTheDocument();
+    expect(screen.getByText(/I'll add more about this project later/)).toBeInTheDocument();
   });
 
   it("keeps Live Preview on its original maroon hover effect", () => {
@@ -70,27 +101,60 @@ describe("ProjectDetail calls to action", () => {
     expect(footer).toHaveClass("w-full");
     expect(footer).not.toHaveClass("pb-8", "sm:pb-10");
     expect(footer.firstElementChild).toHaveClass("mx-auto", "max-w-[84rem]", "px-6", "sm:px-8", "lg:px-12");
-    expect(footer.firstElementChild?.firstElementChild).toHaveClass("bg-[#3a3a3a]");
+    expect(footer.firstElementChild?.firstElementChild).toHaveClass("bg-[#2f2f2f]", "project-footer-grain");
     expect(footer.parentElement).toHaveClass("min-h-screen", "flex", "flex-col");
     expect(footer.previousElementSibling).toHaveClass("flex-1");
-    expect(screen.getByText("Dhirendra Singh Dhami")).toHaveClass("text-[1.2rem]");
-    expect(screen.getByRole("heading", { name: "Explore" })).toHaveClass("text-[0.9rem]");
+    const footerAnimation = screen.getByTestId("project-footer-animation");
+    expect(footerAnimation).toHaveClass(
+      "group",
+      "relative",
+      "hidden",
+      "h-28",
+      "max-w-[15rem]",
+      "overflow-hidden",
+      "sm:h-40",
+      "sm:max-w-[18rem]",
+      "lg:-translate-x-2",
+      "lg:-translate-y-8",
+      "lg:block",
+      "lg:h-48",
+      "lg:max-w-[20rem]",
+      "xl:h-56",
+      "xl:max-w-[24rem]",
+    );
+    expect(screen.getByTestId("dotlottie-player")).toHaveAttribute(
+      "data-src",
+      "https://lottie.host/eb404cb8-9649-4a31-91f5-5678804292f4/DZIUeOGtb2.lottie",
+    );
+    expect(screen.getByTestId("dotlottie-player")).toHaveAttribute("data-align", "0.5,0.25");
+    expect(screen.getByTestId("dotlottie-player")).toHaveAttribute("aria-describedby", "project-cat-tooltip");
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Shhh... she's sleeping.");
+    expect(screen.getByRole("tooltip")).toHaveClass("text-white", "font-semibold");
+    expect(screen.getByRole("tooltip")).not.toHaveClass("bg-[#f5f1eb]");
+    expect(screen.getByRole("heading", { name: "Links" })).toHaveClass("text-[0.9rem]");
     expect(screen.getByRole("heading", { name: "Work" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Connect" })).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Footer navigation" })).toHaveClass("lg:grid-cols-3");
-    expect(screen.getByRole("link", { name: "About" })).toHaveClass("text-[0.9rem]");
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
+    expect(screen.getByRole("link", { name: "Digital Marketing" })).toHaveAttribute("href", "/digital-marketing");
     expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/#contact");
     const socialNav = screen.getByRole("navigation", { name: "Social links" });
     expect(Array.from(socialNav.querySelectorAll("a"), (link) => link.getAttribute("aria-label"))).toEqual([
       "GitHub",
+      "Instagram",
       "LinkedIn",
-      "Email",
+      "Behance",
     ]);
+    expect(socialNav.querySelector('a[aria-label="GitHub"]')).not.toHaveClass("hover:text-white");
+    expect(socialNav.querySelector('a[aria-label="LinkedIn"]')).not.toHaveClass("hover:text-white");
+    expect(socialNav.querySelectorAll("a > span.absolute")).toHaveLength(0);
+    expect(socialNav.parentElement).toHaveClass("border-t", "sm:flex-row", "sm:justify-between");
     expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:dhirendraxd@gmail.com");
   });
 
-  it("shows Instagram and Behance with LinkedIn on community project pages", () => {
+  it("shows all social links on community project pages", () => {
     render(
       <MemoryRouter initialEntries={["/climate-literacy-all-in-fellowship"]}>
         <Routes>
@@ -101,11 +165,13 @@ describe("ProjectDetail calls to action", () => {
 
     const socialNav = screen.getByRole("navigation", { name: "Social links" });
     expect(Array.from(socialNav.querySelectorAll("a"), (link) => link.getAttribute("aria-label"))).toEqual([
+      "GitHub",
       "Instagram",
       "LinkedIn",
       "Behance",
     ]);
-    expect(screen.queryByRole("link", { name: "Email" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Email" })).toHaveAttribute("href", "mailto:dhirendraxd@gmail.com");
+    expect(socialNav.parentElement).toHaveClass("border-t", "sm:flex-row", "sm:justify-between");
   });
 
   it.each([
@@ -121,7 +187,8 @@ describe("ProjectDetail calls to action", () => {
       </MemoryRouter>,
     );
 
-    expect(screen.getByText(tagline)).toHaveClass("text-[0.95rem]", "sm:text-base");
+    const footerTagline = screen.getByText(tagline).parentElement;
+    expect(footerTagline).toHaveClass("text-[0.95rem]", "sm:text-base", slug === "pulse-ai" ? "mt-6" : "mt-8");
   });
 
   it("uses the root-level project slug as the canonical URL", () => {

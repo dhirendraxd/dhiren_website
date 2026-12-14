@@ -7,7 +7,6 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Services", href: "/digital-marketing" },
-  { name: "Projects", href: "/projects" },
   { name: "Contact", href: "/#contact" },
 ];
 
@@ -90,7 +89,7 @@ const Navbar = () => {
           <nav className="hidden md:mr-24 md:flex items-center gap-10" role="navigation" aria-label="Main navigation">
             {navLinks.map((link) => {
               if (isAboutPage && ["About", "Contact"].includes(link.name)) return null;
-              if (isHomePage && ["Home", "Services", "Projects"].includes(link.name)) return null;
+              if (isHomePage && ["Home", "Services"].includes(link.name)) return null;
               return link.name === "Contact" && isHomePage ? (
                 <button
                   key={link.name}
@@ -162,7 +161,7 @@ const Navbar = () => {
             <div className="px-8 py-4 flex flex-col gap-1">
               {navLinks.map((link) => {
                 if (isAboutPage && ["About", "Contact"].includes(link.name)) return null;
-                if (isHomePage && ["Home", "Services", "Projects"].includes(link.name)) return null;
+                if (isHomePage && ["Home", "Services"].includes(link.name)) return null;
                 return link.name === "Contact" && isHomePage ? (
                   <button
                     key={link.name}

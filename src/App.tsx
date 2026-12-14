@@ -6,7 +6,6 @@ const Index = lazy(() => import("./pages/Index"));
 const About = lazy(() => import("./pages/About"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ServiceShowcase = lazy(() => import("./pages/ServiceShowcase"));
-const Projects = lazy(() => import("./pages/SelectedProjects"));
 const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 
 const LegacyProjectRedirect = () => {
@@ -57,7 +56,7 @@ const AnimatedRoutes = () => {
             <Route path="/tech-projects" element={<ServiceShowcase forcedSlug="tech-projects" />} />
             <Route path="/affiliations/*" element={<Navigate to="/advocacy-community" replace />} />
             <Route path="/hackathon/*" element={<Navigate to="/tech-projects" replace />} />
-            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects" element={<Navigate to="/" replace />} />
             <Route path="/projects/:slug" element={<LegacyProjectRedirect />} />
             <Route path="/:slug" element={<ProjectDetail />} />
             <Route path="*" element={<NotFound />} />

@@ -7,7 +7,6 @@ import HeroSection from "@/components/HeroSection";
 import AboutSection from "@/components/AboutSection";
 import PreContactSection from "@/components/PreContactSection";
 import ConnectSection from "@/components/ConnectSection";
-import Footer from "@/components/Footer";
 import Seo from "@/components/Seo";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 
@@ -102,7 +101,6 @@ const Index = () => {
       <AboutSection />
       <PreContactSection />
       <ConnectSection />
-      <Footer />
     </div>
   );
 };

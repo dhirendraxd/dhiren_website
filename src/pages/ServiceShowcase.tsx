@@ -116,7 +116,7 @@ const serviceShowcases: Record<ServiceSlug, ShowcasePageConfig> = {
     badge: "",
     heroTitle: "Crafting Campaigns, Building Measurable Growth",
     heroSummary:
-      "I combine digital marketing experience at Ctrl Bits and Paramendo Nepal with hands-on work in youth, sustainability, digital-rights, and community initiatives. That firsthand context helps me understand the people, priorities, and challenges behind social ventures and startups, shaping relevant SEO, social media, content, design, and campaigns around real needs—not just clicks. My portfolio highlights 15+ websites optimized and around 5,000 monthly organic clicks across 8–9 websites.",
+      "I combine digital marketing experience at Ctrl Bits and Paramendo Nepal with hands-on work in youth, sustainability, digital-rights, and community initiatives. That firsthand context helps me understand the people, priorities, and challenges behind social ventures and startups, shaping relevant SEO, social media, content, design, and campaigns around real needs—not just clicks.",
     skillHighlights: [
       "Search Engine Optimization (SEO)",
       "Pay-Per-Click (PPC) & SEM",
@@ -219,7 +219,7 @@ const serviceExperienceSections: Record<ServiceSlug, ExperienceSection> = {
     titleLineOne: "Work experience",
     titleLineTwo: "that powers digital growth",
     summary:
-      "I bring together SEO, social media, search campaigns, content, design, and analytics with firsthand experience in community and youth initiatives. Having worked within the kinds of communities social ventures serve, I can better understand their priorities and shape marketing around real people and needs. My portfolio highlights 15+ websites optimized and around 5,000 monthly organic clicks across 8–9 websites.",
+      "I bring together SEO, social media, search campaigns, content, design, and analytics with firsthand experience in community and youth initiatives. Having worked within the kinds of communities social ventures serve, I can better understand their priorities and shape marketing around real people and needs. ",
     steps: [
       {
         company: "CtrlBits",

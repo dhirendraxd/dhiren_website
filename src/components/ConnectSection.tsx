@@ -143,7 +143,7 @@ const ConnectSection = () => {
     }`;
 
   return (
-    <section id="contact" className="pt-10 pb-8 px-8 md:px-12 bg-card font-rajdhani">
+    <section id="contact" className="pt-10 pb-16 px-8 md:px-12 bg-card font-rajdhani">
       <div className="max-w-[84rem] mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
