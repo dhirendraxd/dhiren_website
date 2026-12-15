@@ -8,7 +8,7 @@ type Fields = { name: string; subject: string; email: string };
 type Errors = Partial<Fields>;
 type Touched = Partial<Record<keyof Fields, boolean>>;
 type Status = "idle" | "sending" | "error";
-type PixelStyle = CSSProperties & { "--pixel-index": number };
+type PixelStyle = CSSProperties & { "--pixel-column": number; "--pixel-row": number };
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -315,7 +315,10 @@ const ConnectSection = () => {
                           <span
                             key={index}
                             className="send-button-pixel"
-                            style={{ "--pixel-index": index } as PixelStyle}
+                            style={{
+                              "--pixel-column": index % 8,
+                              "--pixel-row": Math.floor(index / 8),
+                            } as PixelStyle}
                           />
                         ))}
                       </span>

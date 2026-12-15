@@ -44,6 +44,11 @@ describe("ConnectSection", () => {
     expect(pixelGrid?.children).toHaveLength(32);
     expect(sendButton.querySelectorAll(".send-button-pixel")).toHaveLength(32);
     expect(sendButton.querySelectorAll(".send-button-content")).toHaveLength(2);
+    expect(sendButton.querySelector(".send-button-pixel")).toHaveStyle("--pixel-column: 0");
+    expect(sendButton.querySelector(".send-button-pixel")).toHaveStyle("--pixel-row: 0");
+    expect(sendButton.querySelectorAll(".send-button-pixel")[7]).toHaveStyle("--pixel-column: 7");
+    expect(sendButton.querySelectorAll(".send-button-pixel")[8]).toHaveStyle("--pixel-column: 0");
+    expect(sendButton.querySelectorAll(".send-button-pixel")[8]).toHaveStyle("--pixel-row: 1");
   });
 
   it("shows validation errors and does not send when required fields are empty", () => {

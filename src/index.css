@@ -300,12 +300,12 @@ body::after {
 
   .send-button-pixel::before {
     background-color: rgba(110, 110, 110, 0.55);
-    transition-delay: calc(var(--pixel-index) * 10ms);
+    transition-delay: calc(var(--pixel-column) * 35ms + var(--pixel-row) * 8ms);
   }
 
   .send-button-pixel::after {
     background-color: #000;
-    transition-delay: calc(var(--pixel-index) * 10ms + 120ms);
+    transition-delay: calc(var(--pixel-column) * 35ms + var(--pixel-row) * 8ms + 120ms);
   }
 
   .send-button-content {
