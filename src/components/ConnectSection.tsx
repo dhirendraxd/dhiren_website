@@ -8,7 +8,7 @@ type Fields = { name: string; subject: string; email: string };
 type Errors = Partial<Fields>;
 type Touched = Partial<Record<keyof Fields, boolean>>;
 type Status = "idle" | "sending" | "error";
-type PixelStyle = CSSProperties & { "--pixel-index": number };
+type PixelStyle = CSSProperties & { "--pixel-column": number };
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -155,7 +155,7 @@ const ConnectSection = () => {
 
             <blockquote className="flex flex-col items-center gap-3">
               <span className="font-rajdhani text-[3.2rem] leading-none text-[#e4dbcf] select-none" aria-hidden="true">"</span>
-              <p className="whitespace-nowrap font-rajdhani text-[clamp(1.8rem,3.2vw,2.8rem)] tracking-tight text-[#3a3a3a] leading-snug -mt-5">
+              <p className="contact-quote whitespace-nowrap font-rajdhani text-[clamp(1.8rem,3.2vw,2.8rem)] tracking-tight text-[#3a3a3a] leading-snug -mt-5">
                 Half curiosity, half <span className="text-[#7A3A30]">"why not"</span> — that's most of what I do.
               </p>
             </blockquote>
@@ -302,20 +302,20 @@ const ConnectSection = () => {
                   </AnimatePresence>
 
                   <div className="flex items-center justify-between">
-                    <p className="text-[0.72rem] text-[#7c7167] tracking-wide">
+                    <p className="text-[0.72rem] text-[#7c7167] tracking-wide select-none">
                       <span className="text-[#b42318]">*</span> required fields
                     </p>
                     <button
                       type="submit"
                       disabled={status === "sending"}
-                      className="pixel-dissolve-button group relative isolate flex items-center gap-2.5 overflow-hidden bg-[#f5f1eb] text-[#3a3a3a] border border-[#d4cbc0] font-rajdhani font-normal text-[0.85rem] tracking-[0.14em] px-7 py-3.5 disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="pixel-dissolve-button group relative isolate flex select-none items-center gap-2.5 overflow-hidden bg-[#f5f1eb] text-[#3a3a3a] border border-[#d4cbc0] font-rajdhani font-normal text-[0.85rem] tracking-[0.14em] px-7 py-3.5 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      <span className="pointer-events-none absolute inset-0 z-0 grid grid-cols-8 grid-rows-4" aria-hidden="true">
-                        {Array.from({ length: 32 }, (_, index) => (
+                      <span className="pointer-events-none absolute inset-0 z-0 grid grid-cols-16 grid-rows-8 gap-px" aria-hidden="true">
+                        {Array.from({ length: 128 }, (_, index) => (
                           <span
                             key={index}
                             className="send-button-pixel"
-                            style={{ "--pixel-index": index } as PixelStyle}
+                            style={{ "--pixel-column": index % 16 } as PixelStyle}
                           />
                         ))}
                       </span>

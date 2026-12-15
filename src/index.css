@@ -300,12 +300,12 @@ body::after {
 
   .send-button-pixel::before {
     background-color: rgba(110, 110, 110, 0.55);
-    transition-delay: calc(var(--pixel-index) * 10ms);
+    transition-delay: calc(var(--pixel-column) * 18ms);
   }
 
   .send-button-pixel::after {
     background-color: #000;
-    transition-delay: calc(var(--pixel-index) * 10ms + 120ms);
+    transition-delay: calc(var(--pixel-column) * 18ms + 120ms);
   }
 
   .send-button-content {
@@ -383,4 +383,28 @@ body::after {
   .stagger-3 { animation-delay: 0.3s; }
   .stagger-4 { animation-delay: 0.4s; }
   .stagger-5 { animation-delay: 0.5s; }
+}
+
+.contact-quote::selection,
+.contact-quote *::selection {
+  background-color: #3a3a3a;
+  color: #f5f1eb;
+}
+
+.contact-quote::-moz-selection,
+.contact-quote *::-moz-selection {
+  background-color: #3a3a3a;
+  color: #f5f1eb;
+}
+
+.service-partner-subtitle::selection,
+.service-partner-subtitle *::selection {
+  background-color: #3a3a3a;
+  color: #f5f1eb;
+}
+
+.service-partner-subtitle::-moz-selection,
+.service-partner-subtitle *::-moz-selection {
+  background-color: #3a3a3a;
+  color: #f5f1eb;
 }

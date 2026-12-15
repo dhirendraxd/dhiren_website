@@ -27,7 +27,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-bold leading-tight tracking-tight text-foreground whitespace-nowrap"
+              className="text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-bold leading-tight tracking-tight text-foreground whitespace-nowrap select-none"
             >
               <span className="font-nekst">HI </span>
               <span className="font-sans">- </span>
@@ -39,7 +39,7 @@ const HeroSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight text-[#6f655a]"
+              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight text-[#6f655a] select-none"
             >
               <span className="font-nekst">I</span>
               <span className="font-sans">'</span>
@@ -64,14 +64,15 @@ const HeroSection = () => {
                 alt="Portrait illustration of Dhiren on the homepage"
                 loading="eager"
                 decoding="sync"
+                draggable={false}
                 fetchPriority="high"
                 width={1024}
                 height={1030}
                 sizes="(min-width: 1280px) clamp(30rem, 42vw, 52rem), (min-width: 1024px) clamp(26rem, 40vw, 46rem), (min-width: 768px) clamp(22rem, 36vw, 40rem), clamp(18rem, 32vw, 32rem)"
-                className="w-[clamp(18rem,32vw,32rem)] md:w-[clamp(22rem,36vw,40rem)] lg:w-[clamp(26rem,40vw,46rem)] xl:w-[clamp(30rem,42vw,52rem)] h-auto"
+                className="w-[clamp(18rem,32vw,32rem)] md:w-[clamp(22rem,36vw,40rem)] lg:w-[clamp(26rem,40vw,46rem)] xl:w-[clamp(30rem,42vw,52rem)] h-auto select-none"
               />
               <p
-                className="text-base md:text-lg text-[#6f655a] italic font-light mt-4"
+                className="text-base md:text-lg text-[#6f6f6f] italic font-light mt-4 select-none"
                 style={{ fontFamily: "cursive" }}
               >
                 Thats me!

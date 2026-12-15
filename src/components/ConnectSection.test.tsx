@@ -41,8 +41,12 @@ describe("ConnectSection", () => {
     const pixelGrid = sendButton.querySelector('[aria-hidden="true"]');
 
     expect(pixelGrid).toBeInTheDocument();
-    expect(pixelGrid?.children).toHaveLength(32);
-    expect(sendButton.querySelectorAll(".send-button-pixel")).toHaveLength(32);
+    expect(pixelGrid).toHaveClass("grid-cols-16", "grid-rows-8", "gap-px");
+    expect(pixelGrid?.children).toHaveLength(128);
+    expect(sendButton.querySelectorAll(".send-button-pixel")).toHaveLength(128);
+    expect(Array.from(sendButton.querySelectorAll<HTMLElement>(".send-button-pixel"), (pixel) =>
+      pixel.style.getPropertyValue("--pixel-column"),
+    )).toEqual(Array.from({ length: 128 }, (_, index) => String(index % 16)));
     expect(sendButton.querySelectorAll(".send-button-content")).toHaveLength(2);
   });
 

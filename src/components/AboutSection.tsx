@@ -138,7 +138,7 @@ const AboutSection = () => {
                   <Link
                     to={area.href}
                     aria-label={`Explore ${area.title}`}
-                    className={`group mt-6 inline-flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-200 ${
+                    className={`group mt-6 inline-flex select-none items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-200 ${
                       isAccent ? "text-[#FFF5F0]/70 hover:text-[#FFF5F0] hover:underline underline-offset-4 decoration-[#FFF5F0]/40" : "text-[#6f655a] hover:text-[#7A3A30] hover:underline underline-offset-4 decoration-[#7A3A30]/40"
                     }`}
                   >
@@ -235,7 +235,7 @@ const AboutSection = () => {
               >
                 <button
                   onClick={() => setShowAllExperiences(true)}
-                  className="group inline-flex items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#6b6259] transition-colors hover:text-[#7A3A30]"
+                  className="group inline-flex select-none items-center gap-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#6b6259] transition-colors hover:text-[#7A3A30]"
                 >
                   View More
                   <ArrowRight size={11} className="transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -280,7 +280,7 @@ const AboutSection = () => {
                   viewport={{ once: true }}
                 >
                   <div className={isReverse ? "order-2 lg:order-1" : "order-2 lg:order-2"}>
-                    <p className="inline-flex w-fit bg-[#2d2a28] px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-[#f5f1eb]">
+                    <p className="inline-flex w-fit select-none bg-[#2d2a28] px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-[#f5f1eb]">
                       {project.type}
                     </p>
 
@@ -297,7 +297,7 @@ const AboutSection = () => {
                       <Link
                         to={project.href}
                         aria-label={`Explore ${project.title}`}
-                        className="group inline-flex items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#3a3a3a] transition-colors hover:text-[#7A3A30]"
+                        className="group inline-flex select-none items-center gap-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#3a3a3a] transition-colors hover:text-[#7A3A30]"
                       >
                         <span className="relative after:absolute after:left-0 after:-bottom-px after:h-px after:w-0 after:bg-[#7A3A30] after:transition-all after:duration-200 group-hover:after:w-full">
                           Explore 

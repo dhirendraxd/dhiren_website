@@ -20,6 +20,7 @@ describe("PreContactSection", () => {
     expect(cards?.[1].textContent).toContain("2+ Years");
     expect(cards?.[1].textContent).toContain("In Digital Marketing");
     expect(cards?.[1].className).toContain("bg-[#3a3a3a]");
+    expect(cards?.[1]).toHaveClass("select-none");
     expect(cards?.[2].textContent).toContain("360°");
     expect(cards?.[2].textContent).toContain("From Strategy to Execution");
     expect(section.textContent).not.toContain("Lovelace Talk");

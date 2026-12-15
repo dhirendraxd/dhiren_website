@@ -26,6 +26,19 @@ describe("service page project sections", () => {
   });
 
   it.each(["digital-marketing", "advocacy-community", "tech-projects"] as const)(
+    "uses gray text-selection styling for partner subtitles on %s",
+    (serviceSlug) => {
+      const { container } = render(
+        <MemoryRouter initialEntries={[`/${serviceSlug}`]}>
+          <ServiceShowcase forcedSlug={serviceSlug} />
+        </MemoryRouter>,
+      );
+
+      expect(container.querySelectorAll(".service-partner-subtitle").length).toBeGreaterThan(0);
+    },
+  );
+
+  it.each(["digital-marketing", "advocacy-community", "tech-projects"] as const)(
     "does not add a bottom case-study section to %s",
     (serviceSlug) => {
       const { container } = render(

@@ -8,28 +8,37 @@ vi.mock("@lottiefiles/dotlottie-react", () => ({
     src,
     className,
     layout,
+    renderConfig,
+    useFrameInterpolation,
     "aria-describedby": ariaDescribedBy,
     "aria-label": ariaLabel,
     role,
     tabIndex,
+    draggable,
   }: {
     src: string;
     className?: string;
     layout?: { align?: [number, number] };
+    renderConfig?: { devicePixelRatio?: number };
+    useFrameInterpolation?: boolean;
     "aria-describedby"?: string;
     "aria-label"?: string;
     role?: string;
     tabIndex?: number;
+    draggable?: boolean;
   }) => (
     <div
       data-testid="dotlottie-player"
       data-src={src}
       data-align={layout?.align?.join(",")}
+      data-render-dpr={renderConfig?.devicePixelRatio}
+      data-frame-interpolation={useFrameInterpolation}
       className={className}
       aria-describedby={ariaDescribedBy}
       aria-label={ariaLabel}
       role={role}
       tabIndex={tabIndex}
+      draggable={draggable}
     />
   ),
 }));
@@ -50,7 +59,10 @@ describe("ProjectDetail calls to action", () => {
 
     const teaser = screen.getByRole("region", { name: "More details are coming. Eventually." });
     expect(teaser).toHaveClass("pixel-dissolve-button", "project-action-button");
-    expect(teaser.querySelectorAll(".send-button-pixel")).toHaveLength(32);
+    expect(teaser.querySelectorAll(".send-button-pixel")).toHaveLength(128);
+    expect(Array.from(teaser.querySelectorAll<HTMLElement>(".send-button-pixel"), (pixel) =>
+      pixel.style.getPropertyValue("--pixel-column"),
+    )).toEqual(Array.from({ length: 128 }, (_, index) => String(index % 16)));
     expect(screen.getByText("Coming Soon")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "More details are coming. Eventually." })).toBeInTheDocument();
     expect(screen.getByText(/I'll add more about this project later/)).toBeInTheDocument();
@@ -85,7 +97,7 @@ describe("ProjectDetail calls to action", () => {
 
     expect(contactLink).toHaveClass("pixel-dissolve-button");
     expect(contactLink).toHaveClass("project-action-button");
-    expect(contactLink.querySelector('[aria-hidden="true"]')?.querySelectorAll(".send-button-pixel")).toHaveLength(32);
+    expect(contactLink.querySelector('[aria-hidden="true"]')?.querySelectorAll(".send-button-pixel")).toHaveLength(128);
   });
 
   it("renders a charcoal footer with site navigation and social links", () => {
@@ -99,8 +111,9 @@ describe("ProjectDetail calls to action", () => {
 
     const footer = screen.getByRole("contentinfo");
     expect(footer).toHaveClass("w-full");
+    expect(footer).toHaveClass("select-none");
     expect(footer).not.toHaveClass("pb-8", "sm:pb-10");
-    expect(footer.firstElementChild).toHaveClass("mx-auto", "max-w-[84rem]", "px-6", "sm:px-8", "lg:px-12");
+    expect(footer.firstElementChild).toHaveClass("mx-auto", "max-w-[84rem]", "px-6", "sm:px-0", "lg:px-12");
     expect(footer.firstElementChild?.firstElementChild).toHaveClass("bg-[#2f2f2f]", "project-footer-grain");
     expect(footer.parentElement).toHaveClass("min-h-screen", "flex", "flex-col");
     expect(footer.previousElementSibling).toHaveClass("flex-1");
@@ -111,6 +124,7 @@ describe("ProjectDetail calls to action", () => {
       "hidden",
       "h-28",
       "max-w-[15rem]",
+      "select-none",
       "overflow-hidden",
       "sm:h-40",
       "sm:max-w-[18rem]",
@@ -119,14 +133,18 @@ describe("ProjectDetail calls to action", () => {
       "lg:block",
       "lg:h-48",
       "lg:max-w-[20rem]",
-      "xl:h-56",
-      "xl:max-w-[24rem]",
+      "xl:h-60",
+      "xl:max-w-[26rem]",
     );
     expect(screen.getByTestId("dotlottie-player")).toHaveAttribute(
       "data-src",
-      "https://lottie.host/eb404cb8-9649-4a31-91f5-5678804292f4/DZIUeOGtb2.lottie",
+      "/cat-animation.lottie",
     );
     expect(screen.getByTestId("dotlottie-player")).toHaveAttribute("data-align", "0.5,0.25");
+    expect(screen.getByTestId("dotlottie-player")).toHaveAttribute("data-render-dpr", String(Math.min(window.devicePixelRatio || 1, 2)));
+    expect(screen.getByTestId("dotlottie-player")).toHaveAttribute("data-frame-interpolation", "false");
+    expect(screen.getByTestId("dotlottie-player")).toHaveClass("block", "h-auto", "w-full");
+    expect(screen.getByTestId("dotlottie-player")).toHaveAttribute("draggable", "false");
     expect(screen.getByTestId("dotlottie-player")).toHaveAttribute("aria-describedby", "project-cat-tooltip");
     expect(screen.getByRole("tooltip")).toHaveTextContent("Shhh... she's sleeping.");
     expect(screen.getByRole("tooltip")).toHaveClass("text-white", "font-semibold");
@@ -134,7 +152,7 @@ describe("ProjectDetail calls to action", () => {
     expect(screen.getByRole("heading", { name: "Links" })).toHaveClass("text-[0.9rem]");
     expect(screen.getByRole("heading", { name: "Work" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Connect" })).toBeInTheDocument();
-    expect(screen.getByRole("navigation", { name: "Footer navigation" })).toHaveClass("lg:grid-cols-3");
+    expect(screen.getByRole("navigation", { name: "Footer navigation" })).toHaveClass("sm:grid-cols-3", "lg:grid-cols-3");
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/about");
     expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");

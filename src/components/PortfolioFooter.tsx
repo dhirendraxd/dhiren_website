@@ -8,6 +8,8 @@ type PortfolioFooterProps = {
 	linkVariant?: "about" | "project-detail";
 };
 
+const catAnimationSrc = "/cat-animation.lottie";
+
 const socialLinks = [
 	{ href: "https://github.com/dhirendraxd", label: "GitHub", glow: "group-hover:drop-shadow-[0_0_4px_rgba(255,255,255,0.32)]" },
 	{ href: "https://www.instagram.com/punny_pioneer/", label: "Instagram", glow: "group-hover:drop-shadow-[0_0_4px_rgba(228,64,95,0.32)]" },
@@ -95,21 +97,24 @@ const PortfolioFooter = ({
 	const footerLinkGroups = linkVariant === "project-detail" ? projectDetailFooterLinkGroups : aboutFooterLinkGroups;
 
 	return (
-		<footer className="mt-12 w-full font-rajdhani text-[#f5f1eb]" role="contentinfo">
-			<div className="mx-auto w-full max-w-[84rem] px-6 sm:px-8 lg:px-12">
+		<footer className="mt-12 w-full select-none font-rajdhani text-[#f5f1eb]" role="contentinfo">
+			<div className="mx-auto w-full max-w-[84rem] px-6 sm:px-0 lg:px-12">
 				<div className="project-footer-grain bg-[#2f2f2f] px-6 py-8 sm:px-10 sm:py-10">
-					<div className="grid gap-8 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
+					<div className="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]">
 						<div className="lg:row-span-2">
 							<div
 								data-testid="project-footer-animation"
-								className="group relative hidden h-28 w-full max-w-[15rem] overflow-hidden sm:h-40 sm:max-w-[18rem] lg:-translate-x-2 lg:-translate-y-8 lg:block lg:h-48 lg:max-w-[20rem] xl:h-56 xl:max-w-[24rem]"
+								className="group relative hidden h-28 w-full max-w-[15rem] select-none overflow-hidden sm:h-40 sm:max-w-[18rem] lg:-translate-x-2 lg:-translate-y-8 lg:block lg:h-48 lg:max-w-[20rem] xl:h-60 xl:max-w-[26rem]"
 							>
 								<DotLottieReact
-									src="https://lottie.host/eb404cb8-9649-4a31-91f5-5678804292f4/DZIUeOGtb2.lottie"
+									src={catAnimationSrc}
 									layout={{ fit: "contain", align: [0.5, 0.25] }}
+									renderConfig={{ devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2) }}
 									autoplay
 									loop
-									className="block h-full w-full"
+									useFrameInterpolation={false}
+									className="block h-auto w-full"
+									draggable={false}
 									aria-label="Animated project mark"
 									aria-describedby="project-cat-tooltip"
 									role="img"
@@ -124,7 +129,7 @@ const PortfolioFooter = ({
 								</span>
 							</div>
 						</div>
-						<nav aria-label="Footer navigation" className="grid grid-cols-2 gap-8 lg:col-span-3 lg:grid-cols-3">
+						<nav aria-label="Footer navigation" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-3 lg:grid-cols-3">
 							{footerLinkGroups.map(({ label, links }) => (
 								<div key={label}>
 									<h2 className="text-[0.9rem] font-semibold">{label}</h2>

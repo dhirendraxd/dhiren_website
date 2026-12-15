@@ -733,7 +733,7 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
                 >
                   <img src={item.icon} alt="" aria-hidden="true" loading="lazy" decoding="async" className="h-12 w-12 object-contain sm:h-14 sm:w-14" />
                   <p className="mt-4 text-[0.9rem] font-semibold text-[#3a3a3a] sm:text-[0.98rem]">{item.title}</p>
-                  <p className="mt-1 text-[0.78rem] text-[#7c7167] sm:text-[0.84rem]">{item.subtitle}</p>
+                  <p className="service-partner-subtitle mt-1 text-[0.78rem] text-[#7c7167] sm:text-[0.84rem]">{item.subtitle}</p>
                 </div>
               ))}
             </div>
