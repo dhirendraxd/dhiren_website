@@ -8,7 +8,7 @@ type Fields = { name: string; subject: string; email: string };
 type Errors = Partial<Fields>;
 type Touched = Partial<Record<keyof Fields, boolean>>;
 type Status = "idle" | "sending" | "error";
-type PixelStyle = CSSProperties & { "--pixel-column": number };
+type PixelStyle = CSSProperties & { "--pixel-index": number };
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -310,12 +310,12 @@ const ConnectSection = () => {
                       disabled={status === "sending"}
                       className="pixel-dissolve-button group relative isolate flex select-none items-center gap-2.5 overflow-hidden bg-[#f5f1eb] text-[#3a3a3a] border border-[#d4cbc0] font-rajdhani font-normal text-[0.85rem] tracking-[0.14em] px-7 py-3.5 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      <span className="pointer-events-none absolute inset-0 z-0 grid grid-cols-16 grid-rows-8 gap-px" aria-hidden="true">
-                        {Array.from({ length: 128 }, (_, index) => (
+                      <span className="pointer-events-none absolute inset-0 z-0 grid grid-cols-8 grid-rows-4" aria-hidden="true">
+                        {Array.from({ length: 32 }, (_, index) => (
                           <span
                             key={index}
                             className="send-button-pixel"
-                            style={{ "--pixel-column": index % 16 } as PixelStyle}
+                            style={{ "--pixel-index": index } as PixelStyle}
                           />
                         ))}
                       </span>

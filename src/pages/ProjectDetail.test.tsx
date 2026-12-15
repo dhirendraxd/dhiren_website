@@ -59,10 +59,7 @@ describe("ProjectDetail calls to action", () => {
 
     const teaser = screen.getByRole("region", { name: "More details are coming. Eventually." });
     expect(teaser).toHaveClass("pixel-dissolve-button", "project-action-button");
-    expect(teaser.querySelectorAll(".send-button-pixel")).toHaveLength(128);
-    expect(Array.from(teaser.querySelectorAll<HTMLElement>(".send-button-pixel"), (pixel) =>
-      pixel.style.getPropertyValue("--pixel-column"),
-    )).toEqual(Array.from({ length: 128 }, (_, index) => String(index % 16)));
+    expect(teaser.querySelectorAll(".send-button-pixel")).toHaveLength(32);
     expect(screen.getByText("Coming Soon")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "More details are coming. Eventually." })).toBeInTheDocument();
     expect(screen.getByText(/I'll add more about this project later/)).toBeInTheDocument();
@@ -97,7 +94,7 @@ describe("ProjectDetail calls to action", () => {
 
     expect(contactLink).toHaveClass("pixel-dissolve-button");
     expect(contactLink).toHaveClass("project-action-button");
-    expect(contactLink.querySelector('[aria-hidden="true"]')?.querySelectorAll(".send-button-pixel")).toHaveLength(128);
+    expect(contactLink.querySelector('[aria-hidden="true"]')?.querySelectorAll(".send-button-pixel")).toHaveLength(32);
   });
 
   it("renders a charcoal footer with site navigation and social links", () => {

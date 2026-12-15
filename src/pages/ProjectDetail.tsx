@@ -23,16 +23,16 @@ const svglTechnologyNames: Record<string, string> = {
 	Analytics: "Google Analytics",
 	"Tailwind CSS": "Tailwind CSS",
 };
-const pixelIndices = Array.from({ length: 128 }, (_, index) => index);
-type PixelStyle = CSSProperties & { "--pixel-column": number };
+const pixelIndices = Array.from({ length: 32 }, (_, index) => index);
+type PixelStyle = CSSProperties & { "--pixel-index": number };
 
 const PixelDissolveOverlay = () => (
-	<span className="pointer-events-none absolute inset-0 z-0 grid grid-cols-16 grid-rows-8 gap-px" aria-hidden="true">
+	<span className="pointer-events-none absolute inset-0 z-0 grid grid-cols-8 grid-rows-4" aria-hidden="true">
 		{pixelIndices.map((index) => (
 			<span
 				key={index}
 				className="send-button-pixel"
-				style={{ "--pixel-column": index % 16 } as PixelStyle}
+				style={{ "--pixel-index": index } as PixelStyle}
 			/>
 		))}
 	</span>
