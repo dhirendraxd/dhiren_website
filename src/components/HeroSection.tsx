@@ -23,40 +23,25 @@ const HeroSection = () => {
         <div className="grid md:grid-cols-2 gap-12 lg:gap-20 xl:gap-24 items-center">
           {/* Text Content */}
           <div className="space-y-4 lg:space-y-6">
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-bold leading-tight tracking-tight text-foreground whitespace-nowrap select-none"
-            >
+            <h1 className="text-4xl md:text-5xl lg:text-7xl xl:text-8xl font-bold leading-tight tracking-tight text-foreground whitespace-nowrap select-none">
               <span className="font-nekst">HI </span>
               <span className="font-sans">- </span>
               <span className="font-nekst">I</span>
               <span className="font-sans">'</span>
               <span className="font-nekst">M DHIREN</span>
-            </motion.h1>
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight text-[#6f655a] select-none"
-            >
+            </h1>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight text-[#6f655a] select-none">
               <span className="font-nekst">I</span>
               <span className="font-sans">'</span>
               <span className="font-nekst">m Into </span>
               <span className="font-nekst text-[#6f655a]">Digital </span>
               <span className="font-nekst text-[#7A3A30]">Marketing</span>
-            </motion.h2>
+            </h2>
 
           </div>
 
           {/* Sketch Illustration */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.93 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex justify-center -mt-16 md:-mt-8"
-          >
+          <div className="relative flex justify-center -mt-16 md:-mt-8">
             <div className="relative flex flex-col items-center">
               <img
                 srcSet={responsiveAssetSrcSet('untitled-design.webp', 1024)}
@@ -78,7 +63,7 @@ const HeroSection = () => {
                 Thats me!
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 

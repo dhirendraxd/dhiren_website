@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, BarChart3, Briefcase, Globe2, LineChart, Megaphone, Search, Share2, Users } from "lucide-react";
 import { Navigate, useParams, useNavigate } from "react-router-dom";
 import Seo from "@/components/Seo";
@@ -508,12 +507,7 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
       />
       <ScrollProgressBar />
 
-      <motion.main
-        className="font-rajdhani"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
-      >
+      <main className="font-rajdhani">
         <section className="relative mx-auto min-h-[108svh] max-w-[74rem] px-5 pb-10 pt-18 sm:px-8 sm:pb-12 sm:pt-24 md:px-12 md:pt-28 lg:px-10 lg:pt-32">
           <BackButton />
           <div className="mb-14 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-end">
@@ -740,7 +734,7 @@ const ServiceShowcase = ({ forcedSlug }: ServiceShowcaseProps) => {
 
           </div>
         </section>
-      </motion.main>
+      </main>
     </div>
   );
 };

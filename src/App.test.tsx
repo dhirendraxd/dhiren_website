@@ -18,6 +18,12 @@ afterEach(() => {
 });
 
 describe("project routes", () => {
+  it("renders the homepage directly without waiting for a lazy route chunk", () => {
+    render(<App />);
+
+    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+  });
+
   it("redirects legacy project URLs to the root-level slug", async () => {
     window.history.pushState({}, "", "/projects/climate-literacy-all-in-fellowship");
 
