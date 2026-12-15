@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import ProjectDetail from "./ProjectDetail";
 
 vi.mock("@lottiefiles/dotlottie-react", () => ({
+  setWasmUrl: vi.fn(),
   DotLottieReact: ({
     src,
     className,

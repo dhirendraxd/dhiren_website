@@ -4,6 +4,7 @@ import App from "./App";
 
 vi.mock("@lottiefiles/dotlottie-react", () => ({
   DotLottieReact: () => <div data-testid="footer-animation" />,
+  setWasmUrl: vi.fn(),
 }));
 
 beforeEach(() => {

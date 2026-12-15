@@ -1,4 +1,4 @@
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import { DotLottieReact, setWasmUrl } from "@lottiefiles/dotlottie-react";
 import { Link } from "react-router-dom";
 import SvglIcon from "@/components/SvglIcon";
 
@@ -9,6 +9,7 @@ type PortfolioFooterProps = {
 };
 
 const catAnimationSrc = "/cat-animation.lottie";
+setWasmUrl("/dotlottie-player.wasm");
 
 const socialLinks = [
 	{ href: "https://github.com/dhirendraxd", label: "GitHub", glow: "group-hover:drop-shadow-[0_0_4px_rgba(255,255,255,0.32)]" },
